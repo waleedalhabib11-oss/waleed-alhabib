@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AVC">
-  <rect width="64" height="64" rx="16" fill="#1F6B56"/>
-  <path d="M14 46 L32 14 L50 46 Z" fill="none" stroke="#F7F6F4" stroke-width="3.5" stroke-linejoin="round"/>
-  <path d="M24 46 H40" stroke="#B89B5E" stroke-width="3.5" stroke-linecap="round"/>
-  <circle cx="32" cy="34" r="3.2" fill="#B89B5E"/>
+  <rect width="64" height="64" rx="14" fill="#0F5C4C"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#F7F6F4">AVC</text>
+  <rect x="16" y="46" width="32" height="3" rx="1.5" fill="#C4A35A"/>
 </svg>
