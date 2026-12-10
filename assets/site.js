@@ -31,13 +31,17 @@
       if (String(fd.get('website') || '').trim()) return;
       const name = String(fd.get('name') || '').trim();
       const business = String(fd.get('business') || '').trim();
+      const phone = String(fd.get('phone') || '').trim();
+      const service = String(fd.get('service') || '').trim();
       const need = String(fd.get('need') || '').trim();
       const budget = String(fd.get('budget') || '').trim();
       const msg = [
-        'طلب عرض من موقع وليد الحبيب',
+        'طلب عرض من موقع AVC للحلول الرقمية للمنشآت (منشأة عمل حر)',
         `الاسم: ${name}`,
         `المنشأة: ${business}`,
-        `الاحتياج: ${need}`,
+        phone ? `الجوال: ${phone}` : '',
+        service ? `نوع الخدمة: ${service}` : '',
+        `التفاصيل: ${need}`,
         budget ? `الميزانية التقريبية: ${budget}` : '',
       ].filter(Boolean).join('\n');
       const wa = 'https://wa.me/966533667844?text=' + encodeURIComponent(msg);

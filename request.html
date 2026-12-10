@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>اطلب عرض سعر — وليد الحبيب</title>
-<meta name="description" content="نموذج طلب عرض: يفتح واتساب أو البريد بنص جاهز. وليد الحبيب، مستقل في الرياض."/>
+<title>اطلب عرض سعر — AVC | منشأة عمل حر</title>
+<meta name="description" content="نموذج طلب عرض لـ AVC للحلول الرقمية للمنشآت — يفتح واتساب أو البريد بنص جاهز. الرياض."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -41,6 +41,19 @@
       <label for="business">اسم المنشأة</label>
       <input id="business" name="business" required maxlength="120"/>
 
+      <label for="phone">رقم الجوال</label>
+      <input id="phone" name="phone" type="tel" required maxlength="20" autocomplete="tel" placeholder="05xxxxxxxx" class="ltr"/>
+
+      <label for="service">نوع الخدمة</label>
+      <select id="service" name="service" required>
+        <option value="">اختر الخدمة</option>
+        <option>بناء منصة أو موقع حسب المشروع</option>
+        <option>نظام مبيعات وتقسيط Excel/Sheets</option>
+        <option>تنظيف بيانات ولوحة مؤشرات</option>
+        <option>تقرير تشغيلي أسبوعي</option>
+        <option>أخرى — أشرح في الحقل التالي</option>
+      </select>
+
       <label for="need">ما الذي تحتاجه؟</label>
       <textarea id="need" name="need" rows="4" required maxlength="1500" placeholder="مثال: ملف حجوزات ومدفوعات للشقق المفروشة"></textarea>
 
@@ -73,9 +86,21 @@
 </main>
 
 <footer class="site-footer">
-  <div class="wrap">
-    <strong>وليد الحبيب</strong>
-    <p>مستقل · الرياض · وثيقة عمل حر · <span class="ltr">0533667844</span> · <span class="ltr">waleedalhabib11@gmail.com</span></p>
+  <div class="wrap cols">
+    <div>
+      <strong>AVC للحلول الرقمية للمنشآت</strong>
+      <p>منشأة عمل حر · الرياض<br/>المسؤول: وليد الحبيب</p>
+    </div>
+    <div>
+      <p><b>تواصل</b></p>
+      <p class="ltr">0533667844</p>
+      <p class="ltr">waleedalhabib11@gmail.com</p>
+    </div>
+    <div>
+      <p><b>روابط</b></p>
+      <p><a href="portfolio.html">أعمالنا</a></p>
+      <p><a href="services.html">الخدمات</a></p>
+    </div>
   </div>
 </footer>
 <script src="assets/site.js"></script>

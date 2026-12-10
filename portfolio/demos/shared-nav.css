@@ -1,0 +1,11 @@
+.avc-demo-bar{
+  position:fixed;top:0;inset-inline:0;z-index:10001;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;
+  padding:8px 16px;background:#0b1210;color:#e8ece9;font-size:.88rem;
+  border-bottom:2px solid #c4a35a;font-family:Tahoma,"IBM Plex Sans Arabic",sans-serif;
+  direction:rtl
+}
+.avc-demo-bar a{color:#90e0c8;font-weight:700;text-decoration:none}
+.avc-demo-bar a:hover{text-decoration:underline}
+body.avc-demo-pad{padding-top:48px}
+body.avc-demo-pad nav{top:44px}
