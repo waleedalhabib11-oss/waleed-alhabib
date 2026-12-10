@@ -1,0 +1,51 @@
+(function () {
+  const toggle = document.querySelector('[data-nav-toggle]');
+  const links = document.querySelector('[data-nav-links]');
+  if (toggle && links) {
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  const obs = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            obs.unobserve(e.target);
+          }
+        }
+      }, { threshold: 0.12 })
+    : null;
+  document.querySelectorAll('.reveal').forEach((el) => {
+    if (obs) obs.observe(el);
+    else el.classList.add('in');
+  });
+
+  const form = document.getElementById('requestForm');
+  if (form) {
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const fd = new FormData(form);
+      if (String(fd.get('website') || '').trim()) return;
+      const name = String(fd.get('name') || '').trim();
+      const business = String(fd.get('business') || '').trim();
+      const need = String(fd.get('need') || '').trim();
+      const budget = String(fd.get('budget') || '').trim();
+      const msg = [
+        'طلب عرض من موقع وليد الحبيب',
+        `الاسم: ${name}`,
+        `المنشأة: ${business}`,
+        `الاحتياج: ${need}`,
+        budget ? `الميزانية التقريبية: ${budget}` : '',
+      ].filter(Boolean).join('\n');
+      const wa = 'https://wa.me/966533667844?text=' + encodeURIComponent(msg);
+      const mail = 'mailto:waleedalhabib11@gmail.com?subject=' +
+        encodeURIComponent('طلب عرض — ' + (business || name)) +
+        '&body=' + encodeURIComponent(msg);
+      const via = fd.get('channel') === 'email' ? mail : wa;
+      window.location.href = via;
+    });
+  }
+})();

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>اطلب عرض سعر — وليد الحبيب</title>
+<meta name="description" content="نموذج طلب عرض: يفتح واتساب أو البريد بنص جاهز. وليد الحبيب، مستقل في الرياض."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/brand.css"/>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml"/>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand-lockup" href="index.html">
+      <span class="brand-mark" aria-hidden="true">AV</span>
+      <span><strong>وليد الحبيب</strong><span>AVC — حلول رقمية للمنشآت</span></span>
+    </a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="القائمة">☰</button>
+    <nav class="nav-links" data-nav-links aria-label="التنقل الرئيسي">
+      <a href="about.html">من أنا</a>
+      <a href="services.html">الخدمات</a>
+      <a href="portfolio.html">الأعمال</a>
+      <a href="request.html">اطلب عرضًا</a>
+      <a href="contact.html">تواصل</a>
+      <a class="nav-cta" href="https://wa.me/966533667844">واتساب</a>
+    </nav>
+  </div>
+</header>
+
+<main class="section">
+  <div class="wrap" style="max-width:640px">
+    <h2 class="reveal">اطلب عرض سعر</h2>
+    <p class="sub reveal">النموذج لا يخزّن بيانات على خادم وسيط. عند الإرسال يفتح واتساب أو بريدك بنص الطلب جاهزًا.</p>
+
+    <form class="block form reveal" id="requestForm" novalidate>
+      <label for="name">اسمك</label>
+      <input id="name" name="name" required maxlength="80" autocomplete="name"/>
+
+      <label for="business">اسم المنشأة</label>
+      <input id="business" name="business" required maxlength="120"/>
+
+      <label for="need">ما الذي تحتاجه؟</label>
+      <textarea id="need" name="need" rows="4" required maxlength="1500" placeholder="مثال: ملف حجوزات ومدفوعات للشقق المفروشة"></textarea>
+
+      <label for="budget">الميزانية التقريبية (اختياري)</label>
+      <select id="budget" name="budget">
+        <option value="">غير محدد</option>
+        <option>أقل من ٢٠٠ ريال</option>
+        <option>٢٠٠–٥٠٠ ريال</option>
+        <option>٥٠٠–١٠٠٠ ريال</option>
+        <option>أكثر من ١٠٠٠ ريال</option>
+      </select>
+
+      <label for="channel">أرسل عبر</label>
+      <select id="channel" name="channel">
+        <option value="whatsapp">واتساب</option>
+        <option value="email">البريد</option>
+      </select>
+
+      <div style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
+        <label>موقعك<input name="website" tabindex="-1" autocomplete="off"/></label>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="submit">إرسال الطلب</button>
+        <a class="btn btn-light" href="https://wa.me/966533667844">واتساب مباشر</a>
+      </div>
+      <p class="note">بالضغط على إرسال، توافق على التواصل معك بخصوص هذا الطلب فقط. للإيقاف لاحقًا اكتب «إيقاف».</p>
+    </form>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <strong>وليد الحبيب</strong>
+    <p>مستقل · الرياض · وثيقة عمل حر · <span class="ltr">0533667844</span> · <span class="ltr">waleedalhabib11@gmail.com</span></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

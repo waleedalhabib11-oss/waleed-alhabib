@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">مطعم الريف - أشهى المأكولات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="shared-nav.css">
+    <style>
+        :root {
+            --primary: #c9a961;
+            --primary-dark: #a8893d;
+            --dark: #1a1a1a;
+            --darker: #0d0d0d;
+            --light: #f8f8f8;
+            --gold: linear-gradient(135deg, #c9a961 0%, #f0d78c 50%, #c9a961 100%);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        /* Loader */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--darker);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        .loader.hidden { opacity: 0; visibility: hidden; }
+        .loader-content {
+            text-align: center;
+        }
+        .loader-logo {
+            font-size: 48px;
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        nav.scrolled {
+            background: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 15px 5%;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--primary); }
+        
+        .nav-cta {
+            background: var(--gold);
+            color: var(--dark);
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(201, 169, 97, 0.3);
+        }
+        .nav-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(201, 169, 97, 0.4);
+        }
+        
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background: var(--primary);
+            transition: 0.3s;
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920') center/cover;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(13,13,13,0.7), rgba(13,13,13,0.9));
+        }
+        .hero-content {
+            position: relative;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(201, 169, 97, 0.2);
+            border: 1px solid var(--primary);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 14px;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s;
+        }
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 80px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            animation: fadeInUp 1s 0.2s both;
+        }
+        .hero h1 span {
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 20px;
+            color: #aaa;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s 0.4s both;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s 0.6s both;
+        }
+        .btn-primary {
+            background: var(--gold);
+            color: var(--dark);
+            padding: 18px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(201, 169, 97, 0.4);
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 16px 43px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--dark);
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        .scroll-indicator i {
+            font-size: 30px;
+            color: var(--primary);
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(15px); }
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 100px 5%;
+            background: var(--dark);
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-header h2 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+        .section-header h2 span {
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-header p {
+            color: #888;
+            font-size: 18px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .feature-card {
+            background: linear-gradient(145deg, rgba(40,40,40,0.5), rgba(20,20,20,0.8));
+            border: 1px solid rgba(201, 169, 97, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gold);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 50px rgba(201, 169, 97, 0.2);
+        }
+        .feature-card:hover::before { opacity: 0.05; }
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            position: relative;
+        }
+        .feature-icon i {
+            font-size: 32px;
+            color: var(--dark);
+        }
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        .feature-card p {
+            color: #888;
+            line-height: 1.8;
+            position: relative;
+        }
+        
+        /* Menu Section */
+        .menu {
+            padding: 100px 5%;
+            background: var(--darker);
+        }
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+        .menu-cat {
+            padding: 12px 30px;
+            background: transparent;
+            border: 1px solid rgba(201, 169, 97, 0.3);
+            border-radius: 50px;
+            color: var(--light);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        .menu-cat:hover, .menu-cat.active {
+            background: var(--gold);
+            color: var(--dark);
+            border-color: transparent;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .menu-item {
+            display: flex;
+            gap: 20px;
+            background: linear-gradient(145deg, rgba(40,40,40,0.3), rgba(20,20,20,0.5));
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+        .menu-item:hover {
+            border-color: rgba(201, 169, 97, 0.3);
+            transform: translateX(-10px);
+        }
+        .menu-item img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+        .menu-item-info {
+            flex: 1;
+        }
+        .menu-item h4 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+        .menu-item p {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .menu-item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .price {
+            font-size: 22px;
+            font-weight: 800;
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .add-btn {
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            border: none;
+            border-radius: 50%;
+            color: var(--dark);
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .add-btn:hover {
+            transform: scale(1.1) rotate(90deg);
+        }
+        
+        /* Gallery */
+        .gallery {
+            padding: 100px 5%;
+            background: var(--dark);
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 250px);
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .gallery-item:first-child {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay i {
+            font-size: 40px;
+            color: var(--primary);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 5%;
+            background: var(--darker);
+        }
+        .testimonials-slider {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .testimonial {
+            padding: 50px;
+            background: linear-gradient(145deg, rgba(40,40,40,0.3), rgba(20,20,20,0.5));
+            border: 1px solid rgba(201, 169, 97, 0.1);
+            border-radius: 30px;
+        }
+        .testimonial-stars {
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+        .testimonial p {
+            font-size: 22px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        .testimonial-author img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+        }
+        .testimonial-author h5 {
+            font-size: 18px;
+        }
+        .testimonial-author span {
+            color: #888;
+            font-size: 14px;
+        }
+        
+        /* Booking Section */
+        .booking {
+            padding: 100px 5%;
+            background: linear-gradient(rgba(13,13,13,0.95), rgba(13,13,13,0.95)), url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920') center/cover fixed;
+        }
+        .booking-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, rgba(40,40,40,0.8), rgba(20,20,20,0.9));
+            border: 1px solid rgba(201, 169, 97, 0.2);
+            border-radius: 30px;
+            padding: 50px;
+        }
+        .booking-container h3 {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--primary);
+            font-weight: 500;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: var(--light);
+            font-family: inherit;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--gold);
+            border: none;
+            border-radius: 50px;
+            color: var(--dark);
+            font-family: inherit;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(201, 169, 97, 0.4);
+        }
+        
+        /* Contact */
+        .contact {
+            padding: 100px 5%;
+            background: var(--dark);
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .contact-card {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(145deg, rgba(40,40,40,0.3), rgba(20,20,20,0.5));
+            border: 1px solid rgba(201, 169, 97, 0.1);
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        .contact-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        .contact-card i {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        .contact-card h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        .contact-card p {
+            color: #888;
+        }
+        .contact-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--darker);
+            padding: 60px 5% 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .footer-logo {
+            font-size: 32px;
+            font-weight: 900;
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+        .footer-social a {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(201, 169, 97, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            font-size: 20px;
+            transition: all 0.3s;
+        }
+        .footer-social a:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: translateY(-5px);
+        }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: #666;
+        }
+        
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 65px;
+            height: 65px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 35px;
+            box-shadow: 0 5px 25px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            animation: pulse-wa 2s infinite;
+            text-decoration: none;
+        }
+        @keyframes pulse-wa {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+            70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        
+        /* AI Chatbot */
+        .chatbot-container {
+            position: fixed;
+            bottom: 110px;
+            left: 30px;
+            width: 380px;
+            background: var(--dark);
+            border: 1px solid rgba(201, 169, 97, 0.2);
+            border-radius: 20px;
+            overflow: hidden;
+            z-index: 998;
+            display: none;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        .chatbot-container.active { display: block; }
+        .chatbot-header {
+            background: var(--gold);
+            color: var(--dark);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chatbot-header h4 { font-size: 18px; }
+        .chatbot-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        .chatbot-messages {
+            height: 300px;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        .chat-message {
+            margin-bottom: 15px;
+            max-width: 85%;
+        }
+        .chat-message.bot {
+            background: rgba(201, 169, 97, 0.1);
+            border-radius: 15px 15px 15px 0;
+            padding: 12px 18px;
+        }
+        .chat-message.user {
+            background: var(--gold);
+            color: var(--dark);
+            border-radius: 15px 15px 0 15px;
+            padding: 12px 18px;
+            margin-left: auto;
+        }
+        .chatbot-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .chatbot-input input {
+            flex: 1;
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 25px;
+            color: var(--light);
+            font-family: inherit;
+        }
+        .chatbot-input button {
+            width: 45px;
+            height: 45px;
+            background: var(--gold);
+            border: none;
+            border-radius: 50%;
+            color: var(--dark);
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        
+        .chat-toggle {
+            position: fixed;
+            bottom: 110px;
+            left: 100px;
+            background: var(--gold);
+            color: var(--dark);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            z-index: 997;
+            box-shadow: 0 5px 20px rgba(201, 169, 97, 0.3);
+            border: none;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .menu-toggle { display: flex; }
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(3, 200px);
+            }
+            .gallery-item:first-child {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .hero p { font-size: 16px; }
+            .section-header h2 { font-size: 32px; }
+            .form-row { grid-template-columns: 1fr; }
+            .chatbot-container { width: calc(100% - 40px); left: 20px; }
+            .chat-toggle { left: 20px; bottom: 180px; }
+        }
+    </style>
+</head>
+<body class="nav-dark">
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo" id="loaderLogo">المطعم</div>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo" id="navLogo">المطعم</div>
+        <ul class="nav-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#features">مميزاتنا</a></li>
+            <li><a href="#menu">القائمة</a></li>
+            <li><a href="#gallery">معرض الصور</a></li>
+            <li><a href="#booking">احجز طاولة</a></li>
+        </ul>
+        <a href="#booking" class="nav-cta">احجز الآن</a>
+        <div class="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i> تجربة طعام فاخرة
+            </div>
+            <h1>اكتشف <span>أشهى المأكولات</span> العربية الأصيلة</h1>
+            <p>رحلة من النكهات الفريدة في أجواء راقية تجمع بين الأصالة والحداثة</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn-primary">
+                    <i class="fas fa-utensils"></i> استكشف القائمة
+                </a>
+                <a href="#booking" class="btn-secondary">احجز طاولتك</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <h2>لماذا <span>تختارنا</span>؟</h2>
+            <p>نقدم لك تجربة طعام استثنائية لا تُنسى</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>مكونات طازجة</h3>
+                <p>نستخدم أفضل المكونات الطازجة المحلية والمستوردة لضمان جودة لا مثيل لها</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <h3>طهاة محترفون</h3>
+                <p>فريق من أمهر الطهاة بخبرة تتجاوز 15 عاماً في فنون الطبخ العربي والعالمي</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>خدمة سريعة</h3>
+                <p>نضمن لك تقديم طلبك في أسرع وقت مع الحفاظ على أعلى معايير الجودة</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-couch"></i>
+                </div>
+                <h3>أجواء راقية</h3>
+                <p>تصميم داخلي أنيق يجمع بين الفخامة والراحة لتجربة طعام مميزة</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="section-header">
+            <h2>قائمة <span>الطعام</span></h2>
+            <p>تشكيلة متنوعة من ألذ الأطباق</p>
+        </div>
+        <div class="menu-categories">
+            <button class="menu-cat active">الكل</button>
+            <button class="menu-cat">المقبلات</button>
+            <button class="menu-cat">الأطباق الرئيسية</button>
+            <button class="menu-cat">المشويات</button>
+            <button class="menu-cat">الحلويات</button>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=300" alt="كبسة لحم">
+                <div class="menu-item-info">
+                    <h4>كبسة لحم ملكية</h4>
+                    <p>أرز بسمتي فاخر مع لحم غنم طري ومكسرات محمصة</p>
+                    <div class="menu-item-footer">
+                        <span class="price">85 ر.س</span>
+                        <button class="add-btn"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=300" alt="مشاوي">
+                <div class="menu-item-info">
+                    <h4>مشكل مشاوي فاخر</h4>
+                    <p>تشكيلة من أجود اللحوم المشوية على الفحم</p>
+                    <div class="menu-item-footer">
+                        <span class="price">120 ر.س</span>
+                        <button class="add-btn"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=300" alt="مندي">
+                <div class="menu-item-info">
+                    <h4>مندي دجاج</h4>
+                    <p>دجاج كامل مدخن مع أرز المندي الأصلي</p>
+                    <div class="menu-item-footer">
+                        <span class="price">65 ر.س</span>
+                        <button class="add-btn"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=300" alt="بيتزا">
+                <div class="menu-item-info">
+                    <h4>بيتزا إيطالية</h4>
+                    <p>عجينة طازجة مع صلصة الطماطم وجبن الموزاريلا</p>
+                    <div class="menu-item-footer">
+                        <span class="price">55 ر.س</span>
+                        <button class="add-btn"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery -->
+    <section class="gallery" id="gallery">
+        <div class="section-header">
+            <h2>معرض <span>الصور</span></h2>
+            <p>لمحة عن أجواء المطعم وأطباقنا</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800" alt="داخل المطعم">
+                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500" alt="طبق">
+                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500" alt="طعام">
+                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500" alt="مطعم">
+                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=500" alt="أجواء">
+                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="section-header">
+            <h2>آراء <span>عملائنا</span></h2>
+            <p>ما يقوله زوارنا الكرام عنا</p>
+        </div>
+        <div class="testimonials-slider">
+            <div class="testimonial">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"تجربة رائعة! الطعام لذيذ جداً والخدمة ممتازة. سأعود بالتأكيد مع عائلتي. أنصح الجميع بتجربة الكبسة الملكية."</p>
+                <div class="testimonial-author">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="عميل">
+                    <div>
+                        <h5>أحمد محمد</h5>
+                        <span>عميل دائم</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Booking Section -->
+    <section class="booking" id="booking">
+        <div class="section-header">
+            <h2>احجز <span>طاولتك</span></h2>
+            <p>احجز طاولتك الآن واستمتع بتجربة طعام لا تُنسى</p>
+        </div>
+        <div class="booking-container">
+            <h3>نموذج الحجز</h3>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <input type="text" placeholder="أدخل اسمك" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>رقم الجوال</label>
+                        <input type="tel" placeholder="05xxxxxxxx" required>
+                    </div>
+                    <div class="form-group">
+                        <label>عدد الأشخاص</label>
+                        <select required>
+                            <option>2 أشخاص</option>
+                            <option>3-4 أشخاص</option>
+                            <option>5-6 أشخاص</option>
+                            <option>7+ أشخاص</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>التاريخ</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الوقت</label>
+                        <input type="time" required>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-check-circle"></i> تأكيد الحجز
+                </button>
+            </form>
+        </div>
+    </section>
+    
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="section-header">
+            <h2>تواصل <span>معنا</span></h2>
+            <p>نحن هنا لخدمتكم</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h4>العنوان</h4>
+                <p>الرياض، حي العليا<br>شارع الأمير محمد بن عبدالعزيز</p>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-phone-alt"></i>
+                <h4>اتصل بنا</h4>
+                <a href="tel:+966561050019" id="contactPhone">0561050019</a>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-clock"></i>
+                <h4>ساعات العمل</h4>
+                <p>يومياً من 12 ظهراً<br>حتى 12 منتصف الليل</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo" id="footerLogo">المطعم</div>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-snapchat"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة 2024 - تصميم وتطوير بواسطة وليد</p>
+        </div>
+    </footer>
+    
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/966561050019" class="whatsapp-float" target="_blank" id="waBtn">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <!-- AI Chatbot -->
+    <button class="chat-toggle" onclick="toggleChat()">
+        <i class="fas fa-robot"></i> مساعد ذكي
+    </button>
+    
+    <div class="chatbot-container" id="chatbot">
+        <div class="chatbot-header">
+            <h4><i class="fas fa-robot"></i> المساعد الذكي</h4>
+            <button class="chatbot-close" onclick="toggleChat()">&times;</button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="chat-message bot">
+                أهلاً بك! أنا المساعد الذكي. كيف يمكنني مساعدتك اليوم؟ يمكنني الإجابة عن أسئلتك حول القائمة، الحجز، أو أي استفسار آخر.
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" placeholder="اكتب رسالتك..." id="chatInput" onkeypress="if(event.key==='Enter')sendMessage()">
+            <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    
+    <script>
+        // Get URL parameters
+        const params = new URLSearchParams(window.location.search);
+        const restaurantName = params.get('name') || 'مطعم الريف';
+        const phone = params.get('phone') || '966561050019';
+        
+        // Update all restaurant names
+        document.getElementById('pageTitle').textContent = restaurantName + ' - أشهى المأكولات';
+        document.getElementById('loaderLogo').textContent = restaurantName;
+        document.getElementById('navLogo').textContent = restaurantName;
+        document.getElementById('footerLogo').textContent = restaurantName;
+        
+        // Update phone number
+        document.getElementById('contactPhone').textContent = phone.replace('966', '0');
+        document.getElementById('contactPhone').href = 'tel:+' + phone;
+        document.getElementById('waBtn').href = 'https://wa.me/' + phone;
+        
+        // Hide loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1500);
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+        
+        // Chatbot
+        function toggleChat() {
+            document.getElementById('chatbot').classList.toggle('active');
+        }
+        
+        const botResponses = {
+            'قائمة': 'لدينا تشكيلة متنوعة تشمل: كبسة لحم ملكية (85 ر.س)، مشكل مشاوي (120 ر.س)، مندي دجاج (65 ر.س)، وأطباق أخرى كثيرة!',
+            'حجز': 'يمكنك الحجز من خلال النموذج في الموقع أو الاتصال على الرقم ' + phone.replace('966', '0'),
+            'عنوان': 'نحن في الرياض، حي العليا، شارع الأمير محمد بن عبدالعزيز',
+            'وقت': 'نعمل يومياً من 12 ظهراً حتى 12 منتصف الليل',
+            'توصيل': 'نعم نوفر خدمة التوصيل! يمكنك الطلب عبر الواتساب أو الاتصال',
+            'عروض': 'لدينا عرض خاص: خصم 20% على الطلبات العائلية! تواصل معنا للتفاصيل',
+        };
+        
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+            
+            const messages = document.getElementById('chatMessages');
+            messages.innerHTML += `<div class="chat-message user">${msg}</div>`;
+            input.value = '';
+            
+            setTimeout(() => {
+                let response = 'شكراً لتواصلك! للمزيد من المعلومات يمكنك التواصل معنا عبر الواتساب أو الاتصال مباشرة.';
+                for (let key in botResponses) {
+                    if (msg.includes(key)) {
+                        response = botResponses[key];
+                        break;
+                    }
+                }
+                messages.innerHTML += `<div class="chat-message bot">${response}</div>`;
+                messages.scrollTop = messages.scrollHeight;
+            }, 800);
+        }
+        
+        // Booking form
+        document.getElementById('bookingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const waMsg = encodeURIComponent('السلام عليكم، أريد حجز طاولة');
+            window.open('https://wa.me/' + phone + '?text=' + waMsg, '_blank');
+        });
+    </script>
+    <script src="shared-nav.js"></script>
+</body>
+</html>

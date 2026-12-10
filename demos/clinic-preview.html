@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">المركز الطبي - رعاية صحية متميزة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="shared-nav.css">
+    <style>
+        :root {
+            --primary: #0077b6;
+            --primary-light: #00b4d8;
+            --primary-dark: #023e8a;
+            --accent: #48cae4;
+            --dark: #1a1a2e;
+            --light: #fff;
+            --gradient: linear-gradient(135deg, #0077b6 0%, #00b4d8 50%, #48cae4 100%);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        /* Loader */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        .loader.hidden { opacity: 0; visibility: hidden; }
+        .loader-content { text-align: center; }
+        .loader-logo {
+            font-size: 42px;
+            font-weight: 900;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 1.5s infinite;
+        }
+        .loader-icon {
+            font-size: 60px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s infinite;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 15px 5%;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+        }
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo i { color: var(--primary); }
+        .logo span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--primary); }
+        
+        .nav-cta {
+            background: var(--gradient);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0, 119, 182, 0.3);
+        }
+        .nav-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 119, 182, 0.4);
+        }
+        
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background: var(--primary);
+            transition: 0.3s;
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #f0f9ff 0%, #fff 50%, #e0f2fe 100%);
+            overflow: hidden;
+        }
+        .hero-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") no-repeat bottom;
+            background-size: cover;
+        }
+        
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 48px 5% 100px;
+            position: relative;
+        }
+        .hero-content { z-index: 1; }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 119, 182, 0.1);
+            border: 1px solid rgba(0, 119, 182, 0.2);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 14px;
+            color: var(--primary);
+            margin-bottom: 25px;
+            animation: fadeInUp 1s;
+        }
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--dark);
+            animation: fadeInUp 1s 0.2s both;
+        }
+        .hero h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 35px;
+            line-height: 1.8;
+            animation: fadeInUp 1s 0.4s both;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s 0.6s both;
+        }
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 30px rgba(0, 119, 182, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 119, 182, 0.4);
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 16px 38px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .hero-image {
+            position: relative;
+            animation: fadeInRight 1s 0.4s both;
+        }
+        .hero-image img {
+            width: 100%;
+            max-width: 550px;
+            border-radius: 30px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+        .hero-card {
+            position: absolute;
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .hero-card-1 { top: 30px; left: -40px; }
+        .hero-card-2 { bottom: 50px; right: -30px; }
+        .hero-card i {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+        .hero-card h4 { font-size: 24px; color: var(--primary); }
+        .hero-card p { font-size: 13px; color: #888; }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* Stats */
+        .stats {
+            padding: 80px 5%;
+            background: white;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(145deg, #f8fcff, #fff);
+            border: 1px solid rgba(0, 119, 182, 0.1);
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 119, 182, 0.15);
+        }
+        .stat-card i {
+            font-size: 40px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        .stat-card h3 {
+            font-size: 42px;
+            font-weight: 900;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        .stat-card p { color: #666; font-size: 16px; }
+        
+        /* Services */
+        .services {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, #f0f9ff 0%, #fff 100%);
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-header h2 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        .section-header h2 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-header p { color: #888; font-size: 18px; }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .service-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.4s;
+            border: 1px solid rgba(0, 119, 182, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0, 119, 182, 0.15);
+        }
+        .service-icon {
+            width: 90px;
+            height: 90px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+        }
+        .service-icon i {
+            font-size: 36px;
+            color: white;
+        }
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        .service-card p {
+            color: #888;
+            line-height: 1.8;
+        }
+        
+        /* Doctors */
+        .doctors {
+            padding: 100px 5%;
+            background: white;
+        }
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .doctor-card {
+            text-align: center;
+            background: linear-gradient(145deg, #f8fcff, #fff);
+            border: 1px solid rgba(0, 119, 182, 0.1);
+            border-radius: 25px;
+            padding: 40px;
+            transition: all 0.3s;
+        }
+        .doctor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 119, 182, 0.15);
+        }
+        .doctor-card img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid rgba(0, 119, 182, 0.1);
+            margin-bottom: 20px;
+        }
+        .doctor-card h4 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+        .doctor-card span {
+            color: var(--primary);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 15px;
+        }
+        .doctor-card p {
+            color: #888;
+            font-size: 14px;
+        }
+        
+        /* Booking */
+        .booking {
+            padding: 100px 5%;
+            background: var(--gradient);
+            color: white;
+            position: relative;
+        }
+        .booking::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .booking .section-header h2 { color: white; }
+        .booking .section-header h2 span { color: #90e0ef; -webkit-text-fill-color: #90e0ef; }
+        .booking .section-header p { color: rgba(255,255,255,0.8); }
+        
+        .booking-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        .booking-container h3 {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--dark);
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            background: #f8fcff;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            color: var(--dark);
+            font-family: inherit;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--gradient);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-family: inherit;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 119, 182, 0.4);
+        }
+        
+        /* Contact */
+        .contact {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, #f0f9ff 0%, #fff 100%);
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .contact-card {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border: 1px solid rgba(0, 119, 182, 0.1);
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 119, 182, 0.15);
+        }
+        .contact-card i {
+            font-size: 40px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        .contact-card h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        .contact-card p { color: #888; }
+        .contact-card a {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: 700;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 5% 30px;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .footer-logo i { color: var(--accent); }
+        .footer-logo span { color: var(--accent); }
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+        .footer-social a {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(72, 202, 228, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            font-size: 20px;
+            transition: all 0.3s;
+        }
+        .footer-social a:hover {
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-5px);
+        }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: #666;
+        }
+        
+        /* WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 65px;
+            height: 65px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 35px;
+            box-shadow: 0 5px 25px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            animation: pulse-wa 2s infinite;
+            text-decoration: none;
+        }
+        @keyframes pulse-wa {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+            70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .menu-toggle { display: flex; }
+            .hero-container { grid-template-columns: 1fr; text-align: center; }
+            .hero-image { order: -1; }
+            .hero-buttons { justify-content: center; }
+            .hero-card { display: none; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .section-header h2 { font-size: 32px; }
+            .form-row { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="nav-light">
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <i class="fas fa-heartbeat loader-icon"></i>
+            <div class="loader-logo" id="loaderLogo">المركز الطبي</div>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">
+            <i class="fas fa-hospital"></i>
+            <span id="navLogo">المركز الطبي</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#services">خدماتنا</a></li>
+            <li><a href="#doctors">أطباؤنا</a></li>
+            <li><a href="#booking">احجز موعد</a></li>
+            <li><a href="#contact">اتصل بنا</a></li>
+        </ul>
+        <a href="#booking" class="nav-cta">احجز موعدك</a>
+        <div class="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-wave"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-shield-alt"></i> معتمد من وزارة الصحة
+                </div>
+                <h1>صحتك <span>أولويتنا</span> الأولى</h1>
+                <p>نقدم لكم رعاية طبية متكاملة بأحدث التقنيات والأجهزة الطبية وبأيدي نخبة من الأطباء المتخصصين</p>
+                <div class="hero-buttons">
+                    <a href="#booking" class="btn-primary">
+                        <i class="fas fa-calendar-check"></i> احجز موعدك
+                    </a>
+                    <a href="#services" class="btn-secondary">خدماتنا</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=600" alt="المركز الطبي">
+                <div class="hero-card hero-card-1">
+                    <i class="fas fa-user-md"></i>
+                    <div>
+                        <h4>+15</h4>
+                        <p>طبيب متخصص</p>
+                    </div>
+                </div>
+                <div class="hero-card hero-card-2">
+                    <i class="fas fa-smile"></i>
+                    <div>
+                        <h4>+10K</h4>
+                        <p>مريض سعيد</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Stats -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-user-md"></i>
+                <h3>15+</h3>
+                <p>طبيب متخصص</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-procedures"></i>
+                <h3>10K+</h3>
+                <p>مريض تمت معالجته</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-award"></i>
+                <h3>12</h3>
+                <p>سنة خبرة</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-stethoscope"></i>
+                <h3>20+</h3>
+                <p>تخصص طبي</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <h2>خدماتنا <span>الطبية</span></h2>
+            <p>نقدم مجموعة شاملة من الخدمات الطبية المتخصصة</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-tooth"></i>
+                </div>
+                <h3>طب الأسنان</h3>
+                <p>علاج وتجميل الأسنان بأحدث التقنيات والمواد العالمية</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <h3>طب العيون</h3>
+                <p>فحوصات شاملة للعين وعمليات تصحيح النظر بالليزر</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-baby"></i>
+                </div>
+                <h3>طب الأطفال</h3>
+                <p>رعاية متكاملة لصحة طفلك من الولادة حتى المراهقة</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3>طب القلب</h3>
+                <p>تشخيص وعلاج أمراض القلب والأوعية الدموية</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-bone"></i>
+                </div>
+                <h3>العظام والمفاصل</h3>
+                <p>علاج إصابات العظام والمفاصل وإعادة التأهيل</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-x-ray"></i>
+                </div>
+                <h3>الأشعة والتصوير</h3>
+                <p>أحدث أجهزة التصوير الطبي والأشعة المقطعية</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Doctors -->
+    <section class="doctors" id="doctors">
+        <div class="section-header">
+            <h2>نخبة <span>أطبائنا</span></h2>
+            <p>فريق من أفضل الأطباء المتخصصين في مختلف المجالات</p>
+        </div>
+        <div class="doctors-grid">
+            <div class="doctor-card">
+                <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="طبيب">
+                <h4>د. أحمد محمد</h4>
+                <span>استشاري طب الأسنان</span>
+                <p>خبرة 15 عاماً في طب وتجميل الأسنان</p>
+            </div>
+            <div class="doctor-card">
+                <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="طبيبة">
+                <h4>د. سارة العلي</h4>
+                <span>استشارية طب العيون</span>
+                <p>متخصصة في عمليات الليزك والمياه البيضاء</p>
+            </div>
+            <div class="doctor-card">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="طبيب">
+                <h4>د. خالد العمري</h4>
+                <span>استشاري طب الأطفال</span>
+                <p>رعاية متكاملة لصحة الأطفال والمواليد</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Booking -->
+    <section class="booking" id="booking">
+        <div class="section-header">
+            <h2>احجز <span>موعدك</span></h2>
+            <p>احجز موعدك الآن واحصل على أفضل رعاية طبية</p>
+        </div>
+        <div class="booking-container">
+            <h3>نموذج الحجز</h3>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <input type="text" placeholder="أدخل اسمك" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>رقم الجوال</label>
+                        <input type="tel" placeholder="05xxxxxxxx" required>
+                    </div>
+                    <div class="form-group">
+                        <label>التخصص المطلوب</label>
+                        <select required>
+                            <option>طب الأسنان</option>
+                            <option>طب العيون</option>
+                            <option>طب الأطفال</option>
+                            <option>طب القلب</option>
+                            <option>العظام والمفاصل</option>
+                            <option>أخرى</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>التاريخ المفضل</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الوقت المفضل</label>
+                        <select required>
+                            <option>صباحاً (9-12)</option>
+                            <option>ظهراً (12-4)</option>
+                            <option>مساءً (4-9)</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-calendar-check"></i> تأكيد الحجز
+                </button>
+            </form>
+        </div>
+    </section>
+    
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="section-header">
+            <h2>تواصل <span>معنا</span></h2>
+            <p>نحن هنا لخدمتكم على مدار الساعة</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h4>العنوان</h4>
+                <p>الرياض، حي الملز<br>طريق خريص</p>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-phone-alt"></i>
+                <h4>اتصل بنا</h4>
+                <a href="tel:+966561050019" id="contactPhone">0561050019</a>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-clock"></i>
+                <h4>ساعات العمل</h4>
+                <p>السبت - الخميس<br>9 صباحاً - 10 مساءً</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-hospital"></i>
+                <span id="footerLogo">المركز الطبي</span>
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-snapchat"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة 2024 - تصميم وتطوير بواسطة وليد</p>
+        </div>
+    </footer>
+    
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/966561050019" class="whatsapp-float" target="_blank" id="waBtn">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const clinicName = params.get('name') || 'المركز الطبي';
+        const phone = params.get('phone') || '966561050019';
+        
+        document.getElementById('pageTitle').textContent = clinicName + ' - رعاية صحية متميزة';
+        document.getElementById('loaderLogo').textContent = clinicName;
+        document.getElementById('navLogo').textContent = clinicName;
+        document.getElementById('footerLogo').textContent = clinicName;
+        
+        document.getElementById('contactPhone').textContent = phone.replace('966', '0');
+        document.getElementById('contactPhone').href = 'tel:+' + phone;
+        document.getElementById('waBtn').href = 'https://wa.me/' + phone;
+        
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1500);
+        });
+        
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+        
+        document.getElementById('bookingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const waMsg = encodeURIComponent('السلام عليكم، أريد حجز موعد');
+            window.open('https://wa.me/' + phone + '?text=' + waMsg, '_blank');
+        });
+    </script>
+    <script src="shared-nav.js"></script>
+</body>
+</html>

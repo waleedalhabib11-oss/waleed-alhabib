@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>معرض العينات الهندسية والتجارية المختبرة — AVC</title>
+<meta name="description" content="عينات عمل حقيقية ومختبرة فعليًا من بناء AVC: مخطط قاعدة بيانات MySQL، استعلامات تقارير، سكربتات فحص جودة، وقوالب أنظمة أعمال عربية."/>
+<style>
+:root{
+  --bg:#080B24;--card:#101E38;--card2:#142448;--code:#070D1F;
+  --cyan:#28B8E8;--gold:#D4A84B;--galaxy:#6846D9;--text:#E9EEF5;--muted:#8FA3BE;--line:rgba(233,238,245,.13);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Tahoma,"Segoe UI",Arial,sans-serif;color:var(--text);line-height:1.75;
+  background:radial-gradient(950px 480px at 90% -10%,rgba(104,70,217,.22),transparent 55%),
+             radial-gradient(800px 400px at 10% 0%,rgba(40,184,232,.14),transparent 50%),var(--bg);
+}
+a{color:var(--cyan);text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 64px}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:22px}
+.btn{display:inline-block;padding:10px 16px;border-radius:12px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.btn.cta{background:var(--cyan);color:#061224;border-color:transparent;font-weight:800}
+h1{margin:0 0 8px;font-size:clamp(1.35rem,3.5vw,1.9rem)}
+.lead{color:var(--muted);margin:0 0 18px}
+.honesty{background:rgba(212,168,75,.1);border:1px solid rgba(212,168,75,.4);border-radius:14px;padding:12px 16px;margin-bottom:22px;font-size:.88rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+.panel h2{margin:0 0 8px;font-size:1.12rem;color:var(--gold)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.74rem;font-weight:700;background:rgba(40,184,232,.14);color:var(--cyan);border:1px solid rgba(40,184,232,.35);margin-bottom:8px}
+.rtl-scroll{direction:ltr;overflow-y:auto;max-height:310px;border-radius:12px;border:1px solid var(--line);background:var(--code)}
+.code-ltr{direction:ltr;text-align:left;padding:14px;margin:0;font-family:Consolas,Monaco,monospace;font-size:.82rem;color:#cfe4ff;overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}}
+.mini{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.mini h3{margin:0 0 6px;font-size:.95rem;color:var(--cyan)}
+.mini p{margin:0;color:var(--muted);font-size:.84rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a class="btn" href="/">→ العودة لبوابة خدمات AVC</a>
+    <div>
+      <a class="btn" href="/nitaqat-check.html">أداة نطاقات التفاعلية</a>
+      <a class="btn cta" href="/#request-form">اطلب خدمة مماثلة</a>
+    </div>
+  </nav>
+
+  <h1>معرض العينات الهندسية والتجارية المختبرة — AVC</h1>
+  <p class="lead">نماذج عملية حقيقية مبنية ومختبرة فعليًا داخل مستودع الشركة لإثبات جودة التنفيذ قبل التعاقد.</p>
+
+  <div class="honesty">
+    <b>شفافية كاملة:</b> جميع ما يُعرض هنا أكواد وهياكل وقوالب حقيقية مختبرة آليًا من بناء AVC وسجل الأعمال الموثق. لا نعرض أسماء عملاء وهميين أو شهادات مختلقة.
+  </div>
+
+  <section class="panel" id="mysql-erd">
+    <span class="badge">القسم 3 · قواعد البيانات وواجهات الربط</span>
+    <h2>1) هيكلة قاعدة بيانات متجر إلكتروني ومخزون (7 جداول + قيود سلامة البيانات)</h2>
+    <p class="lead">المشكلة التي يحلها التصميم: منع اختلاف رصيد المخزون عن المبيعات الفعلية عبر حساب الرصيد من جدول الحركات وليس التعديل اليدوي العشوائي، مع اجتياز 23 فحص قواعد بيانات آليًا.</p>
+    <div class="rtl-scroll">
+<pre class="code-ltr">-- مقتطف حقيقي من حزمة تسليم AVC المختبرة (MySQL 8 / MariaDB, utf8mb4)
+CREATE TABLE products (
+  product_id INT AUTO_INCREMENT PRIMARY KEY,
+  category_id INT NOT NULL,
+  sku VARCHAR(40) NOT NULL UNIQUE,
+  name_ar VARCHAR(160) NOT NULL,
+  unit_price DECIMAL(10,2) NOT NULL CHECK (unit_price >= 0),
+  cost_price DECIMAL(10,2) NOT NULL CHECK (cost_price >= 0),
+  reorder_level INT NOT NULL DEFAULT 5 CHECK (reorder_level >= 0),
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  FOREIGN KEY (category_id) REFERENCES categories(category_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE stock_movements (
+  movement_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  product_id INT NOT NULL,
+  movement_type ENUM('purchase','sale','return','adjustment') NOT NULL,
+  qty_delta INT NOT NULL,
+  reference_order_id BIGINT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT chk_movement_sign CHECK (
+    (movement_type IN ('purchase','return') AND qty_delta > 0) OR
+    (movement_type = 'sale' AND qty_delta < 0) OR
+    (movement_type = 'adjustment' AND qty_delta <> 0)
+  ),
+  FOREIGN KEY (product_id) REFERENCES products(product_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;</pre>
+    </div>
+    <p style="margin-top:12px"><a class="btn cta" href="/?service=svc-backend-db-api#request-form">اطلب تصميم قاعدة بيانات أو API لمشروعك</a></p>
+  </section>
+
+  <section class="panel" id="sql-reports">
+    <span class="badge">القسم 7 · تحليل البيانات وتنظيفها والتقارير</span>
+    <h2>2) استعلامات تقارير الإدارة الجاهزة (الربحية + تنبيه نقص المخزون + الطلبات غير المسددة)</h2>
+    <div class="rtl-scroll">
+<pre class="code-ltr">-- تقرير الأصناف الأعلى ربحية ومبيعًا + تنبيه حد إعادة الطلب
+SELECT
+  p.sku,
+  p.name_ar,
+  SUM(oi.quantity) AS units_sold,
+  SUM(oi.quantity * oi.unit_price) AS gross_sales,
+  SUM(oi.quantity * (oi.unit_price - p.cost_price)) AS gross_profit
+FROM order_items oi
+JOIN orders o ON o.order_id = oi.order_id
+JOIN products p ON p.product_id = oi.product_id
+WHERE o.status IN ('paid','shipped','delivered')
+GROUP BY p.product_id, p.sku, p.name_ar
+ORDER BY gross_profit DESC;</pre>
+    </div>
+    <p style="margin-top:12px"><a class="btn cta" href="/?service=svc-data-cleaning-analytics#request-form">اطلب تنظيف بياناتك وبناء تقاريرك</a></p>
+  </section>
+
+  <section class="panel" id="qa-suite">
+    <span class="badge">القسم 10 · فحص الجودة واكتشاف الأخطاء</span>
+    <h2>3) منهجية الفحص الآلي واكتشاف الأخطاء قبل التسليم</h2>
+    <div class="grid">
+      <div class="mini">
+        <h3>فحص القيود الحدية والمنطقية</h3>
+        <p>اختبار رفض الكميات السالبة، ومنع تكرار رقم الصنف في الطلب الواحد، والتحقق من مطابقة إجمالي الفاتورة للمدفوعات.</p>
+      </div>
+      <div class="mini">
+        <h3>فحص الأمان وتجربة الجوال العربية</h3>
+        <p>فحص اتجاه الواجهات من اليمين إلى اليسار، موقع شريط التمرير، حماية النماذج من المدخلات الضارة، وتوافق شاشات الهاتف.</p>
+      </div>
+    </div>
+    <p style="margin-top:12px"><a class="btn cta" href="/?service=svc-qa-testing-bugs#request-form">اطلب تدقيق جودة لموقعك أو نظامك</a></p>
+  </section>
+
+  <section class="panel" id="web-templates">
+    <span class="badge">الأقسام 1 و9 · المواقع والواجهات والقوالب القطاعية</span>
+    <h2>4) نماذج الواجهات العربية المتجاوبة والأدوات الحية</h2>
+    <div class="grid">
+      <div class="mini">
+        <h3>أداة فحص نطاقات التفاعلية للمنشآت</h3>
+        <p>حاسبة ويب عربية فورية مبنية بالكامل وتعمل على المتصفح بدون تعقيد. <a href="/nitaqat-check.html">افتح الأداة الحية</a></p>
+      </div>
+      <div class="mini">
+        <h3>حاسبة تسعير المنتجات البرمجية وقوائم الإطلاق</h3>
+        <p>أدوات ويب وصفحات منتجات عربية وإنجليزية سريعة التحميل. <a href="/saas-pricing-calculator.html">افتح حاسبة التسعير</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="enterprise-systems">
+    <span class="badge">الأقسام 2 و4 · الأنظمة المؤسسية والوكلاء الآليون</span>
+    <h2>5) الأنظمة التشغيلية الموثقة ومنظومة الوكلاء السحابية</h2>
+    <div class="grid" id="ai-governance">
+      <div class="mini">
+        <h3>أنظمة الصلاحيات ومسارات العمل وتخصيص ERP</h3>
+        <p>خبرة موثقة في بناء منصات سير العمل الإداري والمالي وتخصيص وحدات المشاريع والمحاسبة والموارد البشرية وربط الواجهات البرمجية.</p>
+      </div>
+      <div class="mini">
+        <h3>منظومة الوكلاء بحوكمة صارمة</h3>
+        <p>وكلاء متخصصون للفرز والتصنيف والتقارير يعملون 24/7 على السحابة مع فصل قاطع بين المهام الآلية والقرارات التي تتطلب اعتماد الإدارة.</p>
+      </div>
+    </div>
+    <p style="margin-top:12px"><a class="btn cta" href="/?service=svc-mobile-systems#request-form">اطلب توصيف مشروعك المؤسسي</a></p>
+  </section>
+</div>
+</body>
+</html>

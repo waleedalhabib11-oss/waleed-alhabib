@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>الدفع عبر طويق باي — AVC</title>
+<meta name="description" content="ادفع لخدمات AVC عبر طويق باي (مدى/فيزا/ماستركارد) دون الاعتماد على PayPal."/>
+<style>
+:root{--bg:#071018;--card:#0d1824;--line:#1c3348;--text:#e8eef5;--muted:#8fa3b8;--accent:#2ec4b6;--gold:#d4a84b;--danger:#c45}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(800px 400px at 100% 0,rgba(46,196,182,.14),transparent),var(--bg);color:var(--text);line-height:1.75}
+main{max-width:720px;margin:0 auto;padding:28px 16px 56px}
+h1{margin:0 0 8px;font-size:1.45rem}
+.muted{color:var(--muted);font-size:.92rem}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card);margin:14px 0}
+label{display:block;margin:10px 0 4px;font-weight:700}
+input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#0a1420;color:var(--text);font:inherit}
+.btn{display:inline-block;margin-top:14px;padding:12px 18px;border:0;border-radius:12px;background:var(--accent);color:#042018;font-weight:800;cursor:pointer;font:inherit}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.err{color:#f88;margin-top:10px}
+.ok{color:var(--accent);margin-top:10px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:.8rem;color:var(--gold)}
+a{color:var(--accent)}
+.nav a{margin-inline-end:12px;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <nav class="nav"><a href="/services/">الخدمات</a><a href="/discover/">الاكتشاف</a></nav>
+  <h1>ادفع عبر طويق باي</h1>
+  <p class="muted">دفع إلكتروني محلي (مدى / فيزا / ماستركارد). لا يُحتسب إيراداً إلا بعد تأكيد الويب هوك من البوابة.</p>
+  <p><span class="badge" id="gw">فحص البوابة…</span></p>
+
+  <form class="card" id="form">
+    <label for="sku">الخدمة أو المنتج</label>
+    <select id="sku" required></select>
+    <label for="name">الاسم</label>
+    <input id="name" required maxlength="100" autocomplete="name" placeholder="اسمك أو اسم المنشأة"/>
+    <label for="phone">الجوال (سعودي)</label>
+    <input id="phone" required inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx"/>
+    <button class="btn" type="submit" id="go">إنشاء رابط الدفع</button>
+    <p class="err" id="err" hidden></p>
+    <p class="ok" id="ok" hidden></p>
+  </form>
+
+  <div class="card muted">
+    <p>بعد الدفع الناجح تؤكد البوابة عبر الويب هوك. قبول إنشاء الرابط ≠ تحصيل.</p>
+    <p>Webhook المتوقع لدى طويق:</p>
+    <p dir="ltr"><code id="wh">/api/webhooks/tuwaiqpay-payment</code></p>
+  </div>
+</main>
+<script>
+(async function(){
+  const gw=document.getElementById('gw');
+  const sku=document.getElementById('sku');
+  const err=document.getElementById('err');
+  const ok=document.getElementById('ok');
+  const go=document.getElementById('go');
+  try{
+    const st=await fetch('/api/payments/tuwaiq/status').then(r=>r.json());
+    gw.textContent = st.configured ? 'طويق باي: مهيأ' : 'طويق باي: غير مهيأ — يلزم ضبط البيئة';
+    gw.style.borderColor = st.configured ? 'rgba(46,196,182,.5)' : 'rgba(200,80,80,.5)';
+  }catch{ gw.textContent='تعذر فحص البوابة'; }
+
+  try{
+    const cat=await fetch('/api/payments/catalog').then(r=>r.json());
+    for(const it of (cat.catalog?.items||[])){
+      const o=document.createElement('option');
+      o.value=it.id;
+      o.textContent=it.titleAr+' — '+it.amountSar+' ر.س';
+      sku.appendChild(o);
+    }
+  }catch{
+    err.hidden=false; err.textContent='تعذر تحميل الكتالوج';
+  }
+
+  document.getElementById('form').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    err.hidden=true; ok.hidden=true; go.disabled=true;
+    try{
+      const res=await fetch('/api/payments/tuwaiq/checkout',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          skuId: sku.value,
+          customerName: document.getElementById('name').value.trim(),
+          customerPhone: document.getElementById('phone').value.trim()
+        })
+      });
+      const data=await res.json();
+      if(!res.ok || !data.ok){
+        throw new Error(data.messageAr || data.error || 'فشل إنشاء الدفع');
+      }
+      ok.hidden=false;
+      ok.textContent='تم إنشاء الفاتورة. جارٍ التحويل لصفحة الدفع…';
+      location.href=data.checkoutUrl;
+    }catch(ex){
+      err.hidden=false;
+      err.textContent=ex.message||'خطأ';
+      go.disabled=false;
+    }
+  });
+})();
+</script>
+</body>
+</html>
