@@ -1,5 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AVC">
-  <rect width="64" height="64" rx="14" fill="#0F5C4C"/>
-  <text x="32" y="40" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#F7F6F4">AVC</text>
-  <rect x="16" y="46" width="32" height="3" rx="1.5" fill="#C4A35A"/>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1B3A6B"/>
+      <stop offset="55%" stop-color="#2E6BFF"/>
+      <stop offset="100%" stop-color="#6B5CFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#g)"/>
+  <circle cx="46" cy="18" r="3" fill="#9AD7FF" opacity=".9"/>
+  <circle cx="18" cy="48" r="2" fill="#C7B8FF" opacity=".8"/>
+  <text x="32" y="39" text-anchor="middle" font-family="Segoe UI,Tahoma,sans-serif" font-size="17" font-weight="700" fill="#F4F7FF">AVC</text>
 </svg>
