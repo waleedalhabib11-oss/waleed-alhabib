@@ -1,13 +1,20 @@
 {
-  "updatedAt": "2026-12-10T02:25:00.000Z",
-  "identity": "وليد الحبيب — مستقل — الرياض",
-  "tradeMark": "AVC للحلول الرقمية للمنشآت",
-  "home": "https://waleedalhabib11-oss.github.io/waleed-alhabib/",
-  "services": "https://waleedalhabib11-oss.github.io/waleed-alhabib/services.html",
-  "portfolio": "https://waleedalhabib11-oss.github.io/waleed-alhabib/portfolio.html",
-  "request": "https://waleedalhabib11-oss.github.io/waleed-alhabib/request.html",
-  "about": "https://waleedalhabib11-oss.github.io/waleed-alhabib/about.html",
-  "contact": "https://waleedalhabib11-oss.github.io/waleed-alhabib/contact.html",
+  "updatedAt": "2026-12-13T01:07:38.770Z",
   "payhip": "https://payhip.com/b/jMmQH",
-  "whatsapp": "https://wa.me/966533667844"
+  "storefront": "https://waleedalhabib11-oss.github.io/revenue-engine-site/services.html",
+  "forHire": "https://waleedalhabib11-oss.github.io/revenue-engine-site/for-hire.html",
+  "whatsapp": "https://wa.me/966533667844",
+  "posts": [
+    {
+      "channel": "reddit_forhire",
+      "title": "[For Hire] Arabic Excel/Sheets systems — installments, invoices, HR dashboards"
+    },
+    {
+      "channel": "indiehackers",
+      "title": "Shipped: Arabic installments + invoices Excel for SMEs ($12)"
+    },
+    {
+      "channel": "arabic_whatsapp_status"
+    }
+  ]
 }
