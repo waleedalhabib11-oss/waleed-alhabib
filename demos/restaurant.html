@@ -24,8 +24,15 @@ nav{display:flex;gap:14px;flex-wrap:wrap;font-size:.95rem}
 .btn-g{background:transparent;border:1px solid var(--line);color:var(--ink);margin-inline-start:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;padding:36px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;overflow:hidden}
-.card .ph{height:120px;border-radius:12px;margin-bottom:12px;background:linear-gradient(135deg,#292524,#44403c)}
+.card .ph{height:150px;border-radius:12px;margin-bottom:12px;overflow:hidden;background:#292524}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.cats button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 12px;font:inherit;cursor:pointer}
+.cats button.active{background:rgba(212,165,116,.18);color:var(--gold);border-color:var(--gold)}
 .card h3{margin:0 0 4px;font-family:"El Messiri",serif}.card .price{color:var(--gold);font-weight:800}
+.hero{position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=70') center/cover;opacity:.28;filter:saturate(.9)}
+.hero .wrap{position:relative;z-index:1}
 .section{padding:28px 0}h2{font-family:"El Messiri",serif;margin:0 0 12px}
 .form label{display:block;margin:10px 0 4px;font-weight:600}
 .form input,.form select,.form textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#0c0a09;color:var(--ink);font:inherit}
@@ -50,9 +57,10 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);margin
   </div>
 </header>
 <section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap">
     <h1>مذاق أصيل… تجربة عصرية</h1>
-    <p>عرض موقع مطعم عربي متجاوب: قائمة، فروع، حجز طاولة، وطلب أونلاين تجريبي.</p>
+    <p>عرض موقع مطعم عربي متجاوب: قائمة بصور، تصنيفات، فروع، حجز طاولة، وطلب أونلاين تجريبي.</p>
     <a class="btn btn-p" href="#reserve">احجز طاولة</a>
     <a class="btn btn-g" href="#menu">تصفح القائمة</a>
   </div>
@@ -60,11 +68,17 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);margin
 <section class="section" id="menu">
   <div class="wrap">
     <h2>القائمة</h2>
-    <div class="grid">
-      <article class="card"><div class="ph" style="background:linear-gradient(135deg,#78350f,#a16207)"></div><h3>كبسة لحم</h3><p style="color:var(--muted);margin:0">أرز بسمتي وتوابل نجدية</p><div class="price">٦٨ ر.س</div></article>
-      <article class="card"><div class="ph" style="background:linear-gradient(135deg,#365314,#4d7c0f)"></div><h3>سلطة مشكلة</h3><p style="color:var(--muted);margin:0">خضار طازجة وصلصة الليمون</p><div class="price">٢٨ ر.س</div></article>
-      <article class="card"><div class="ph" style="background:linear-gradient(135deg,#9a3412,#ea580c)"></div><h3>مشاوي مشكلة</h3><p style="color:var(--muted);margin:0">لحم ودجاج على الفحم</p><div class="price">٩٥ ر.س</div></article>
-      <article class="card"><div class="ph" style="background:linear-gradient(135deg,#1e3a8a,#3b82f6)"></div><h3>عصير موسمي</h3><p style="color:var(--muted);margin:0">طازج يومياً</p><div class="price">١٨ ر.س</div></article>
+    <div class="cats" id="menuCats">
+      <button type="button" class="active" data-cat="all">الكل</button>
+      <button type="button" data-cat="mains">أطباق رئيسية</button>
+      <button type="button" data-cat="sides">مقبلات</button>
+      <button type="button" data-cat="drinks">مشروبات</button>
+    </div>
+    <div class="grid" id="menuGrid">
+      <article class="card" data-cat="mains"><div class="ph"><img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80" alt="كبسة" loading="lazy"/></div><h3>كبسة لحم</h3><p style="color:var(--muted);margin:0">أرز بسمتي وتوابل نجدية</p><div class="price">٦٨ ر.س</div></article>
+      <article class="card" data-cat="sides"><div class="ph"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80" alt="سلطة" loading="lazy"/></div><h3>سلطة مشكلة</h3><p style="color:var(--muted);margin:0">خضار طازجة وصلصة الليمون</p><div class="price">٢٨ ر.س</div></article>
+      <article class="card" data-cat="mains"><div class="ph"><img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=600&q=80" alt="مشاوي" loading="lazy"/></div><h3>مشاوي مشكلة</h3><p style="color:var(--muted);margin:0">لحم ودجاج على الفحم</p><div class="price">٩٥ ر.س</div></article>
+      <article class="card" data-cat="drinks"><div class="ph"><img src="https://images.unsplash.com/photo-1622597467836-f3285f2131b8?auto=format&fit=crop&w=600&q=80" alt="عصير" loading="lazy"/></div><h3>عصير موسمي</h3><p style="color:var(--muted);margin:0">طازج يومياً</p><div class="price">١٨ ر.س</div></article>
     </div>
   </div>
 </section>
@@ -103,5 +117,20 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);margin
   </div>
 </section>
 <footer><div class="wrap">عرض توضيحي من AVC · <a href="../request.html">اطلب موقعاً لمطعمك</a></div></footer>
+<script>
+(function(){
+  var cats=document.getElementById('menuCats');
+  if(!cats) return;
+  cats.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-cat]');
+    if(!b) return;
+    cats.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b);});
+    var cat=b.getAttribute('data-cat');
+    document.querySelectorAll('#menuGrid .card').forEach(function(card){
+      card.style.display=(cat==='all'||card.getAttribute('data-cat')===cat)?'':'none';
+    });
+  });
+})();
+</script>
 </body>
 </html>

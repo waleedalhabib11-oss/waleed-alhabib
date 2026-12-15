@@ -3,6 +3,15 @@
   var STORAGE_KEY = "avc_lang";
   var WA = "https://wa.me/966533667844";
   var I18N = window.AVC_I18N || {};
+  var INTAKE_API = "https://84-13-145-169.sslip.io/api/service-requests";
+  var SERVICE_MAP = {
+    website: "svc-web-ecommerce",
+    chatbot: "svc-ai-agents",
+    crm: "svc-business-automation",
+    automation: "svc-business-automation",
+    ai: "svc-ai-agents",
+    other: "svc-custom-demand-validated"
+  };
 
   function getLang() {
     try {
@@ -109,9 +118,13 @@
         "<div><strong>AVC</strong><p data-i18n=\"footer.blurb\">" + dict.footer.blurb + "</p>" +
         '<p class="note" data-i18n="footer.note">' + dict.footer.note + "</p></div>" +
         "<div><strong data-i18n=\"footer.services\">" + dict.footer.services + "</strong>" +
-        '<p><a href="' + withLang(bp + "services/index.html", lang) + '">AI · Web · CRM · Automation</a></p></div>' +
+        '<p><a href="' + withLang(bp + "services/index.html", lang) + '" data-i18n="footer.servicesLink">' +
+        (lang === "en" ? "AI · Web · CRM · Automation" : "ذكاء · مواقع · إدارة عملاء · أتمتة") +
+        "</a></p></div>" +
         "<div><strong data-i18n=\"footer.sectors\">" + dict.footer.sectors + "</strong>" +
-        '<p><a href="' + withLang(bp + "sectors/index.html", lang) + '">Restaurants · Clinics · Retail</a></p></div>' +
+        '<p><a href="' + withLang(bp + "sectors/index.html", lang) + '" data-i18n="footer.sectorsLink">' +
+        (lang === "en" ? "Restaurants · Clinics · Retail" : "مطاعم · عيادات · تجارة") +
+        "</a></p></div>" +
         "<div><strong data-i18n=\"footer.legal\">" + dict.footer.legal + "</strong>" +
         '<p><a href="' + withLang(bp + "privacy.html", lang) + '" data-i18n="footer.privacy">' + dict.footer.privacy + "</a><br>" +
         '<a href="' + withLang(bp + "terms.html", lang) + '" data-i18n="footer.terms">' + dict.footer.terms + "</a><br>" +
@@ -166,12 +179,26 @@
     });
   }
 
+    function detectContactMethod(value) {
+    if (/@/.test(value)) return "email";
+    if (/^\+?\d[\d\s-]{7,}$/.test(value.replace(/\s/g, ""))) return "phone";
+    return "whatsapp";
+  }
+
+  function mapUrgency(timeline) {
+    var t = String(timeline || "").toLowerCase();
+    if (/عاجل|48|يومين|urgent|asap/.test(t)) return "urgent_48h";
+    if (/مرن|flexible|شهر/.test(t)) return "flexible";
+    return "standard_week";
+  }
+
   function inquiryForm() {
     var form = document.getElementById("projectForm");
     if (!form) return;
     var status = document.getElementById("formStatus");
     var submitting = false;
     var lastHash = "";
+    var formOpenedAt = Date.now();
 
     function hashPayload(o) {
       return [o.name, o.contact, o.business, o.projectType, o.need].join("|").toLowerCase();
@@ -181,6 +208,13 @@
       e.preventDefault();
       if (submitting) return;
       var fd = new FormData(form);
+      if (String(fd.get("company_website") || "").trim()) {
+        if (status) {
+          status.className = "note";
+          status.textContent = document.documentElement.lang === "en" ? "Rejected." : "رُفض الطلب.";
+        }
+        return;
+      }
       var data = {
         name: String(fd.get("name") || "").trim(),
         contact: String(fd.get("contact") || "").trim(),
@@ -209,88 +243,102 @@
         field.parentNode.appendChild(msg);
       });
       if (errs.length) {
-        if (status) status.textContent = document.documentElement.lang === "en" ? "Please fix the highlighted fields." : "صحّح الحقول المميزة.";
+        if (status) {
+          status.className = "note";
+          status.textContent = document.documentElement.lang === "en" ? "Please fix the highlighted fields." : "صحّح الحقول المميزة.";
+        }
         return;
       }
       var h = hashPayload(data);
       if (h === lastHash) {
-        if (status) status.textContent = document.documentElement.lang === "en" ? "Duplicate submission blocked." : "تم منع الإرسال المكرر.";
+        if (status) {
+          status.className = "note";
+          status.textContent = document.documentElement.lang === "en" ? "Duplicate submission blocked." : "تم منع الإرسال المكرر.";
+        }
         return;
       }
       submitting = true;
-      if (status) status.textContent = document.documentElement.lang === "en" ? "Sending…" : "جاري الإرسال…";
-
-      var id = "inq_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
-      var payload = Object.assign({ id: id, createdAt: new Date().toISOString(), source: "avc-site", lang: getLang() }, data);
-      try {
-        var store = JSON.parse(localStorage.getItem("avc_inquiries") || "[]");
-        store.unshift(payload);
-        localStorage.setItem("avc_inquiries", JSON.stringify(store.slice(0, 50)));
-      } catch (err) {}
-
-      var subject = encodeURIComponent("AVC Project Request — " + data.business);
-      var body = encodeURIComponent(
-        "ID: " + id + "\nName: " + data.name + "\nContact: " + data.contact +
-        "\nBusiness: " + data.business + "\nType: " + data.projectType +
-        "\nNeed: " + data.need + "\nBudget: " + data.budget +
-        "\nTimeline: " + data.timeline + "\nWebsite: " + data.website +
-        "\nLang: " + getLang()
-      );
-      var mailto = "mailto:waleed.alhabib11@gmail.com?subject=" + subject + "&body=" + body;
-
-      // FormSubmit free endpoint (no paid stack). Falls back to mailto + WA.
-      var endpoint = "https://formsubmit.co/ajax/waleedalhabib11@gmail.com";
-      function finish(ok) {
-        lastHash = h;
-        submitting = false;
-        if (status) {
-          status.className = "success-box";
-          status.innerHTML = ok
-            ? (document.documentElement.lang === "en"
-              ? "Request received. Reference: <span class=\"ltr\">" + id + "</span>. We will reply on your contact channel."
-              : "تم استلام طلبك. المرجع: <span class=\"ltr\">" + id + "</span>. سنتواصل عبر وسيلة الاتصال التي أدخلتها.")
-            : (document.documentElement.lang === "en"
-              ? "Saved locally. Opening email draft as backup. Reference: <span class=\"ltr\">" + id + "</span>."
-              : "حُفظ الطلب محليًا. سيفتح مسودة بريد احتياطية. المرجع: <span class=\"ltr\">" + id + "</span>.");
-        }
-        if (!ok) window.open(mailto, "_blank");
-        form.reset();
+      if (status) {
+        status.className = "note";
+        status.textContent = document.documentElement.lang === "en" ? "Sending to AVC servers…" : "جاري الإرسال إلى خوادم AVC…";
       }
-      var settled = false;
-      function once(ok) {
-        if (settled) return;
-        settled = true;
-        clearTimeout(timer);
-        finish(ok);
-      }
+
+      var details = data.need;
+      if (data.website) details += "\n\nCurrent website: " + data.website;
+      details += "\n\nSource: github-pages-public-site\nLang: " + getLang();
+
+      var apiBody = {
+        serviceId: SERVICE_MAP[data.projectType] || "svc-custom-demand-validated",
+        clientName: data.name,
+        companyOrProject: data.business,
+        contactMethod: detectContactMethod(data.contact),
+        contactValue: data.contact,
+        projectDetails: details,
+        selectedScope: [data.projectType],
+        urgency: mapUrgency(data.timeline),
+        budgetNote: data.budget || "",
+        honeypot: "",
+        formOpenedAt: formOpenedAt,
+        attachments: []
+      };
+
       var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
       var timer = setTimeout(function () {
-        if (ctrl) try { ctrl.abort(); } catch (e) {}
-        once(false);
-      }, 7000);
-      fetch(endpoint, {
+        if (ctrl) try { ctrl.abort(); } catch (err) {}
+      }, 12000);
+
+      fetch(INTAKE_API, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         signal: ctrl ? ctrl.signal : undefined,
-        body: JSON.stringify({
-          _subject: "AVC Project Request — " + data.business,
-          name: data.name,
-          contact: data.contact,
-          business: data.business,
-          projectType: data.projectType,
-          need: data.need,
-          budget: data.budget,
-          timeline: data.timeline,
-          website: data.website,
-          inquiryId: id,
-          _template: "table"
-        })
+        body: JSON.stringify(apiBody)
       }).then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function () {
-          once(!!r.ok);
+        return r.json().catch(function () { return {}; }).then(function (json) {
+          return { ok: r.ok, status: r.status, json: json };
         });
+      }).then(function (res) {
+        clearTimeout(timer);
+        submitting = false;
+        if (res.ok && res.json && res.json.ok && res.json.trackingRef) {
+          lastHash = h;
+          var ref = res.json.trackingRef;
+          if (status) {
+            status.className = "success-box";
+            status.innerHTML = document.documentElement.lang === "en"
+              ? "Request received on AVC servers. Tracking: <span class=\"ltr\">" + ref + "</span>. It is now in CRM."
+              : "تم استلام طلبك على خوادم AVC. رقم التتبع: <span class=\"ltr\">" + ref + "</span>. وهو مسجّل في نظام العملاء.";
+          }
+          try {
+            var store = JSON.parse(localStorage.getItem("avc_inquiries") || "[]");
+            store.unshift({ trackingRef: ref, at: new Date().toISOString(), business: data.business, serverOk: true });
+            localStorage.setItem("avc_inquiries", JSON.stringify(store.slice(0, 50)));
+          } catch (err) {}
+          form.reset();
+          formOpenedAt = Date.now();
+          return;
+        }
+        if (status) {
+          status.className = "note";
+          status.style.border = "1px solid rgba(248,113,113,.45)";
+          status.style.padding = "12px";
+          status.style.borderRadius = "12px";
+          var errCode = (res.json && res.json.error) || ("http_" + res.status);
+          status.innerHTML = document.documentElement.lang === "en"
+            ? "Server did not accept the request (" + errCode + "). Nothing was marked as received. Use WhatsApp or retry."
+            : "الخادم لم يقبل الطلب (" + errCode + "). لم نُسجّل نجاحًا. استخدم واتساب أو أعد المحاولة.";
+        }
       }).catch(function () {
-        once(false);
+        clearTimeout(timer);
+        submitting = false;
+        if (status) {
+          status.className = "note";
+          status.style.border = "1px solid rgba(248,113,113,.45)";
+          status.style.padding = "12px";
+          status.style.borderRadius = "12px";
+          status.innerHTML = document.documentElement.lang === "en"
+            ? "Could not reach AVC servers. Request was NOT confirmed. Try WhatsApp."
+            : "تعذّر الوصول لخوادم AVC. الطلب غير مؤكد. جرّب واتساب.";
+        }
       });
     });
   }
