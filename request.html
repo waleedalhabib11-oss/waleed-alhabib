@@ -1,111 +1,76 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>اطلب عرض سعر — AVC</title>
-<meta name="description" content="نموذج طلب عرض لـ AVC — يفتح واتساب أو البريد بنص جاهز."/>
+<title>اطلب مشروعك — AVC</title>
+<meta name="description" content="أرسل طلب مشروع لـ AVC: الاسم، التواصل، النشاط، نوع المشروع، والاحتياج."/>
+<meta name="robots" content="index,follow"/>
+<meta name="theme-color" content="#060914"/>
+<link rel="canonical" href="https://waleedalhabib11-oss.github.io/waleed-alhabib/request.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="ar_SA"/>
+<meta property="og:locale:alternate" content="en_US"/>
+<meta property="og:title" content="اطلب مشروعك — AVC"/>
+<meta property="og:description" content="أرسل طلب مشروع لـ AVC: الاسم، التواصل، النشاط، نوع المشروع، والاحتياج."/>
+<meta property="og:url" content="https://waleedalhabib11-oss.github.io/waleed-alhabib/request.html"/>
+<meta property="og:site_name" content="AVC"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="اطلب مشروعك — AVC"/>
+<meta name="twitter:description" content="أرسل طلب مشروع لـ AVC: الاسم، التواصل، النشاط، نوع المشروع، والاحتياج."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="assets/brand-v5.css"/>
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="./assets/avc.css"/>
+<link rel="icon" href="./assets/logo.svg" type="image/svg+xml"/>
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap bar">
-    <a class="brand-lockup" href="index.html">
-      <span class="brand-mark">AVC</span>
-      <span><strong>AVC — حلول الذكاء والأنظمة</strong><em>منشأة عمل حر · الرياض</em></span>
-    </a>
-    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="القائمة">☰</button>
-    <nav class="nav-links" data-nav-links aria-label="التنقل">
-      <a href="about.html">عن المنشأة</a>
-      <a href="services.html">الخدمات</a>
-      <a href="portfolio.html">نماذج حية</a>
-      <a href="request.html">اطلب عرضًا</a>
-      <a href="contact.html">تواصل</a>
-      <a class="nav-cta" href="https://wa.me/966533667844">واتساب</a>
-    </nav>
+<div id="site-chrome"></div>
+<main id="main"><section class="section" style="padding-bottom:24px">
+  <div class="wrap">
+    <h1 style="font-family:var(--font-display);font-size:clamp(1.7rem,3.5vw,2.3rem);margin:0 0 10px" data-ar="اطلب مشروعك" data-en="Request a project">اطلب مشروعك</h1>
+    <p class="lead" data-ar="بعد الإرسال تحصل على مرجع طلب. سنرد عبر وسيلة التواصل التي تدخلها." data-en="After submit you get a request reference. We reply on the contact channel you enter.">بعد الإرسال تحصل على مرجع طلب. سنرد عبر وسيلة التواصل التي تدخلها.</p>
   </div>
-</header>
-
-<main class="section">
-  <div class="wrap" style="max-width:640px">
-    <h2 class="reveal">اطلب عرض سعر</h2>
-    <p class="sub reveal">النموذج لا يخزّن بيانات على خادم وسيط. عند الإرسال يفتح واتساب أو بريدك بنص الطلب جاهزاً.</p>
-
-    <form class="block form reveal" id="requestForm" novalidate>
-      <label for="name">اسمك</label>
-      <input id="name" name="name" required maxlength="80" autocomplete="name"/>
-
-      <label for="business">اسم المنشأة / نوع النشاط</label>
-      <input id="business" name="business" required maxlength="120" placeholder="مثال: مطعم · عيادة · متجر"/>
-
-      <label for="phone">رقم الجوال</label>
-      <input id="phone" name="phone" type="tel" required maxlength="20" autocomplete="tel" placeholder="05xxxxxxxx" class="ltr"/>
-
-      <label for="service">نوع الخدمة</label>
-      <select id="service" name="service" required>
-        <option value="">اختر الخدمة</option>
-        <option value="ai-systems">أنظمة ووكلاء ذكاء اصطناعي</option>
-        <option value="ai-chatbots">بوت محادثة للمنشأة</option>
-        <option value="automation">أتمتة أعمال ومتابعات</option>
-        <option value="websites">تصميم وتطوير موقع</option>
-        <option value="crm">نظام CRM / إدارة</option>
-        <option value="excel">ملف Excel / Sheets جاهز</option>
-        <option value="other">أخرى — أشرح في الحقل التالي</option>
-      </select>
-
-      <label for="need">المشكلة / ما الذي تحتاجه؟</label>
-      <textarea id="need" name="need" rows="4" required maxlength="1500" placeholder="مثال: بوت يرد على استفسارات العملاء في موقع العيادة"></textarea>
-
-      <label for="budget">الميزانية التقريبية (اختياري)</label>
-      <select id="budget" name="budget">
-        <option value="">غير محدد</option>
-        <option>أقل من ٥٠٠ ريال</option>
-        <option>٥٠٠–١٥٠٠ ريال</option>
-        <option>١٥٠٠–٥٠٠٠ ريال</option>
-        <option>أكثر من ٥٠٠٠ ريال</option>
-      </select>
-
-      <label for="channel">أرسل عبر</label>
-      <select id="channel" name="channel">
-        <option value="whatsapp">واتساب</option>
-        <option value="email">البريد</option>
-      </select>
-
-      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500">
-        <input type="checkbox" name="consent" required style="width:auto;margin-top:4px"/>
-        <span>أوافق على التواصل بشأن هذا الطلب فقط، ويمكنني طلب التوقف في أي وقت.</span>
-      </label>
-
-      <div style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
-        <label>موقعك<input name="website" tabindex="-1" autocomplete="off"/></label>
-      </div>
-
-      <div class="actions">
-        <button class="btn btn-primary" type="submit">إرسال الطلب</button>
-        <a class="btn btn-ghost" href="portfolio.html">شاهد النماذج أولاً</a>
-      </div>
-      <p class="note">بعد الإرسال ستصلك رسالة جاهزة — أرسلها لنبدأ تقييم النطاق.</p>
-    </form>
-  </div>
-</main>
-<footer class="site-footer"><div class="wrap"><strong>AVC</strong> · منشأة عمل حر · الرياض</div></footer>
-<a class="wa-fab" href="https://wa.me/966533667844">واتساب</a>
-<script src="assets/site.js"></script>
-<script>
-(function(){
-  var p=new URLSearchParams(location.search).get('service');
-  if(!p) return;
-  var sel=document.getElementById('service');
-  if(sel){
-    for(var i=0;i<sel.options.length;i++){
-      if(sel.options[i].value===p){ sel.selectedIndex=i; break; }
-    }
-  }
-})();
-</script>
+</section>
+<section class="section" style="padding-top:0"><div class="wrap" style="max-width:720px">
+  <form class="form panel" id="projectForm" novalidate>
+    <label for="name" data-ar="الاسم" data-en="Name">الاسم</label>
+    <input id="name" name="name" required autocomplete="name" data-ar-placeholder="اسمك" data-en-placeholder="Your name"/>
+    <label for="contact" data-ar="وسيلة التواصل (جوال أو بريد)" data-en="Contact (phone or email)">وسيلة التواصل (جوال أو بريد)</label>
+    <input id="contact" name="contact" required autocomplete="tel" data-ar-placeholder="05xxxxxxxx أو بريد" data-en-placeholder="Phone or email"/>
+    <label for="business" data-ar="اسم النشاط" data-en="Business name">اسم النشاط</label>
+    <input id="business" name="business" required/>
+    <label for="projectType" data-ar="نوع المشروع" data-en="Project type">نوع المشروع</label>
+    <select id="projectType" name="projectType" required>
+      <option value="">—</option>
+      <option value="website">Website</option>
+      <option value="chatbot">Chatbot</option>
+      <option value="crm">CRM</option>
+      <option value="automation">Automation</option>
+      <option value="ai">AI system</option>
+      <option value="other">Other</option>
+    </select>
+    <label for="need" data-ar="وصف الاحتياج" data-en="Need description">وصف الاحتياج</label>
+    <textarea id="need" name="need" rows="5" required></textarea>
+    <label for="budget" data-ar="الميزانية التقريبية (اختياري)" data-en="Approx. budget (optional)">الميزانية التقريبية (اختياري)</label>
+    <input id="budget" name="budget"/>
+    <label for="timeline" data-ar="المدة المطلوبة (اختياري)" data-en="Desired timeline (optional)">المدة المطلوبة (اختياري)</label>
+    <input id="timeline" name="timeline"/>
+    <label for="website" data-ar="رابط الموقع الحالي (اختياري)" data-en="Current website (optional)">رابط الموقع الحالي (اختياري)</label>
+    <input id="website" name="website" type="url" class="ltr" placeholder="https://"/>
+    <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500">
+      <input type="checkbox" name="privacy" style="width:auto;margin-top:6px"/>
+      <span data-ar="أوافق على سياسة الخصوصية وأفهم أن بياناتي لن تُعرض للزوار." data-en="I agree to the privacy policy and understand my data will not be shown to visitors.">أوافق على سياسة الخصوصية وأفهم أن بياناتي لن تُعرض للزوار.</span>
+    </label>
+    <div class="actions">
+      <button class="btn btn-primary" type="submit" data-ar="إرسال الطلب" data-en="Submit request">إرسال الطلب</button>
+      <a class="btn btn-ghost" href="https://wa.me/966533667844" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div id="formStatus" class="note" style="margin-top:12px" role="status" aria-live="polite"></div>
+  </form>
+</div></section></main>
+<div id="site-footer"></div>
+<script src="./assets/i18n.js" defer></script>
+<script src="./assets/app.js" defer></script>
 </body>
 </html>

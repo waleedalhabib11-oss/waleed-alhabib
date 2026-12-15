@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Demo — متجر نقاء | AVC</title>
+<meta name="robots" content="noindex"/>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0C1018;--card:#151B28;--ink:#F2F5FB;--muted:#A0AAC0;--line:rgba(148,163,255,.14);--accent:#2DB8C8;--warn:#F0C674}
+*{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+a{color:var(--accent);text-decoration:none}.wrap{width:min(1100px,92%);margin-inline:auto}
+.demo-bar{background:#12204A;color:#C9E7FF;padding:10px 4%;font-size:.9rem;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.demo-bar a{color:#fff;font-weight:700}
+header{position:sticky;top:0;z-index:30;background:rgba(12,16,24,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px}
+.logo{font-family:"El Messiri",serif;font-size:1.3rem;font-weight:700;color:var(--accent)}
+.cart-btn{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit;font-weight:700}
+.hero{padding:40px 0;background:radial-gradient(600px 260px at 70% 0%,rgba(45,184,200,.25),transparent)}
+.hero h1{font-family:"El Messiri",serif;margin:0 0 8px;font-size:clamp(1.7rem,3.5vw,2.4rem)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.filters button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 12px;cursor:pointer;font:inherit}
+.filters button.active{border-color:var(--accent);color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;padding-bottom:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:1;background:linear-gradient(145deg,#1a2438,#24324a)}
+.card .body{padding:12px 14px 16px;flex:1;display:flex;flex-direction:column}
+.card h3{margin:0 0 4px;font-size:1.05rem}.price{color:var(--accent);font-weight:800;margin:0 0 10px}
+.btn{border:0;border-radius:10px;padding:10px 12px;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(120deg,#2DB8C8,#3B6CFF);color:#fff}
+.drawer{position:fixed;inset-block:0;inset-inline-end:0;width:min(360px,100%);background:#0F1624;border-inline-start:1px solid var(--line);padding:18px;transform:translateX(110%);transition:transform .25s;z-index:40;overflow:auto}
+html[dir="rtl"] .drawer{transform:translateX(-110%)}
+.drawer.open{transform:none!important}
+.drawer h2{font-family:"El Messiri",serif;margin:0 0 12px}
+.line{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:35}
+.overlay.open{opacity:1;pointer-events:auto}
+.checkout{margin-top:14px}
+.checkout label{display:block;margin:8px 0 4px;font-weight:600}
+.checkout input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0A1018;color:var(--ink);font:inherit}
+.note{color:var(--muted);font-size:.85rem;margin-top:8px}
+.ok{color:#86efac}
+.detail{display:none;padding:24px 0 40px}
+.detail.on{display:block}
+#catalog.on{display:grid}
+#catalog{display:grid}
+</style>
+</head>
+<body>
+<div class="demo-bar">
+  <span>متجر تجريبي AVC · لا يوجد دفع حقيقي · بيانات وهمية</span>
+  <span><a href="../gallery/index.html">المعرض</a> · <a href="../request.html">اطلب متجرًا مشابهًا</a></span>
+</div>
+<header><div class="wrap bar">
+  <a class="logo" href="#" id="homeLink">نقاء ستور</a>
+  <button class="cart-btn" type="button" id="openCart">السلة (<span id="cartCount">0</span>)</button>
+</div></header>
+<main class="wrap">
+  <section class="hero" id="hero">
+    <h1>منتجات عناية (تجريبية)</h1>
+    <p style="color:var(--muted);margin:0">تصفح، أضف للسلة، وأتمم طلبًا تجريبيًا دون أي بوابة دفع.</p>
+  </section>
+  <div class="filters" id="filters">
+    <button type="button" class="active" data-cat="all">الكل</button>
+    <button type="button" data-cat="skin">عناية</button>
+    <button type="button" data-cat="home">منزل</button>
+    <button type="button" data-cat="gift">هدايا</button>
+  </div>
+  <div class="grid" id="catalog"></div>
+  <section class="detail" id="detail"></section>
+</main>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="السلة">
+  <h2>السلة</h2>
+  <div id="cartLines"></div>
+  <p><strong>الإجمالي:</strong> <span id="total">0</span> ر.س</p>
+  <div class="checkout">
+    <h3 style="margin:16px 0 8px;font-size:1rem">إتمام طلب تجريبي</h3>
+    <label>الاسم</label><input id="cname"/>
+    <label>الجوال</label><input id="cphone"/>
+    <label>المدينة</label><input id="ccity"/>
+    <button class="btn" type="button" id="place" style="width:100%;margin-top:12px">تأكيد الطلب (بدون دفع)</button>
+    <p class="note">لن تُخصم أي مبالغ. هذا مسار عرض فقط.</p>
+    <p class="ok" id="orderOk" hidden></p>
+  </div>
+</aside>
+<script>
+(function(){
+  var products=[
+    {id:"p1",cat:"skin",name:"سيروم مرطب",price:89,desc:"تركيبة تجريبية خفيفة للاستخدام اليومي (وهمي)."},
+    {id:"p2",cat:"skin",name:"غسول لطيف",price:45,desc:"عرض منتج — لا يمثل منتجًا حقيقيًا للبيع."},
+    {id:"p3",cat:"home",name:"شمعة عطرية",price:65,desc:"منتج منزلي تجريبي للقائمة فقط."},
+    {id:"p4",cat:"home",name:"طقم مناشف",price:120,desc:"بيانات كتالوج وهمية."},
+    {id:"p5",cat:"gift",name:"علبة هدية",price:150,desc:"مجموعة تجريبية للتغليف والعرض."},
+    {id:"p6",cat:"gift",name:"بطاقة إهداء",price:15,desc:"بطاقة نصية داخل الطلب التجريبي."}
+  ];
+  var cart={};
+  var catalog=document.getElementById("catalog");
+  var detail=document.getElementById("detail");
+  var hero=document.getElementById("hero");
+
+  function money(n){return n.toLocaleString("ar-SA")}
+  function renderCatalog(cat){
+    catalog.innerHTML=products.filter(function(p){return cat==="all"||p.cat===cat}).map(function(p){
+      return '<article class="card"><div class="ph" style="background:linear-gradient(145deg,hsl('+(p.price*3%360)+' 40% 28%),#1a2438)"></div><div class="body"><h3>'+p.name+'</h3><p class="price">'+money(p.price)+' ر.س</p><button class="btn" type="button" data-view="'+p.id+'">التفاصيل</button></div></article>';
+    }).join("");
+  }
+  function renderCart(){
+    var lines=Object.values(cart);
+    var count=lines.reduce(function(s,l){return s+l.qty},0);
+    var total=lines.reduce(function(s,l){return s+l.qty*l.price},0);
+    document.getElementById("cartCount").textContent=count;
+    document.getElementById("total").textContent=money(total);
+    document.getElementById("cartLines").innerHTML=lines.length?lines.map(function(l){
+      return '<div class="line"><span>'+l.name+' × '+l.qty+'</span><span>'+money(l.qty*l.price)+'</span></div>';
+    }).join(""):'<p class="note">السلة فارغة</p>';
+  }
+  function showDetail(id){
+    var p=products.find(function(x){return x.id===id});
+    if(!p)return;
+    hero.style.display="none";catalog.style.display="none";document.getElementById("filters").style.display="none";
+    detail.className="detail on";
+    detail.innerHTML='<p><a href="#" id="back">← العودة</a></p><h2 style="font-family:El Messiri,serif">'+p.name+'</h2><p style="color:var(--muted)">'+p.desc+'</p><p class="price" style="font-size:1.3rem">'+money(p.price)+' ر.س</p><button class="btn" type="button" id="add">أضف للسلة</button>';
+    document.getElementById("back").onclick=function(e){e.preventDefault();detail.className="detail";detail.innerHTML="";hero.style.display="";catalog.style.display="grid";document.getElementById("filters").style.display="flex";};
+    document.getElementById("add").onclick=function(){
+      if(!cart[p.id])cart[p.id]={id:p.id,name:p.name,price:p.price,qty:0};
+      cart[p.id].qty++;renderCart();openCart();
+    };
+  }
+  function openCart(){document.getElementById("drawer").classList.add("open");document.getElementById("overlay").classList.add("open")}
+  function closeCart(){document.getElementById("drawer").classList.remove("open");document.getElementById("overlay").classList.remove("open")}
+  document.getElementById("filters").addEventListener("click",function(e){
+    var b=e.target.closest("button[data-cat]");if(!b)return;
+    document.querySelectorAll("#filters button").forEach(function(x){x.classList.remove("active")});b.classList.add("active");
+    renderCatalog(b.getAttribute("data-cat"));
+  });
+  catalog.addEventListener("click",function(e){var b=e.target.closest("[data-view]");if(b)showDetail(b.getAttribute("data-view"))});
+  document.getElementById("openCart").onclick=openCart;
+  document.getElementById("overlay").onclick=closeCart;
+  document.getElementById("place").onclick=function(){
+    var n=document.getElementById("cname").value.trim();
+    var ph=document.getElementById("cphone").value.trim();
+    if(!n||!ph||!Object.keys(cart).length){document.getElementById("orderOk").hidden=false;document.getElementById("orderOk").textContent="أدخل الاسم والجوال وأضف منتجًا.";return;}
+    var id="ORD-"+Date.now().toString(36).toUpperCase();
+    document.getElementById("orderOk").hidden=false;
+    document.getElementById("orderOk").textContent="تم إنشاء طلب تجريبي "+id+" — بلا دفع.";
+    cart={};renderCart();
+  };
+  document.getElementById("homeLink").onclick=function(e){e.preventDefault();location.reload()};
+  renderCatalog("all");renderCart();
+})();
+</script>
+</body>
+</html>

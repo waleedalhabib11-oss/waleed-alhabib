@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /portfolio/mazad
+Disallow: /portfolio/hyperlink
+Disallow: /portfolio/taptag
+Disallow: /demos/hyperlink
+Sitemap: https://waleedalhabib11-oss.github.io/waleed-alhabib/sitemap.xml

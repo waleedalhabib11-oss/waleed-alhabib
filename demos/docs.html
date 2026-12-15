@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Demo — مساعد المستندات | AVC</title>
+<meta name="robots" content="noindex"/>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/avc.css"/>
+<style>
+.doc-layout{display:grid;grid-template-columns:280px 1fr;gap:16px}
+@media(max-width:860px){.doc-layout{grid-template-columns:1fr}}
+.doc-list button{display:block;width:100%;text-align:start;margin:0 0 8px;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer;font:inherit}
+.doc-list button.active{border-color:var(--cyan);background:rgba(56,197,244,.1)}
+.answer{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface);min-height:120px}
+.src{font-size:.85rem;color:var(--cyan);margin-top:8px}
+.chat-row{display:flex;gap:8px;margin-top:12px}
+.chat-row input{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(6,9,20,.7);color:var(--ink);font:inherit}
+pre.doc{white-space:pre-wrap;background:#050914;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:.88rem;color:var(--muted);max-height:280px;overflow:auto}
+</style>
+</head>
+<body>
+<div class="demo-banner" style="margin:0;border-radius:0;text-align:center">
+  مساعد مستندات تجريبي · يبحث فقط في النصوص المرفقة أدناه · لا يخترع محتوى خارجها ·
+  <a href="../gallery/index.html">المعرض</a> ·
+  <a href="../request.html">اطلب مساعدًا مشابهًا</a>
+</div>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><span class="brand-mark">AVC</span><span><strong>مساعد المستندات</strong><em>عرض تجريبي</em></span></a>
+    <a class="nav-cta" href="../request.html">اطلب عرض سعر</a>
+  </div>
+</header>
+<main class="section" style="padding-top:20px">
+  <div class="wrap">
+    <h2>بحث واستخراج من مستندات تجريبية</h2>
+    <p class="sub">اختر مستندًا أو اسأل سؤالًا. الإجابات تُستخرج من النص المعروض فقط. إن لم يوجد جواب واضح سيُقال ذلك صراحة.</p>
+    <div class="doc-layout">
+      <aside class="panel doc-list" id="list"></aside>
+      <div>
+        <pre class="doc" id="viewer"></pre>
+        <div class="chat-row">
+          <input id="q" placeholder="مثال: ما رسوم الاشتراك؟" maxlength="200"/>
+          <button class="btn btn-primary" type="button" id="ask">اسأل</button>
+        </div>
+        <div class="answer" id="answer" style="margin-top:12px">
+          <strong>الإجابة</strong>
+          <p class="meta" id="ansText">اطرح سؤالًا مرتبطًا بالمستند.</p>
+          <div class="src" id="src"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  var docs=[
+    {id:"d1",title:"سياسة الاشتراك (تجريبي)",text:"سياسة الاشتراك التجريبية لنقاء ستور.\n\n1) الاشتراك الشهري: 99 ريال سعودي.\n2) الاشتراك السنوي: 990 ريال سعودي.\n3) يمكن إلغاء التجديد قبل 7 أيام من نهاية الدورة.\n4) لا تُسترد المبالغ بعد بدء الدورة إلا وفق استثناء إداري مكتوب.\n5) الدعم عبر البريد demo-support@example.invalid خلال ساعات العمل 9–17."},
+    {id:"d2",title:"ملخص اجتماع داخلي (تجريبي)",text:"محضر اجتماع تجريبي — فريق التشغيل.\nالتاريخ: 2026-01-10\nالحضور: سارة، فهد، نورة.\nالقرارات:\n- إطلاق صفحة الحجوزات قبل نهاية الشهر.\n- تأجيل تكامل بوابة الدفع حتى اكتمال التحقق.\n- تعيين فهد مسؤول متابعة شكاوى الأسبوع.\nالمهام المفتوحة: كتابة نص الأسئلة الشائعة، ومراجعة صور المنتجات."},
+    {id:"d3",title:"دليل الفرع (تجريبي)",text:"دليل فرع الرياض التجريبي.\nالعنوان: حي تجريبي، شارع النخيل، مبنى 12.\nساعات العمل: الأحد–الخميس 10 صباحًا إلى 10 مساءً. الجمعة 4–10 مساءً.\nمواقف: طابق تحت الأرض B1.\nملاحظات: لا يُقدَّم توصيل من هذا الفرع. الحجوزات عبر النموذج الإلكتروني فقط."}
+  ];
+  var active=docs[0];
+  var list=document.getElementById("list");
+  var viewer=document.getElementById("viewer");
+
+  function renderList(){
+    list.innerHTML=docs.map(function(d){
+      return '<button type="button" data-id="'+d.id+'" class="'+(d.id===active.id?"active":"")+'">'+d.title+"</button>";
+    }).join("");
+  }
+  function show(){viewer.textContent=active.text;renderList()}
+  list.addEventListener("click",function(e){
+    var b=e.target.closest("button[data-id]");if(!b)return;
+    active=docs.find(function(d){return d.id===b.getAttribute("data-id")});show();
+  });
+
+  function score(q,text){
+    var terms=q.toLowerCase().split(/[^\u0600-\u06FFa-z0-9]+/i).filter(function(t){return t.length>1});
+    var lines=text.split(/\n+/);
+    var best={line:"",score:0};
+    lines.forEach(function(line){
+      var l=line.toLowerCase();var s=0;
+      terms.forEach(function(t){if(l.indexOf(t)>=0)s+=2});
+      if(/ريال|ساعات|إلغاء|دعم|عنوان|قرار|مهمة/.test(l)&&terms.length)s+=1;
+      if(s>best.score)best={line:line.trim(),score:s};
+    });
+    return best;
+  }
+
+  function ask(){
+    var q=document.getElementById("q").value.trim();
+    var ans=document.getElementById("ansText");
+    var src=document.getElementById("src");
+    if(q.length<2){ans.textContent="اكتب سؤالًا أوضح.";src.textContent="";return;}
+    var best={doc:null,line:"",score:0};
+    docs.forEach(function(d){
+      var r=score(q,d.text);
+      if(r.score>best.score)best={doc:d,line:r.line,score:r.score};
+    });
+    if(best.score<2){
+      ans.textContent="لا أجد إجابة واضحة داخل المستندات التجريبية المرفقة. جرّب سؤالًا عن الاشتراك أو الفرع أو قرارات الاجتماع.";
+      src.textContent="لم يُعثر على مصدر كافٍ — لن أختلق محتوى.";
+      return;
+    }
+    ans.textContent=best.line;
+    src.textContent="المصدر: "+best.doc.title;
+    active=best.doc;show();
+  }
+  document.getElementById("ask").onclick=ask;
+  document.getElementById("q").addEventListener("keydown",function(e){if(e.key==="Enter")ask()});
+  show();
+})();
+</script>
+</body>
+</html>
