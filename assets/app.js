@@ -133,16 +133,20 @@
   function reveal() {
     var nodes = document.querySelectorAll(".reveal");
     if (!nodes.length) return;
-    if (!("IntersectionObserver" in window)) {
+    function showAll() {
       nodes.forEach(function (n) { n.classList.add("in"); });
+    }
+    if (!("IntersectionObserver" in window)) {
+      showAll();
       return;
     }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.05, rootMargin: "0px 0px 80px 0px" });
     nodes.forEach(function (n) { io.observe(n); });
+    setTimeout(showAll, 1200);
   }
 
   function filters() {
