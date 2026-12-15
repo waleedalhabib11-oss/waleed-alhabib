@@ -252,8 +252,18 @@
         if (!ok) window.open(mailto, "_blank");
         form.reset();
       }
+      var settled = false;
+      function once(ok) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        finish(ok);
+      }
       var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+      var timer = setTimeout(function () {
+        if (ctrl) try { ctrl.abort(); } catch (e) {}
+        once(false);
+      }, 7000);
       fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -272,13 +282,11 @@
           _template: "table"
         })
       }).then(function (r) {
-        clearTimeout(timer);
         return r.json().catch(function () { return {}; }).then(function () {
-          finish(!!r.ok);
+          once(!!r.ok);
         });
       }).catch(function () {
-        clearTimeout(timer);
-        finish(false);
+        once(false);
       });
     });
   }
