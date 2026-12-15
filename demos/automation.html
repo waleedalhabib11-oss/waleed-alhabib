@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>عرض توضيحي — أتمتة وذكاء | AVC</title>
+<meta name="robots" content="noindex"/>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/brand-v5.css"/>
+<style>
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.node{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(18,32,74,.8);min-width:120px;text-align:center}
+.node.trigger{border-color:rgba(78,201,245,.45)}.node.action{border-color:rgba(123,108,255,.45)}.node.human{border-color:rgba(240,198,116,.5)}
+.arrow{color:var(--muted)}
+.log{max-height:260px;overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:.82rem;direction:ltr;text-align:left;background:#050914;border-radius:12px;padding:12px;border:1px solid var(--line)}
+.log div{margin:4px 0;color:#9AA8C7}.log .ok{color:#86efac}.log .wait{color:#f0c674}.log .err{color:#fca5a5}
+</style>
+</head>
+<body>
+<div class="demo-banner" style="margin:0;border-radius:0;text-align:center">
+  عرض توضيحي AVC · محاكاة سير عمل محلية · <a href="../portfolio.html">عودة</a> · <a href="../request.html">اطلب أتمتة</a>
+</div>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand-lockup" href="../index.html"><span class="brand-mark">AVC</span><span><strong>لوحة الأتمتة</strong><em>عرض تشغيلي</em></span></a>
+  </div>
+</header>
+<main class="section" style="padding-top:18px">
+  <div class="wrap">
+    <h2>أتمتة أعمال + ملخص ذكي (تجريبي)</h2>
+    <p class="sub">محاكاة: طلب جديد ← تصنيف ← إشعار ← موافقة بشرية قبل إجراء حساس ← سجل تشغيل.</p>
+
+    <div class="block">
+      <h3>سير العمل المعرّف مسبقاً</h3>
+      <div class="flow">
+        <div class="node trigger">محفّز<br/><small>طلب جديد</small></div>
+        <span class="arrow">←</span>
+        <div class="node action">إجراء<br/><small>تصنيف تلقائي</small></div>
+        <span class="arrow">←</span>
+        <div class="node action">إجراء<br/><small>إشعار واتساب/بريد</small></div>
+        <span class="arrow">←</span>
+        <div class="node human">موافقة بشرية<br/><small>قبل الخصم/الإرسال الجماعي</small></div>
+        <span class="arrow">←</span>
+        <div class="node action">إنهاء<br/><small>تحديث الحالة</small></div>
+      </div>
+      <div class="cta-row">
+        <button class="btn btn-primary" type="button" id="run">تشغيل دورة تجريبية</button>
+        <button class="btn btn-ghost" type="button" id="approve" disabled>موافقة بشرية</button>
+        <button class="btn btn-light" type="button" id="clear">مسح السجل</button>
+      </div>
+      <p class="note" id="summary" style="margin-top:12px"></p>
+    </div>
+
+    <h3 style="margin-top:22px">سجل التشغيل</h3>
+    <div class="log" id="log" aria-live="polite"></div>
+  </div>
+</main>
+<script>
+(function(){
+  var logEl=document.getElementById('log');
+  var waiting=false;
+  function line(cls,msg){
+    var d=document.createElement('div'); d.className=cls||'';
+    d.textContent='['+new Date().toISOString().slice(11,19)+'] '+msg;
+    logEl.appendChild(d); logEl.scrollTop=99999;
+  }
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+  document.getElementById('run').onclick=async function(){
+    if(waiting) return;
+    this.disabled=true;
+    line('ok','TRIGGER: new inquiry received (demo)');
+    await sleep(400);
+    line('ok','ACTION: classified as website-lead');
+    await sleep(400);
+    line('ok','ACTION: queued owner notification (simulated)');
+    await sleep(400);
+    line('wait','HUMAN GATE: approval required before bulk outreach');
+    waiting=true;
+    document.getElementById('approve').disabled=false;
+    document.getElementById('summary').textContent='ملخص تجريبي: وُجد طلب جديد لبناء موقع، بانتظار موافقتك قبل أي تواصل جماعي.';
+    this.disabled=false;
+  };
+  document.getElementById('approve').onclick=async function(){
+    if(!waiting) return;
+    this.disabled=true; waiting=false;
+    line('ok','HUMAN: approved');
+    await sleep(350);
+    line('ok','ACTION: status updated to awaiting-proposal');
+    document.getElementById('summary').textContent='اكتملت الدورة التجريبية. في مشروع حقيقي تُربط هذه الخطوات بأنظمتك بعد كتابة النطاق.';
+  };
+  document.getElementById('clear').onclick=function(){
+    logEl.innerHTML=''; waiting=false;
+    document.getElementById('approve').disabled=true;
+    document.getElementById('summary').textContent='';
+  };
+})();
+</script>
+</body>
+</html>

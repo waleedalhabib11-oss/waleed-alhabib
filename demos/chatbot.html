@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>عرض توضيحي — بوت خدمة عملاء | AVC</title>
+<meta name="robots" content="noindex"/>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/brand-v5.css"/>
+<style>
+.chat-shell{max-width:720px;margin:24px auto;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(18,32,74,.75);box-shadow:var(--shadow)}
+.chat-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chat-log{height:min(52vh,420px);overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;direction:ltr}
+.chat-log > *{direction:rtl}
+.bubble{max-width:85%;padding:10px 14px;border-radius:14px;font-size:.95rem;line-height:1.6}
+.bubble.bot{align-self:flex-start;background:rgba(78,201,245,.12);border:1px solid rgba(78,201,245,.25)}
+.bubble.user{align-self:flex-end;background:rgba(123,108,255,.2);border:1px solid rgba(123,108,255,.3)}
+.chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat-input input{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(7,11,26,.7);color:var(--ink);font:inherit}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 12px}
+.quick button{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer;font:inherit;font-size:.85rem}
+.lead-box{margin-top:12px;padding:12px;border-radius:12px;border:1px dashed rgba(78,201,245,.35);background:rgba(7,11,26,.45)}
+</style>
+</head>
+<body>
+<div class="demo-banner" style="margin:0;border-radius:0;text-align:center">
+  عرض توضيحي AVC · بوت قواعد معرفة محلي (ليس نموذجاً سحابياً مدفوعاً) · <a href="../portfolio.html">عودة</a>
+</div>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand-lockup" href="../index.html"><span class="brand-mark">AVC</span><span><strong>بوت خدمة العملاء</strong><em>عرض تفاعلي</em></span></a>
+    <a class="nav-cta" href="../request.html">اطلب بوتاً لمنشأتك</a>
+  </div>
+</header>
+<main class="section" style="padding-top:20px">
+  <div class="wrap">
+    <h2>بوت استفسارات منشأة (تجريبي)</h2>
+    <p class="sub">أسئلة شائعة بالعربية والإنجليزية. عند عدم المعرفة يطلب تحويلاً لموظف أو يلتقط اهتمامك بموافقتك.</p>
+    <div class="chat-shell">
+      <div class="chat-head">
+        <strong>مساعد AVC التجريبي</strong>
+        <button class="btn btn-ghost" type="button" id="langBtn" style="min-height:36px;padding:6px 12px">EN</button>
+      </div>
+      <div class="chat-log" id="log" aria-live="polite"></div>
+      <div class="quick" id="quick"></div>
+      <form class="chat-input" id="form">
+        <input id="inp" maxlength="240" placeholder="اكتب سؤالك…" autocomplete="off"/>
+        <button class="btn btn-primary" type="submit">إرسال</button>
+      </form>
+      <div class="lead-box" id="leadBox" hidden>
+        <p class="note" style="margin-top:0">هل ترغب أن يتواصل معك فريق AVC؟ (اختياري)</p>
+        <form id="leadForm" class="form">
+          <input name="name" required placeholder="الاسم" maxlength="60"/>
+          <input name="phone" required class="ltr" placeholder="05xxxxxxxx" maxlength="20" style="margin-top:8px"/>
+          <label style="display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-weight:500">
+            <input type="checkbox" name="ok" required style="width:auto"/> أوافق على التواصل بخصوص هذا الاستفسار فقط
+          </label>
+          <button class="btn btn-primary" type="submit" style="margin-top:10px">حفظ الاهتمام محلياً</button>
+          <p class="note" id="leadOk" hidden>تم الحفظ في متصفحك فقط لهذه الجلسة — لا يُرفع لخادم دون تكامل لاحق.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  var lang='ar';
+  var KB={
+    ar:{
+      hi:'مرحباً، أنا مساعد تجريبي لمنشأة AVC. اسأل عن الخدمات، المدة، أو طريقة الطلب.',
+      services:'نقدّم: بوتات محادثة، أنظمة ذكاء، أتمتة، مواقع (مطعم/عيادة/شركات)، وCRM، وملفات Excel جاهزة.',
+      price:'السعر يعتمد على النطاق. نرسل عرضاً مكتوباً بعد فهم احتياجك — بلا التزام قبل الموافقة.',
+      time:'المشاريع الصغيرة غالباً أيام إلى أسابيع حسب التعقيد. ملف Excel غالباً ٢–٥ أيام عمل.',
+      contact:'للتواصل: واتساب 0533667844 أو نموذج الطلب على الموقع.',
+      human:'حسناً — يمكنك ترك اسمك وجوالك بالأسفل ليتواصل معك مسؤول (حفظ محلي في هذا العرض).',
+      unknown:'لا أملك إجابة مؤكدة على هذا السؤال في قاعدة المعرفة التجريبية. اكتب «موظف» للتحويل أو جرّب: خدمات، سعر، مدة.'
+    },
+    en:{
+      hi:'Hi — demo assistant for AVC. Ask about services, pricing approach, or how to request a quote.',
+      services:'We build chatbots, AI systems, automation, websites (restaurant/clinic/business), CRM, and ready Excel packs.',
+      price:'Pricing depends on scope. You get a written quote before any commitment.',
+      time:'Small projects: days to weeks. Excel packs often 2–5 business days.',
+      contact:'WhatsApp 0533667844 or the request form on the site.',
+      human:'OK — leave your name and mobile below (stored locally in this demo only).',
+      unknown:'I do not have a verified answer in this demo knowledge base. Type "human" or try: services, price, timeline.'
+    }
+  };
+  function reply(t){
+    var k=KB[lang]; t=(t||'').toLowerCase();
+    if(/موظف|human|agent|تواصل/.test(t)){ document.getElementById('leadBox').hidden=false; return k.human; }
+    if(/خدم|service|بوت|موقع|crm|excel|ذكاء|ai/.test(t)) return k.services;
+    if(/سعر|price|cost|تكلف/.test(t)) return k.price;
+    if(/مدة|وقت|time|يوم|أسبوع/.test(t)) return k.time;
+    if(/تواصل|واتساب|contact|phone/.test(t)) return k.contact;
+    if(/مرحبا|السلام|hi|hello/.test(t)) return k.hi;
+    return k.unknown;
+  }
+  function add(role,text){
+    var d=document.createElement('div');
+    d.className='bubble '+role; d.textContent=text;
+    document.getElementById('log').appendChild(d);
+    document.getElementById('log').scrollTop=99999;
+  }
+  function setQuick(){
+    var items=lang==='ar'?['الخدمات','السعر','المدة','موظف']:['services','price','timeline','human'];
+    var q=document.getElementById('quick'); q.innerHTML='';
+    items.forEach(function(x){
+      var b=document.createElement('button'); b.type='button'; b.textContent=x;
+      b.onclick=function(){ add('user',x); add('bot',reply(x)); };
+      q.appendChild(b);
+    });
+  }
+  add('bot', KB.ar.hi); setQuick();
+  document.getElementById('langBtn').onclick=function(){
+    lang=lang==='ar'?'en':'ar';
+    this.textContent=lang==='ar'?'EN':'عربي';
+    add('bot', KB[lang].hi); setQuick();
+  };
+  document.getElementById('form').onsubmit=function(e){
+    e.preventDefault();
+    var v=document.getElementById('inp').value.trim(); if(!v) return;
+    document.getElementById('inp').value='';
+    add('user',v); add('bot',reply(v));
+  };
+  document.getElementById('leadForm').onsubmit=function(e){
+    e.preventDefault();
+    var fd=new FormData(this);
+    try{ sessionStorage.setItem('avc_demo_lead', JSON.stringify({name:fd.get('name'),phone:fd.get('phone'),at:Date.now()})); }catch(err){}
+    document.getElementById('leadOk').hidden=false;
+  };
+})();
+</script>
+</body>
+</html>

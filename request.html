@@ -3,25 +3,26 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>اطلب عرض سعر — AVC | منشأة عمل حر</title>
-<meta name="description" content="نموذج طلب عرض لـ AVC للحلول الرقمية للمنشآت — يفتح واتساب أو البريد بنص جاهز. الرياض."/>
+<title>اطلب عرض سعر — AVC</title>
+<meta name="description" content="نموذج طلب عرض لـ AVC — يفتح واتساب أو البريد بنص جاهز."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="assets/brand-v4.css"/>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/brand-v5.css"/>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml"/>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand-lockup" href="index.html">
-      <span class="brand-mark">AVC</span><span><strong>AVC للحلول الرقمية للمنشآت</strong><em>منشأة عمل حر · الرياض</em></span>
+      <span class="brand-mark">AVC</span>
+      <span><strong>AVC — حلول الذكاء والأنظمة</strong><em>منشأة عمل حر · الرياض</em></span>
     </a>
     <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="القائمة">☰</button>
-    <nav class="nav-links" data-nav-links aria-label="التنقل الرئيسي">
+    <nav class="nav-links" data-nav-links aria-label="التنقل">
       <a href="about.html">عن المنشأة</a>
       <a href="services.html">الخدمات</a>
-      <a href="portfolio.html">أعمالنا</a>
+      <a href="portfolio.html">نماذج حية</a>
       <a href="request.html">اطلب عرضًا</a>
       <a href="contact.html">تواصل</a>
       <a class="nav-cta" href="https://wa.me/966533667844">واتساب</a>
@@ -32,14 +33,14 @@
 <main class="section">
   <div class="wrap" style="max-width:640px">
     <h2 class="reveal">اطلب عرض سعر</h2>
-    <p class="sub reveal">النموذج لا يخزّن بيانات على خادم وسيط. عند الإرسال يفتح واتساب أو بريدك بنص الطلب جاهزًا.</p>
+    <p class="sub reveal">النموذج لا يخزّن بيانات على خادم وسيط. عند الإرسال يفتح واتساب أو بريدك بنص الطلب جاهزاً.</p>
 
     <form class="block form reveal" id="requestForm" novalidate>
       <label for="name">اسمك</label>
       <input id="name" name="name" required maxlength="80" autocomplete="name"/>
 
-      <label for="business">اسم المنشأة</label>
-      <input id="business" name="business" required maxlength="120"/>
+      <label for="business">اسم المنشأة / نوع النشاط</label>
+      <input id="business" name="business" required maxlength="120" placeholder="مثال: مطعم · عيادة · متجر"/>
 
       <label for="phone">رقم الجوال</label>
       <input id="phone" name="phone" type="tel" required maxlength="20" autocomplete="tel" placeholder="05xxxxxxxx" class="ltr"/>
@@ -47,23 +48,25 @@
       <label for="service">نوع الخدمة</label>
       <select id="service" name="service" required>
         <option value="">اختر الخدمة</option>
-        <option>بناء منصة أو موقع حسب المشروع</option>
-        <option>نظام مبيعات وتقسيط Excel/Sheets</option>
-        <option>تنظيف بيانات ولوحة مؤشرات</option>
-        <option>تقرير تشغيلي أسبوعي</option>
-        <option>أخرى — أشرح في الحقل التالي</option>
+        <option value="ai-systems">أنظمة ووكلاء ذكاء اصطناعي</option>
+        <option value="ai-chatbots">بوت محادثة للمنشأة</option>
+        <option value="automation">أتمتة أعمال ومتابعات</option>
+        <option value="websites">تصميم وتطوير موقع</option>
+        <option value="crm">نظام CRM / إدارة</option>
+        <option value="excel">ملف Excel / Sheets جاهز</option>
+        <option value="other">أخرى — أشرح في الحقل التالي</option>
       </select>
 
-      <label for="need">ما الذي تحتاجه؟</label>
-      <textarea id="need" name="need" rows="4" required maxlength="1500" placeholder="مثال: ملف حجوزات ومدفوعات للشقق المفروشة"></textarea>
+      <label for="need">المشكلة / ما الذي تحتاجه؟</label>
+      <textarea id="need" name="need" rows="4" required maxlength="1500" placeholder="مثال: بوت يرد على استفسارات العملاء في موقع العيادة"></textarea>
 
       <label for="budget">الميزانية التقريبية (اختياري)</label>
       <select id="budget" name="budget">
         <option value="">غير محدد</option>
-        <option>أقل من ٢٠٠ ريال</option>
-        <option>٢٠٠–٥٠٠ ريال</option>
-        <option>٥٠٠–١٠٠٠ ريال</option>
-        <option>أكثر من ١٠٠٠ ريال</option>
+        <option>أقل من ٥٠٠ ريال</option>
+        <option>٥٠٠–١٥٠٠ ريال</option>
+        <option>١٥٠٠–٥٠٠٠ ريال</option>
+        <option>أكثر من ٥٠٠٠ ريال</option>
       </select>
 
       <label for="channel">أرسل عبر</label>
@@ -72,38 +75,37 @@
         <option value="email">البريد</option>
       </select>
 
+      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500">
+        <input type="checkbox" name="consent" required style="width:auto;margin-top:4px"/>
+        <span>أوافق على التواصل بشأن هذا الطلب فقط، ويمكنني طلب التوقف في أي وقت.</span>
+      </label>
+
       <div style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
         <label>موقعك<input name="website" tabindex="-1" autocomplete="off"/></label>
       </div>
 
       <div class="actions">
         <button class="btn btn-primary" type="submit">إرسال الطلب</button>
-        <a class="btn btn-light" href="https://wa.me/966533667844">واتساب مباشر</a>
+        <a class="btn btn-ghost" href="portfolio.html">شاهد النماذج أولاً</a>
       </div>
-      <p class="note">بالضغط على إرسال، توافق على التواصل معك بخصوص هذا الطلب فقط. للإيقاف لاحقًا اكتب «إيقاف».</p>
+      <p class="note">بعد الإرسال ستصلك رسالة جاهزة — أرسلها لنبدأ تقييم النطاق.</p>
     </form>
   </div>
 </main>
-
-<footer class="site-footer">
-  <div class="wrap cols">
-    <div>
-      <strong>AVC للحلول الرقمية للمنشآت</strong>
-      <p>منشأة عمل حر · الرياض<br/>المسؤول: وليد الحبيب</p>
-    </div>
-    <div>
-      <p><b>تواصل</b></p>
-      <p class="ltr">0533667844</p>
-      <p class="ltr">waleedalhabib11@gmail.com</p>
-    </div>
-    <div>
-      <p><b>روابط</b></p>
-      <p><a href="portfolio.html">أعمالنا</a></p>
-      <p><a href="services.html">الخدمات</a></p>
-    </div>
-  </div>
-</footer>
+<footer class="site-footer"><div class="wrap"><strong>AVC</strong> · منشأة عمل حر · الرياض</div></footer>
+<a class="wa-fab" href="https://wa.me/966533667844">واتساب</a>
 <script src="assets/site.js"></script>
+<script>
+(function(){
+  var p=new URLSearchParams(location.search).get('service');
+  if(!p) return;
+  var sel=document.getElementById('service');
+  if(sel){
+    for(var i=0;i<sel.options.length;i++){
+      if(sel.options[i].value===p){ sel.selectedIndex=i; break; }
+    }
+  }
+})();
+</script>
 </body>
 </html>
-

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>عرض توضيحي — CRM | AVC</title>
+<meta name="robots" content="noindex"/>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/brand-v5.css"/>
+<style>
+.crm-layout{display:grid;grid-template-columns:220px 1fr;gap:16px}
+@media(max-width:800px){.crm-layout{grid-template-columns:1fr}}
+.side{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px}
+.side button{display:block;width:100%;text-align:start;background:transparent;border:0;color:var(--ink);padding:10px 12px;border-radius:10px;cursor:pointer;font:inherit}
+.side button.active,.side button:hover{background:rgba(78,201,245,.12);color:var(--brand)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start}
+th{color:var(--muted);font-weight:600}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:700}
+.b-new{background:rgba(78,201,245,.15);color:var(--brand)}
+.b-hot{background:rgba(240,198,116,.15);color:var(--warn)}
+.b-won{background:rgba(74,222,128,.12);color:#86efac}
+.b-lost{background:rgba(248,113,113,.12);color:#fca5a5}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.toolbar input,.toolbar select{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(7,11,26,.65);color:var(--ink);font:inherit}
+.stat{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.stat .card{padding:14px}.stat strong{display:block;font-size:1.4rem;font-family:var(--font-display)}
+</style>
+</head>
+<body>
+<div class="demo-banner" style="margin:0;border-radius:0;text-align:center">
+  عرض توضيحي AVC · بيانات وهمية في المتصفح · <a href="../portfolio.html">عودة</a> · <a href="../request.html">اطلب CRM</a>
+</div>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand-lockup" href="../index.html"><span class="brand-mark">AVC</span><span><strong>لوحة CRM</strong><em>عرض تشغيلي</em></span></a>
+  </div>
+</header>
+<main class="section" style="padding-top:18px">
+  <div class="wrap">
+    <h2>نظام متابعة عملاء (تجريبي)</h2>
+    <p class="sub">فرص، مهام، بحث، وتغيير حالة — محفوظ محلياً في متصفحك لهذه الجلسة.</p>
+    <div class="crm-layout">
+      <aside class="side">
+        <button type="button" class="active" data-view="leads">الفرص</button>
+        <button type="button" data-view="tasks">المهام</button>
+        <button type="button" data-view="stats">ملخص</button>
+      </aside>
+      <div>
+        <div id="view-leads">
+          <div class="toolbar">
+            <input id="q" placeholder="بحث بالاسم أو النشاط…" style="flex:1;min-width:160px"/>
+            <select id="filterStatus">
+              <option value="">كل الحالات</option>
+              <option>جديد</option>
+              <option>متابعة</option>
+              <option>عرض مرسل</option>
+              <option>مغلق</option>
+            </select>
+            <button class="btn btn-primary" type="button" id="addLead">إضافة فرصة</button>
+          </div>
+          <div class="block" style="padding:0;overflow:auto">
+            <table>
+              <thead><tr><th>الاسم</th><th>النشاط</th><th>الحالة</th><th>التالي</th><th></th></tr></thead>
+              <tbody id="leadBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="view-tasks" hidden>
+          <div class="block">
+            <ul id="taskList" style="margin:0;padding-inline-start:1.2rem"></ul>
+          </div>
+        </div>
+        <div id="view-stats" hidden>
+          <div class="stat" id="stats"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  var KEY='avc_demo_crm_v1';
+  var seed=[
+    {id:1,name:'مطعم الواحة',biz:'مطعم',status:'جديد',next:'اتصال تعريفي'},
+    {id:2,name:'عيادة سما',biz:'عيادة أسنان',status:'متابعة',next:'إرسال عرض موقع'},
+    {id:3,name:'متجر نور',biz:'تجزئة',status:'عرض مرسل',next:'انتظار رد'},
+    {id:4,name:'خدمة توصيل',biz:'خدمات',status:'مغلق',next:'—'}
+  ];
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||seed; }catch(e){ return seed.slice(); } }
+  function save(d){ localStorage.setItem(KEY, JSON.stringify(d)); }
+  var data=load();
+  function badge(s){
+    if(s==='جديد') return 'b-new';
+    if(s==='متابعة') return 'b-hot';
+    if(s==='عرض مرسل') return 'b-won';
+    return 'b-lost';
+  }
+  function render(){
+    var q=(document.getElementById('q').value||'').trim();
+    var st=document.getElementById('filterStatus').value;
+    var body=document.getElementById('leadBody'); body.innerHTML='';
+    data.filter(function(r){
+      if(st && r.status!==st) return false;
+      if(!q) return true;
+      return (r.name+r.biz).indexOf(q)!==-1;
+    }).forEach(function(r){
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td>'+r.name+'</td><td>'+r.biz+'</td><td><span class="badge '+badge(r.status)+'">'+r.status+'</span></td><td>'+r.next+'</td><td></td>';
+      var sel=document.createElement('select');
+      ['جديد','متابعة','عرض مرسل','مغلق'].forEach(function(s){
+        var o=document.createElement('option'); o.value=s; o.textContent=s; if(s===r.status) o.selected=true; sel.appendChild(o);
+      });
+      sel.onchange=function(){ r.status=sel.value; save(data); render(); renderStats(); };
+      tr.lastChild.appendChild(sel);
+      body.appendChild(tr);
+    });
+    var tl=document.getElementById('taskList'); tl.innerHTML='';
+    data.filter(function(r){return r.status!=='مغلق';}).forEach(function(r){
+      var li=document.createElement('li'); li.textContent=r.next+' — '+r.name; tl.appendChild(li);
+    });
+    renderStats();
+  }
+  function renderStats(){
+    var c={}; data.forEach(function(r){ c[r.status]=(c[r.status]||0)+1; });
+    var s=document.getElementById('stats'); s.innerHTML='';
+    Object.keys(c).forEach(function(k){
+      var d=document.createElement('div'); d.className='card';
+      d.innerHTML='<span class="meta">'+k+'</span><strong>'+c[k]+'</strong>';
+      s.appendChild(d);
+    });
+  }
+  document.querySelectorAll('.side button').forEach(function(b){
+    b.onclick=function(){
+      document.querySelectorAll('.side button').forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active');
+      ['leads','tasks','stats'].forEach(function(v){
+        document.getElementById('view-'+v).hidden = b.getAttribute('data-view')!==v;
+      });
+    };
+  });
+  document.getElementById('q').oninput=render;
+  document.getElementById('filterStatus').onchange=render;
+  document.getElementById('addLead').onclick=function(){
+    var name=prompt('اسم المنشأة؟'); if(!name) return;
+    data.unshift({id:Date.now(),name:name,biz:'غير محدد',status:'جديد',next:'تأهيل أولي'});
+    save(data); render();
+  };
+  render();
+})();
+</script>
+</body>
+</html>
