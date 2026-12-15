@@ -235,10 +235,29 @@
       var mailto = "mailto:waleed.alhabib11@gmail.com?subject=" + subject + "&body=" + body;
 
       // FormSubmit free endpoint (no paid stack). Falls back to mailto + WA.
-      var endpoint = "https://formsubmit.co/ajax/waleed.alhabib11@gmail.com";
+      var endpoint = "https://formsubmit.co/ajax/waleedalhabib11@gmail.com";
+      function finish(ok) {
+        lastHash = h;
+        submitting = false;
+        if (status) {
+          status.className = "success-box";
+          status.innerHTML = ok
+            ? (document.documentElement.lang === "en"
+              ? "Request received. Reference: <span class=\"ltr\">" + id + "</span>. We will reply on your contact channel."
+              : "تم استلام طلبك. المرجع: <span class=\"ltr\">" + id + "</span>. سنتواصل عبر وسيلة الاتصال التي أدخلتها.")
+            : (document.documentElement.lang === "en"
+              ? "Saved locally. Opening email draft as backup. Reference: <span class=\"ltr\">" + id + "</span>."
+              : "حُفظ الطلب محليًا. سيفتح مسودة بريد احتياطية. المرجع: <span class=\"ltr\">" + id + "</span>.");
+        }
+        if (!ok) window.open(mailto, "_blank");
+        form.reset();
+      }
+      var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
       fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
+        signal: ctrl ? ctrl.signal : undefined,
         body: JSON.stringify({
           _subject: "AVC Project Request — " + data.business,
           name: data.name,
@@ -253,38 +272,13 @@
           _template: "table"
         })
       }).then(function (r) {
-        return r.json().catch(function () { return { ok: r.ok }; }).then(function (j) {
-          return { ok: r.ok, j: j };
+        clearTimeout(timer);
+        return r.json().catch(function () { return {}; }).then(function () {
+          finish(!!r.ok);
         });
-      }).then(function (res) {
-        lastHash = h;
-        submitting = false;
-        var ok = !!(res && res.ok);
-        if (status) {
-          status.className = "success-box";
-          status.innerHTML = ok
-            ? (document.documentElement.lang === "en"
-              ? "Request received. Reference: <span class=\"ltr\">" + id + "</span>. We will reply on your contact channel."
-              : "تم استلام طلبك. المرجع: <span class=\"ltr\">" + id + "</span>. سنتواصل عبر وسيلة الاتصال التي أدخلتها.")
-            : (document.documentElement.lang === "en"
-              ? "Saved locally. Opening email draft as backup. Reference: <span class=\"ltr\">" + id + "</span>."
-              : "حُفظ الطلب محليًا. سيفتح مسودة بريد احتياطية. المرجع: <span class=\"ltr\">" + id + "</span>.");
-        }
-        if (!ok) {
-          window.open(mailto, "_blank");
-        }
-        form.reset();
       }).catch(function () {
-        submitting = false;
-        lastHash = h;
-        if (status) {
-          status.className = "success-box";
-          status.innerHTML = document.documentElement.lang === "en"
-            ? "Saved locally. Opening email draft. Reference: <span class=\"ltr\">" + id + "</span>."
-            : "حُفظ الطلب محليًا. سيفتح مسودة بريد. المرجع: <span class=\"ltr\">" + id + "</span>.";
-        }
-        window.open(mailto, "_blank");
-        form.reset();
+        clearTimeout(timer);
+        finish(false);
       });
     });
   }
