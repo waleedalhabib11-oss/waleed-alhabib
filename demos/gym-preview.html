@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">نادي اللياقة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="shared-nav.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #e63946;
+            --primary-dark: #c1121f;
+            --secondary: #1d3557;
+            --dark: #0d1b2a;
+            --light: #f1faee;
+            --gold: #fca311;
+            --gray: #8d99ae;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--dark);
+            color: #fff;
+            line-height: 1.7;
+        }
+        
+        /* ===== LOADER ===== */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        
+        .loader.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .loader-content {
+            text-align: center;
+        }
+        
+        .loader-icon {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(230, 57, 70, 0.2);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        .loader-text {
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        nav.scrolled {
+            background: rgba(13, 27, 42, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 15px 5%;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 26px;
+            font-weight: 900;
+            color: #fff;
+        }
+        
+        .logo i {
+            color: var(--primary);
+            font-size: 32px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #fff;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-cta {
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-cta:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        
+        /* ===== HERO ===== */
+        .hero {
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 0 5%;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                linear-gradient(135deg, rgba(13, 27, 42, 0.95) 0%, rgba(13, 27, 42, 0.7) 100%),
+                url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&q=80') center/cover no-repeat;
+        }
+        
+        .hero-content {
+            position: relative;
+            max-width: 700px;
+            z-index: 2;
+            padding-top: 100px;
+        }
+        
+        
+        .hero h1 {
+            font-size: clamp(42px, 6vw, 72px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+        
+        .hero h1 span {
+            color: var(--primary);
+        }
+        
+        .hero p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 40px;
+            max-width: 540px;
+        }
+        
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-outline:hover {
+            border-color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .stat h3 {
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--primary);
+        }
+        
+        .stat p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+        
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 100px 5%;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-header h2 {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        
+        .section-header h2 span {
+            color: var(--primary);
+        }
+        
+        .section-header p {
+            color: var(--gray);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* ===== FEATURES ===== */
+        .features {
+            background: var(--secondary);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: rgba(13, 27, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 40px 32px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(230, 57, 70, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+        
+        .feature-icon i {
+            font-size: 32px;
+            color: #fff;
+        }
+        
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+        
+        .feature-card p {
+            color: var(--gray);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        
+        /* ===== SCHEDULE ===== */
+        .schedule {
+            background: var(--dark);
+        }
+        
+        .schedule-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .schedule-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .schedule-tab {
+            padding: 12px 28px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: rgba(255, 255, 255, 0.7);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .schedule-tab:hover,
+        .schedule-tab.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+        
+        .schedule-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: rgba(29, 53, 87, 0.3);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        
+        .schedule-table th {
+            background: var(--primary);
+            color: #fff;
+            padding: 20px;
+            font-weight: 700;
+            font-size: 15px;
+            text-align: center;
+        }
+        
+        .schedule-table td {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .schedule-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .schedule-table tr:hover td {
+            background: rgba(230, 57, 70, 0.1);
+        }
+        
+        .class-name {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .class-time {
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        .class-trainer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .class-trainer img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        /* ===== PRICING ===== */
+        .pricing {
+            background: var(--secondary);
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .price-card {
+            background: var(--dark);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 48px 40px;
+            text-align: center;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+        
+        .price-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+        
+        .price-card.featured {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+        
+        .price-card.featured:hover {
+            transform: scale(1.05) translateY(-8px);
+        }
+        
+        .price-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold);
+            color: var(--dark);
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        
+        .price-card h3 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .price-card .price {
+            font-size: 56px;
+            font-weight: 900;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+        
+        .price-card .price span {
+            font-size: 18px;
+            color: var(--gray);
+            font-weight: 400;
+        }
+        
+        .price-features {
+            list-style: none;
+            margin: 32px 0;
+            text-align: right;
+        }
+        
+        .price-features li {
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .price-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .price-features i {
+            color: var(--primary);
+            font-size: 14px;
+        }
+        
+        .price-card .btn {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        /* ===== TRAINERS ===== */
+        .trainers {
+            background: var(--dark);
+        }
+        
+        .trainers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .trainer-card {
+            background: var(--secondary);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        
+        .trainer-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+        
+        .trainer-img {
+            height: 320px;
+            overflow: hidden;
+        }
+        
+        .trainer-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .trainer-card:hover .trainer-img img {
+            transform: scale(1.1);
+        }
+        
+        .trainer-info {
+            padding: 28px;
+            text-align: center;
+        }
+        
+        .trainer-info h4 {
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+        
+        .trainer-info span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        /* ===== CONTACT ===== */
+        .contact {
+            background: var(--secondary);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 32px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .contact-card {
+            background: var(--dark);
+            border-radius: 16px;
+            padding: 40px 32px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .contact-card i {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .contact-card h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        
+        .contact-card p,
+        .contact-card a {
+            color: var(--gray);
+            font-size: 15px;
+            text-decoration: none;
+        }
+        
+        .contact-card a:hover {
+            color: var(--primary);
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark);
+            padding: 60px 5% 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 900;
+        }
+        
+        .footer-logo i {
+            color: var(--primary);
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .footer-social a {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-social a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        /* ===== WHATSAPP BUTTON ===== */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 32px;
+            left: 32px;
+            width: 64px;
+            height: 64px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 32px;
+            box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 32px rgba(37, 211, 102, 0.5);
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-btn {
+                display: block;
+            }
+            
+            .hero-stats {
+                gap: 32px;
+            }
+            
+            .price-card.featured {
+                transform: scale(1);
+            }
+            
+            .price-card.featured:hover {
+                transform: translateY(-8px);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-stats {
+                flex-direction: column;
+                gap: 24px;
+            }
+            
+            .stat {
+                text-align: center;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            section {
+                padding: 80px 5%;
+            }
+            
+            .section-header h2 {
+                font-size: 32px;
+            }
+        }
+    </style>
+    <meta name="robots" content="noindex,nofollow"/>
+<style id="avcDemoBarOffset">
+:root{--avc-bar-h:36px}
+html{scroll-padding-top:calc(var(--nav-h,80px) + var(--avc-bar-h))}
+nav,#navbar{top:var(--avc-bar-h) !important}
+.hero{margin-top:calc(var(--nav-h,80px) + var(--avc-bar-h)) !important}
+@media(max-width:600px){#avcDemoBar span:last-child{font-size:10.5px}}
+</style>
+</head>
+<body class="nav-dark">
+
+<div id="avcDemoBar" dir="rtl" style="position:fixed;top:0;left:0;right:0;height:36px;z-index:99999;background:#0B0F12;border-bottom:1px solid #C6844A;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:12px;color:#E6D5B8;box-sizing:border-box;gap:10px">
+  <div style="display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#14807B;border:1px solid #C6844A;color:#F7F5F0;font-weight:700;font-size:9px;font-family:Arial,sans-serif;flex-shrink:0">AVC</span>
+    <span style="overflow:hidden;text-overflow:ellipsis">نموذج معاينة تجريبي (بيانات وصور وأرقام توضيحية فقط)</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+    <a href="../gallery/index.html" style="color:#E6D5B8;text-decoration:none;padding:3px 9px;border:1px solid #2C3A44;border-radius:6px;font-size:11px">المعرض</a>
+    <a id="avcDemoRequestLink" href="../request.html?type=website&sector=gym" style="background:#C6844A;color:#0B0F12;text-decoration:none;padding:4px 11px;border-radius:6px;font-weight:700;font-size:11px">اطلب مثله</a>
+  </div>
+</div>
+<script>(function(){try{var p=new URLSearchParams(location.search);var n=p.get('name');var a=document.getElementById('avcDemoRequestLink');if(a&&n){a.href='../request.html?type=website&sector=gym&business='+encodeURIComponent(n)+'&demo='+encodeURIComponent(location.href);}}catch(e){}})();</script>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-icon"></div>
+            <div class="loader-text" id="loaderText">نادي اللياقة</div>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav id="nav">
+        <div class="logo">
+            <i class="fas fa-dumbbell"></i>
+            <span id="navLogo">نادي اللياقة</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#hero">الرئيسية</a></li>
+            <li><a href="#features">المميزات</a></li>
+            <li><a href="#schedule">جدول الحصص</a></li>
+            <li><a href="#pricing">الاشتراكات</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+        <a href="#pricing" class="nav-cta">اشترك الآن</a>
+        <button class="menu-btn"><i class="fas fa-bars"></i></button>
+    </nav>
+    
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1>حوّل جسمك<br><span>غيّر حياتك</span></h1>
+            <p>انضم إلى مجتمعنا الرياضي واحصل على جسم أحلامك مع أفضل المدربين المعتمدين وأحدث الأجهزة العالمية</p>
+            <div class="hero-btns">
+                <a href="#pricing" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i>
+                    ابدأ رحلتك
+                </a>
+                <a href="#schedule" class="btn btn-outline">جدول الحصص</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <h3>+2000</h3>
+                    <p>عضو نشط</p>
+                </div>
+                <div class="stat">
+                    <h3>15+</h3>
+                    <p>مدرب محترف</p>
+                </div>
+                <div class="stat">
+                    <h3>50+</h3>
+                    <p>حصة أسبوعياً</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <h2>لماذا <span>نحن</span></h2>
+            <p>نقدم لك تجربة رياضية متكاملة لتحقيق أهدافك</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-dumbbell"></i>
+                </div>
+                <h3>أحدث الأجهزة</h3>
+                <p>أجهزة رياضية من أفضل الماركات العالمية مع صيانة دورية</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3>مدربين محترفين</h3>
+                <p>فريق من أفضل المدربين المعتمدين دولياً لمساعدتك</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>حصص جماعية</h3>
+                <p>تشكيلة متنوعة: يوغا، زومبا، كروس فيت والمزيد</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-spa"></i>
+                </div>
+                <h3>مرافق فاخرة</h3>
+                <p>ساونا، جاكوزي، غرف تبديل فاخرة ومواقف مجانية</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Schedule -->
+    <section class="schedule" id="schedule">
+        <div class="section-header">
+            <h2>جدول <span>الحصص</span></h2>
+            <p>حصص متنوعة تناسب جميع المستويات</p>
+        </div>
+        <div class="schedule-wrapper">
+            <div class="schedule-tabs">
+                <button class="schedule-tab active">السبت</button>
+                <button class="schedule-tab">الأحد</button>
+                <button class="schedule-tab">الاثنين</button>
+                <button class="schedule-tab">الثلاثاء</button>
+                <button class="schedule-tab">الأربعاء</button>
+            </div>
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>الوقت</th>
+                        <th>الحصة</th>
+                        <th>المدرب</th>
+                        <th>المدة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="class-time">6:00 - 7:00 ص</td>
+                        <td class="class-name">كروس فيت</td>
+                        <td class="class-trainer">
+                            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2240%22%20fill%3D%22%2318232B%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2231%22%20r%3D%2214%22%20fill%3D%22%231FA6A0%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M16%2070c4-14%2014-21%2024-21s20%207%2024%2021%22%20fill%3D%22%23C6844A%22%20opacity%3D%220.85%22%2F%3E%3C%2Fsvg%3E" alt="">
+                            أحمد
+                        </td>
+                        <td>60 دقيقة</td>
+                    </tr>
+                    <tr>
+                        <td class="class-time">8:00 - 9:00 ص</td>
+                        <td class="class-name">يوغا</td>
+                        <td class="class-trainer">
+                            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2240%22%20fill%3D%22%2318232B%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2231%22%20r%3D%2214%22%20fill%3D%22%231FA6A0%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M16%2070c4-14%2014-21%2024-21s20%207%2024%2021%22%20fill%3D%22%23C6844A%22%20opacity%3D%220.85%22%2F%3E%3C%2Fsvg%3E" alt="">
+                            سارة
+                        </td>
+                        <td>60 دقيقة</td>
+                    </tr>
+                    <tr>
+                        <td class="class-time">5:00 - 6:00 م</td>
+                        <td class="class-name">زومبا</td>
+                        <td class="class-trainer">
+                            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2240%22%20fill%3D%22%2318232B%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2231%22%20r%3D%2214%22%20fill%3D%22%231FA6A0%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M16%2070c4-14%2014-21%2024-21s20%207%2024%2021%22%20fill%3D%22%23C6844A%22%20opacity%3D%220.85%22%2F%3E%3C%2Fsvg%3E" alt="">
+                            نورة
+                        </td>
+                        <td>60 دقيقة</td>
+                    </tr>
+                    <tr>
+                        <td class="class-time">7:00 - 8:30 م</td>
+                        <td class="class-name">تدريب قوة</td>
+                        <td class="class-trainer">
+                            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2240%22%20fill%3D%22%2318232B%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2231%22%20r%3D%2214%22%20fill%3D%22%231FA6A0%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M16%2070c4-14%2014-21%2024-21s20%207%2024%2021%22%20fill%3D%22%23C6844A%22%20opacity%3D%220.85%22%2F%3E%3C%2Fsvg%3E" alt="">
+                            خالد
+                        </td>
+                        <td>90 دقيقة</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <div class="section-header">
+            <h2>خطط <span>الاشتراك</span></h2>
+            <p>اختر الباقة المناسبة لك</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3>شهري</h3>
+                <div class="price">299<span> ر.س/شهر</span></div>
+                <ul class="price-features">
+                    <li><i class="fas fa-check"></i> دخول غير محدود</li>
+                    <li><i class="fas fa-check"></i> استخدام جميع الأجهزة</li>
+                    <li><i class="fas fa-check"></i> الحصص الجماعية</li>
+                    <li><i class="fas fa-check"></i> خزائن شخصية</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline">اشترك الآن</a>
+            </div>
+            <div class="price-card featured">
+                <div class="price-badge">الأكثر طلباً</div>
+                <h3>سنوي</h3>
+                <div class="price">199<span> ر.س/شهر</span></div>
+                <ul class="price-features">
+                    <li><i class="fas fa-check"></i> كل مميزات الشهري</li>
+                    <li><i class="fas fa-check"></i> جلستين تدريب شخصي</li>
+                    <li><i class="fas fa-check"></i> برنامج غذائي مخصص</li>
+                    <li><i class="fas fa-check"></i> ساونا وجاكوزي</li>
+                    <li><i class="fas fa-check"></i> خصم 33%</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary">اشترك الآن</a>
+            </div>
+            <div class="price-card">
+                <h3>VIP</h3>
+                <div class="price">499<span> ر.س/شهر</span></div>
+                <ul class="price-features">
+                    <li><i class="fas fa-check"></i> كل مميزات السنوي</li>
+                    <li><i class="fas fa-check"></i> مدرب شخصي دائم</li>
+                    <li><i class="fas fa-check"></i> أولوية الحجز</li>
+                    <li><i class="fas fa-check"></i> غرفة VIP خاصة</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline">اشترك الآن</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Trainers -->
+    <section class="trainers" id="trainers">
+        <div class="section-header">
+            <h2>فريق <span>المدربين</span></h2>
+            <p>خبراء في مجال اللياقة والتدريب</p>
+        </div>
+        <div class="trainers-grid">
+            <div class="trainer-card">
+                <div class="trainer-img">
+                    <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=400&h=500&fit=crop" alt="">
+                </div>
+                <div class="trainer-info">
+                    <h4>أحمد الشمري</h4>
+                    <span>مدرب كروس فيت</span>
+                </div>
+            </div>
+            <div class="trainer-card">
+                <div class="trainer-img">
+                    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&h=500&fit=crop" alt="">
+                </div>
+                <div class="trainer-info">
+                    <h4>خالد العتيبي</h4>
+                    <span>مدرب كمال أجسام</span>
+                </div>
+            </div>
+            <div class="trainer-card">
+                <div class="trainer-img">
+                    <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400&h=500&fit=crop" alt="">
+                </div>
+                <div class="trainer-info">
+                    <h4>سارة القحطاني</h4>
+                    <span>مدربة يوغا</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="section-header">
+            <h2>تواصل <span>معنا</span></h2>
+            <p>نحن هنا لمساعدتك</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h4>العنوان</h4>
+                <p>الرياض، حي الملقا</p>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-phone-alt"></i>
+                <h4>الهاتف</h4>
+                <a href="tel:+966533667844" id="contactPhone">0533667844</a>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-clock"></i>
+                <h4>ساعات العمل</h4>
+                <p>يومياً 6ص - 12م</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-dumbbell"></i>
+                <span id="footerLogo">نادي اللياقة</span>
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-snapchat"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            نموذج معاينة تجريبي (بيانات وهمية للتوضيح) — تصميم وتطوير AVC للحلول الرقمية
+        </div>
+    </footer>
+    
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/966533667844" class="whatsapp-btn" id="waBtn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <script>
+        // Get URL parameters
+        const params = new URLSearchParams(window.location.search);
+        const gymName = params.get('name') || 'نادي اللياقة';
+        const phone = params.get('phone') || '966533667844';
+        
+        // Update all name elements
+        document.getElementById('pageTitle').textContent = gymName;
+        document.getElementById('loaderText').textContent = gymName;
+        document.getElementById('navLogo').textContent = gymName;
+        document.getElementById('footerLogo').textContent = gymName;
+        
+        // Update phone
+        const phoneDisplay = phone.replace('966', '0');
+        document.getElementById('contactPhone').textContent = phoneDisplay;
+        document.getElementById('contactPhone').href = 'tel:+' + phone;
+        document.getElementById('waBtn').href = 'https://wa.me/' + phone;
+        
+        // Update all subscribe buttons
+        document.querySelectorAll('.price-card .btn, .nav-cta').forEach(btn => {
+            if(btn.getAttribute('href') === '#contact') {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const msg = encodeURIComponent('السلام عليكم، أريد الاشتراك في النادي');
+                    window.open('https://wa.me/' + phone + '?text=' + msg, '_blank');
+                });
+            }
+        });
+        
+        // Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hide');
+            }, 250);
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('nav');
+            if(window.scrollY > 80) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+        
+        // Schedule tabs
+        document.querySelectorAll('.schedule-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.schedule-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+    </script>
+    <script src="shared-nav.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -836,8 +836,28 @@
             .chat-toggle { left: 20px; bottom: 180px; }
         }
     </style>
+    <meta name="robots" content="noindex,nofollow"/>
+<style id="avcDemoBarOffset">
+:root{--avc-bar-h:36px}
+html{scroll-padding-top:calc(var(--nav-h,80px) + var(--avc-bar-h))}
+nav,#navbar{top:var(--avc-bar-h) !important}
+.hero{margin-top:calc(var(--nav-h,80px) + var(--avc-bar-h)) !important}
+@media(max-width:600px){#avcDemoBar span:last-child{font-size:10.5px}}
+</style>
 </head>
 <body class="nav-dark">
+
+<div id="avcDemoBar" dir="rtl" style="position:fixed;top:0;left:0;right:0;height:36px;z-index:99999;background:#0B0F12;border-bottom:1px solid #C6844A;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:12px;color:#E6D5B8;box-sizing:border-box;gap:10px">
+  <div style="display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#14807B;border:1px solid #C6844A;color:#F7F5F0;font-weight:700;font-size:9px;font-family:Arial,sans-serif;flex-shrink:0">AVC</span>
+    <span style="overflow:hidden;text-overflow:ellipsis">نموذج معاينة تجريبي (بيانات وصور وأرقام توضيحية فقط)</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+    <a href="../gallery/index.html" style="color:#E6D5B8;text-decoration:none;padding:3px 9px;border:1px solid #2C3A44;border-radius:6px;font-size:11px">المعرض</a>
+    <a id="avcDemoRequestLink" href="../request.html?type=website&sector=restaurant" style="background:#C6844A;color:#0B0F12;text-decoration:none;padding:4px 11px;border-radius:6px;font-weight:700;font-size:11px">اطلب مثله</a>
+  </div>
+</div>
+<script>(function(){try{var p=new URLSearchParams(location.search);var n=p.get('name');var a=document.getElementById('avcDemoRequestLink');if(a&&n){a.href='../request.html?type=website&sector=restaurant&business='+encodeURIComponent(n)+'&demo='+encodeURIComponent(location.href);}}catch(e){}})();</script>
     <!-- Loader -->
     <div class="loader" id="loader">
         <div class="loader-content">
@@ -1031,7 +1051,7 @@
                 </div>
                 <p>"تجربة رائعة! الطعام لذيذ جداً والخدمة ممتازة. سأعود بالتأكيد مع عائلتي. أنصح الجميع بتجربة الكبسة الملكية."</p>
                 <div class="testimonial-author">
-                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="عميل">
+                    <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2240%22%20fill%3D%22%2318232B%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2231%22%20r%3D%2214%22%20fill%3D%22%231FA6A0%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M16%2070c4-14%2014-21%2024-21s20%207%2024%2021%22%20fill%3D%22%23C6844A%22%20opacity%3D%220.85%22%2F%3E%3C%2Fsvg%3E" alt="عميل">
                     <div>
                         <h5>أحمد محمد</h5>
                         <span>عميل دائم</span>
@@ -1101,7 +1121,7 @@
             <div class="contact-card">
                 <i class="fas fa-phone-alt"></i>
                 <h4>اتصل بنا</h4>
-                <a href="tel:+966561050019" id="contactPhone">0561050019</a>
+                <a href="tel:+966533667844" id="contactPhone">0533667844</a>
             </div>
             <div class="contact-card">
                 <i class="fas fa-clock"></i>
@@ -1123,12 +1143,12 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>جميع الحقوق محفوظة 2024 - تصميم وتطوير بواسطة وليد</p>
+            <p>نموذج معاينة تجريبي (بيانات وهمية للتوضيح) — تصميم وتطوير AVC للحلول الرقمية</p>
         </div>
     </footer>
     
     <!-- WhatsApp Float -->
-    <a href="https://wa.me/966561050019" class="whatsapp-float" target="_blank" id="waBtn">
+    <a href="https://wa.me/966533667844" class="whatsapp-float" target="_blank" id="waBtn">
         <i class="fab fa-whatsapp"></i>
     </a>
     
@@ -1157,7 +1177,7 @@
         // Get URL parameters
         const params = new URLSearchParams(window.location.search);
         const restaurantName = params.get('name') || 'مطعم الريف';
-        const phone = params.get('phone') || '966561050019';
+        const phone = params.get('phone') || '966533667844';
         
         // Update all restaurant names
         document.getElementById('pageTitle').textContent = restaurantName + ' - أشهى المأكولات';
@@ -1174,7 +1194,7 @@
         window.addEventListener('load', () => {
             setTimeout(() => {
                 document.getElementById('loader').classList.add('hidden');
-            }, 1500);
+            }, 250);
         });
         
         // Navbar scroll effect

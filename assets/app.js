@@ -200,6 +200,33 @@
     var lastHash = "";
     var formOpenedAt = Date.now();
 
+    try {
+      var qp = new URLSearchParams(location.search);
+      var qType = qp.get("type");
+      var qBiz = qp.get("business");
+      var qDemo = qp.get("demo");
+      var qSector = qp.get("sector");
+      if (qType && form.querySelector('[name="projectType"]')) {
+        var sel = form.querySelector('[name="projectType"]');
+        if (Array.prototype.some.call(sel.options || [], function (o) { return o.value === qType; })) {
+          sel.value = qType;
+        }
+      }
+      if (qBiz && form.querySelector('[name="business"]')) {
+        form.querySelector('[name="business"]').value = qBiz.slice(0, 140);
+      }
+      if ((qDemo || qSector) && form.querySelector('[name="need"]')) {
+        var needEl = form.querySelector('[name="need"]');
+        if (!needEl.value.trim()) {
+          needEl.value = (getLang() === "en"
+            ? "Requesting a customized website similar to the preview"
+            : "أرغب بتخصيص موقع مشابه لنموذج المعاينة") +
+            (qBiz ? " (" + qBiz + ")" : "") +
+            (qDemo ? " — " + qDemo : "");
+        }
+      }
+    } catch (e) {}
+
     function hashPayload(o) {
       return [o.name, o.contact, o.business, o.projectType, o.need].join("|").toLowerCase();
     }

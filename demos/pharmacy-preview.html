@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">الصيدلية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="shared-nav.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #059669;
+            --primary-light: #34d399;
+            --primary-dark: #047857;
+            --accent: #10b981;
+            --dark: #111827;
+            --light: #f9fafb;
+            --gray: #6b7280;
+            --gray-light: #e5e7eb;
+            --white: #ffffff;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--white);
+            color: var(--dark);
+            line-height: 1.7;
+        }
+
+        /* ===== LOADER ===== */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .loader.hide { opacity: 0; visibility: hidden; }
+
+        .loader-content { text-align: center; }
+
+        .loader-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(5, 150, 105, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            animation: pulse 1.2s ease infinite;
+        }
+
+        .loader-icon i {
+            font-size: 28px;
+            color: var(--primary);
+        }
+
+        .loader-text {
+            margin-top: 18px;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--dark);
+        }
+
+        .logo i { color: var(--primary); font-size: 28px; }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .nav-actions { display: flex; align-items: center; gap: 16px; }
+
+        .nav-cta {
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--dark);
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            display: flex;
+            align-items: center;
+            padding-left: 5%;
+            padding-right: 5%;
+            padding-bottom: 80px;
+            background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 50%, #f0fdf4 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-shapes {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--primary);
+            opacity: 0.06;
+        }
+
+        .shape-1 { width: 480px; height: 480px; top: -120px; right: -80px; }
+        .shape-2 { width: 280px; height: 280px; bottom: -80px; left: -40px; }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(5, 150, 105, 0.1);
+            border: 1px solid rgba(5, 150, 105, 0.2);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 54px);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .hero h1 span { color: var(--primary); }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--gray);
+            margin-bottom: 36px;
+            max-width: 480px;
+        }
+
+        .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(5, 150, 105, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(5, 150, 105, 0.35);
+        }
+
+        .btn-outline {
+            background: var(--white);
+            color: var(--dark);
+            border: 2px solid var(--gray-light);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .hero-image { position: relative; }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 24px;
+            box-shadow: 0 40px 80px rgba(5, 150, 105, 0.12);
+        }
+
+        .hero-tag {
+            position: absolute;
+            bottom: 24px;
+            right: -16px;
+            background: var(--primary);
+            color: #fff;
+            padding: 16px 24px;
+            border-radius: 16px;
+            font-weight: 800;
+            box-shadow: 0 12px 32px rgba(5, 150, 105, 0.3);
+        }
+
+        .hero-tag span { display: block; font-size: 26px; }
+
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        .hero-stat h3 {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .hero-stat p { font-size: 14px; color: var(--gray); }
+
+        /* ===== SECTIONS ===== */
+        section { padding: 100px 5%; }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 14px;
+            color: var(--dark);
+        }
+
+        .section-header h2 span { color: var(--primary); }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 18px;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        /* ===== SERVICES ===== */
+        .services { background: var(--white); }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--light);
+            border: 1px solid var(--gray-light);
+            border-radius: 20px;
+            padding: 36px 28px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 16px 40px rgba(5, 150, 105, 0.12);
+        }
+
+        .service-icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .service-icon i { font-size: 28px; color: #fff; }
+
+        .service-card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .service-card p { color: var(--gray); font-size: 14px; }
+
+        /* ===== FEATURES ===== */
+        .features { background: var(--light); }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 40px 28px;
+            background: var(--white);
+            border: 1px solid var(--gray-light);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+            box-shadow: 0 16px 40px rgba(5, 150, 105, 0.08);
+        }
+
+        .feature-card i {
+            font-size: 44px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h4 { font-size: 18px; margin-bottom: 10px; color: var(--dark); }
+        .feature-card p { color: var(--gray); font-size: 14px; }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+        }
+
+        .testimonials .section-header h2,
+        .testimonials .section-header p { color: #fff; }
+
+        .testimonials .section-header h2 span { color: rgba(255, 255, 255, 0.7); }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 28px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 32px;
+        }
+
+        .testimonial-stars { color: #fbbf24; margin-bottom: 16px; font-size: 18px; }
+
+        .testimonial-card p { font-size: 16px; line-height: 1.8; margin-bottom: 24px; }
+
+        .testimonial-author { display: flex; align-items: center; gap: 14px; }
+
+        .testimonial-author img {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .testimonial-author h5 { font-size: 16px; }
+        .testimonial-author span { font-size: 14px; opacity: 0.7; }
+
+        /* ===== CONTACT ===== */
+        .contact { background: var(--light); }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background: var(--white);
+            border: 1px solid var(--gray-light);
+            border-radius: 20px;
+            padding: 40px 32px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+            box-shadow: 0 16px 40px rgba(5, 150, 105, 0.1);
+        }
+
+        .contact-card i { font-size: 40px; color: var(--primary); margin-bottom: 20px; }
+        .contact-card h4 { font-size: 18px; margin-bottom: 10px; color: var(--dark); }
+        .contact-card p, .contact-card a { color: var(--gray); font-size: 15px; text-decoration: none; }
+        .contact-card a:hover { color: var(--primary); }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark);
+            color: #fff;
+            padding: 60px 5% 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+        .footer-logo i { color: var(--primary-light); }
+
+        .footer-social { display: flex; gap: 12px; }
+
+        .footer-social a {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* ===== WHATSAPP ===== */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 32px;
+            left: 32px;
+            width: 64px;
+            height: 64px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 32px;
+            box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 32px rgba(37, 211, 102, 0.5);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .menu-btn { display: block; }
+            .hero-container { grid-template-columns: 1fr; text-align: center; }
+            .hero-image { order: -1; }
+            .hero p { margin: 0 auto 36px; }
+            .hero-btns { justify-content: center; }
+            .hero-stats { justify-content: center; }
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 80px 5%; }
+            .section-header h2 { font-size: 30px; }
+            .hero-tag { display: none; }
+            .hero-stats { flex-wrap: wrap; gap: 20px; }
+        }
+    </style>
+    <meta name="robots" content="noindex,nofollow"/>
+<style id="avcDemoBarOffset">
+:root{--avc-bar-h:36px}
+html{scroll-padding-top:calc(var(--nav-h,80px) + var(--avc-bar-h))}
+nav,#navbar{top:var(--avc-bar-h) !important}
+.hero{margin-top:calc(var(--nav-h,80px) + var(--avc-bar-h)) !important}
+@media(max-width:600px){#avcDemoBar span:last-child{font-size:10.5px}}
+</style>
+</head>
+<body class="nav-light">
+
+<div id="avcDemoBar" dir="rtl" style="position:fixed;top:0;left:0;right:0;height:36px;z-index:99999;background:#0B0F12;border-bottom:1px solid #C6844A;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:12px;color:#E6D5B8;box-sizing:border-box;gap:10px">
+  <div style="display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#14807B;border:1px solid #C6844A;color:#F7F5F0;font-weight:700;font-size:9px;font-family:Arial,sans-serif;flex-shrink:0">AVC</span>
+    <span style="overflow:hidden;text-overflow:ellipsis">نموذج معاينة تجريبي (بيانات وصور وأرقام توضيحية فقط)</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+    <a href="../gallery/index.html" style="color:#E6D5B8;text-decoration:none;padding:3px 9px;border:1px solid #2C3A44;border-radius:6px;font-size:11px">المعرض</a>
+    <a id="avcDemoRequestLink" href="../request.html?type=website&sector=pharmacy" style="background:#C6844A;color:#0B0F12;text-decoration:none;padding:4px 11px;border-radius:6px;font-weight:700;font-size:11px">اطلب مثله</a>
+  </div>
+</div>
+<script>(function(){try{var p=new URLSearchParams(location.search);var n=p.get('name');var a=document.getElementById('avcDemoRequestLink');if(a&&n){a.href='../request.html?type=website&sector=pharmacy&business='+encodeURIComponent(n)+'&demo='+encodeURIComponent(location.href);}}catch(e){}})();</script>
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-icon"><i class="fas fa-pills"></i></div>
+            <div class="loader-text" id="loaderText">الصيدلية</div>
+        </div>
+    </div>
+
+    <nav>
+        <div class="logo">
+            <i class="fas fa-prescription-bottle-medical"></i>
+            <span id="navLogo">الصيدلية</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#hero">الرئيسية</a></li>
+            <li><a href="#services">خدماتنا</a></li>
+            <li><a href="#features">مميزاتنا</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="#contact" class="nav-cta">اطلب الآن</a>
+        </div>
+        <button class="menu-btn"><i class="fas fa-bars"></i></button>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+        </div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-heart-pulse"></i>
+                    صيدلية مرخصة ومعتمدة
+                </div>
+                <h1>صحتك <span>أولويتنا</span> في كل دواء</h1>
+                <p>نوفر أدوية أصلية ومستحضرات طبية بأسعار منافسة مع توصيل سريع واستشارة صيدلانية مجانية على مدار الساعة</p>
+                <div class="hero-btns">
+                    <a href="#services" class="btn btn-primary">
+                        <i class="fas fa-truck-medical"></i>
+                        اطلب توصيل
+                    </a>
+                    <a href="#contact" class="btn btn-outline">استشارة صيدلانية</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <h3>+5000</h3>
+                        <p>منتج طبي</p>
+                    </div>
+                    <div class="hero-stat">
+                        <h3>24/7</h3>
+                        <p>خدمة مستمرة</p>
+                    </div>
+                    <div class="hero-stat">
+                        <h3>15+</h3>
+                        <p>سنة خبرة</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1587854692152-c104d329b145?w=600&q=80" alt="صيدلية">
+                <div class="hero-tag">
+                    <span>100%</span>
+                    أدوية أصلية
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-header">
+            <h2>خدماتنا <span>الصيدلانية</span></h2>
+            <p>حلول صحية شاملة لك ولعائلتك</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-capsules"></i></div>
+                <h4>الأدوية والوصفات</h4>
+                <p>توفير جميع الأدوية المسجلة مع خدمة صرف الوصفات الطبية</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-pump-soap"></i></div>
+                <h4>مستحضرات التجميل</h4>
+                <p>منتجات العناية بالبشرة والشعر من ماركات عالمية موثوقة</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-stethoscope"></i></div>
+                <h4>أجهزة طبية</h4>
+                <p>أجهزة قياس الضغط والسكر وغيرها من المعدات المنزلية</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-baby"></i></div>
+                <h4>منتجات الأطفال</h4>
+                <p>حليب أطفال، حفاضات، ومستلزمات العناية بالرضع</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-truck"></i></div>
+                <h4>توصيل للمنزل</h4>
+                <p>توصيل سريع خلال ساعتين لجميع أحياء المدينة</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-user-doctor"></i></div>
+                <h4>استشارة صيدلانية</h4>
+                <p>صيادلة متخصصون لإرشادك في اختيار الدواء المناسب</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="section-header">
+            <h2>لماذا <span>تختارنا؟</span></h2>
+            <p>نلتزم بأعلى معايير الجودة والسلامة</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-certificate"></i>
+                <h4>منتجات معتمدة</h4>
+                <p>جميع الأدوية مرخصة من هيئة الغذاء والدواء</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-snowflake"></i>
+                <h4>تخزين آمن</h4>
+                <p>مستودعات مبردة للأدوية الحساسة للحرارة</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-tags"></i>
+                <h4>أسعار منافسة</h4>
+                <p>عروض وخصومات مستمرة على المنتجات الأساسية</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-headset"></i>
+                <h4>دعم متواصل</h4>
+                <p>فريق خدمة عملاء جاهز للرد على استفساراتك</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="section-header">
+            <h2>آراء <span>عملائنا</span></h2>
+            <p>ثقة آلاف العملاء في خدماتنا الصيدلانية</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"خدمة توصيل سريعة وأدوية أصلية. الصيدلي شرح لي طريقة الاستخدام بكل احترافية. أنصح بهم بشدة."</p>
+                <div class="testimonial-author">
+                    <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2240%22%20fill%3D%22%2318232B%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2231%22%20r%3D%2214%22%20fill%3D%22%231FA6A0%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M16%2070c4-14%2014-21%2024-21s20%207%2024%2021%22%20fill%3D%22%23C6844A%22%20opacity%3D%220.85%22%2F%3E%3C%2Fsvg%3E" alt="">
+                    <div>
+                        <h5>عبدالله المطيري</h5>
+                        <span>عميل دائم</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"أفضل صيدلية في الحي! الأسعار معقولة والمنتجات متوفرة دائماً. شكراً على الاهتمام والمتابعة."</p>
+                <div class="testimonial-author">
+                    <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2240%22%20fill%3D%22%2318232B%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2231%22%20r%3D%2214%22%20fill%3D%22%231FA6A0%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M16%2070c4-14%2014-21%2024-21s20%207%2024%2021%22%20fill%3D%22%23C6844A%22%20opacity%3D%220.85%22%2F%3E%3C%2Fsvg%3E" alt="">
+                    <div>
+                        <h5>نورة السعيد</h5>
+                        <span>أم لثلاثة أطفال</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="section-header">
+            <h2>تواصل <span>معنا</span></h2>
+            <p>نحن هنا لخدمتك في أي وقت</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h4>العنوان</h4>
+                <p>الرياض، حي النخيل</p>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-phone-alt"></i>
+                <h4>الهاتف</h4>
+                <a href="tel:+966533667844" id="contactPhone">0533667844</a>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-clock"></i>
+                <h4>ساعات العمل</h4>
+                <p>مفتوح 24 ساعة يومياً</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-prescription-bottle-medical"></i>
+                <span id="footerLogo">الصيدلية</span>
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-snapchat"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            نموذج معاينة تجريبي (بيانات وهمية للتوضيح) — تصميم وتطوير AVC للحلول الرقمية
+        </div>
+    </footer>
+
+    <a href="https://wa.me/966533667844" class="whatsapp-btn" id="waBtn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const shopName = params.get('name') || 'الصيدلية';
+        const phone = params.get('phone') || '966533667844';
+
+        document.getElementById('pageTitle').textContent = shopName;
+        document.getElementById('loaderText').textContent = shopName;
+        document.getElementById('navLogo').textContent = shopName;
+        document.getElementById('footerLogo').textContent = shopName;
+
+        const phoneDisplay = phone.replace('966', '0');
+        document.getElementById('contactPhone').textContent = phoneDisplay;
+        document.getElementById('contactPhone').href = 'tel:+' + phone;
+        document.getElementById('waBtn').href = 'https://wa.me/' + phone;
+
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.style.cursor = 'pointer';
+            card.addEventListener('click', () => {
+                const msg = encodeURIComponent('السلام عليكم، أريد الاستفسار عن منتج صيدلاني');
+                window.open('https://wa.me/' + phone + '?text=' + msg, '_blank');
+            });
+        });
+
+        document.querySelector('.nav-cta').addEventListener('click', (e) => {
+            e.preventDefault();
+            const msg = encodeURIComponent('السلام عليكم، أريد طلب دواء / استفسار');
+            window.open('https://wa.me/' + phone + '?text=' + msg, '_blank');
+        });
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hide');
+            }, 1000);
+        });
+    </script>
+    <script src="shared-nav.js"></script>
+</body>
+</html>

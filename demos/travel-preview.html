@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">وكالة السفر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="shared-nav.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #0284c7;
+            --primary-light: #38bdf8;
+            --primary-dark: #0369a1;
+            --accent: #0ea5e9;
+            --sky: #e0f2fe;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --white: #ffffff;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--white);
+            color: var(--dark);
+            line-height: 1.7;
+        }
+
+        /* ===== LOADER ===== */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #e0f2fe, #ffffff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .loader.hide { opacity: 0; visibility: hidden; }
+
+        .loader-content { text-align: center; }
+
+        .loader-plane {
+            font-size: 48px;
+            color: var(--primary);
+            animation: fly 1.5s ease-in-out infinite;
+        }
+
+        .loader-text {
+            margin-top: 18px;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        @keyframes fly {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            50% { transform: translateX(-20px) rotate(-5deg); }
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--dark);
+        }
+
+        .logo i { color: var(--primary); font-size: 28px; }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .nav-actions { display: flex; align-items: center; gap: 16px; }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(2, 132, 199, 0.3);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(2, 132, 199, 0.4);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--dark);
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            display: flex;
+            align-items: center;
+            padding-left: 5%;
+            padding-right: 5%;
+            padding-bottom: 80px;
+            background: linear-gradient(160deg, #bae6fd 0%, #e0f2fe 30%, #ffffff 70%, #f0f9ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-clouds {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50px;
+            filter: blur(2px);
+        }
+
+        .cloud-1 { width: 200px; height: 60px; top: 15%; right: 10%; animation: drift 20s linear infinite; }
+        .cloud-2 { width: 160px; height: 50px; top: 30%; left: 5%; animation: drift 25s linear infinite reverse; }
+        .cloud-3 { width: 240px; height: 70px; bottom: 20%; right: 20%; animation: drift 18s linear infinite; }
+
+        @keyframes drift {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(30px); }
+            100% { transform: translateX(0); }
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(2, 132, 199, 0.1);
+            border: 1px solid rgba(2, 132, 199, 0.2);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 54px);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--gray);
+            margin-bottom: 36px;
+            max-width: 480px;
+        }
+
+        .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(2, 132, 199, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(2, 132, 199, 0.4);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--dark);
+            border: 2px solid var(--gray-light);
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .hero-image { position: relative; }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 520px;
+            border-radius: 24px;
+            box-shadow: 0 40px 80px rgba(2, 132, 199, 0.15);
+        }
+
+        .hero-deal {
+            position: absolute;
+            top: 24px;
+            right: -16px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            padding: 16px 24px;
+            border-radius: 16px;
+            font-weight: 800;
+            box-shadow: 0 12px 32px rgba(2, 132, 199, 0.35);
+        }
+
+        .hero-deal span { display: block; font-size: 26px; }
+
+        .hero-destinations {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+
+        .dest-tag {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid var(--gray-light);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            backdrop-filter: blur(8px);
+        }
+
+        /* ===== SECTIONS ===== */
+        section { padding: 100px 5%; }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 14px;
+            color: var(--dark);
+        }
+
+        .section-header h2 span { color: var(--primary); }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 18px;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        /* ===== SERVICES ===== */
+        .services { background: var(--white); }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: linear-gradient(180deg, var(--light) 0%, var(--white) 100%);
+            border: 1px solid var(--gray-light);
+            border-radius: 20px;
+            padding: 36px 28px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover::before { transform: scaleX(1); }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(2, 132, 199, 0.12);
+        }
+
+        .service-icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .service-icon i { font-size: 28px; color: #fff; }
+
+        .service-card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .service-card p { color: var(--gray); font-size: 14px; }
+
+        /* ===== FEATURES ===== */
+        .features {
+            background: linear-gradient(180deg, var(--sky) 0%, var(--white) 100%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 40px 28px;
+            background: var(--white);
+            border: 1px solid var(--gray-light);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary-light);
+            box-shadow: 0 16px 40px rgba(2, 132, 199, 0.1);
+        }
+
+        .feature-card i {
+            font-size: 44px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h4 { font-size: 18px; margin-bottom: 10px; color: var(--dark); }
+        .feature-card p { color: var(--gray); font-size: 14px; }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--accent));
+            color: #fff;
+        }
+
+        .testimonials .section-header h2,
+        .testimonials .section-header p { color: #fff; }
+
+        .testimonials .section-header h2 span { color: rgba(255, 255, 255, 0.75); }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 28px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            padding: 32px;
+        }
+
+        .testimonial-stars { color: #fbbf24; margin-bottom: 16px; font-size: 18px; }
+
+        .testimonial-card p { font-size: 16px; line-height: 1.8; margin-bottom: 24px; }
+
+        .testimonial-author { display: flex; align-items: center; gap: 14px; }
+
+        .testimonial-author img {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .testimonial-author h5 { font-size: 16px; }
+        .testimonial-author span { font-size: 14px; opacity: 0.75; }
+
+        /* ===== CONTACT ===== */
+        .contact { background: var(--light); }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background: var(--white);
+            border: 1px solid var(--gray-light);
+            border-radius: 20px;
+            padding: 40px 32px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary-light);
+            box-shadow: 0 16px 40px rgba(2, 132, 199, 0.1);
+        }
+
+        .contact-card i { font-size: 40px; color: var(--primary); margin-bottom: 20px; }
+        .contact-card h4 { font-size: 18px; margin-bottom: 10px; color: var(--dark); }
+        .contact-card p, .contact-card a { color: var(--gray); font-size: 15px; text-decoration: none; }
+        .contact-card a:hover { color: var(--primary); }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark);
+            color: #fff;
+            padding: 60px 5% 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+        .footer-logo i { color: var(--primary-light); }
+
+        .footer-social { display: flex; gap: 12px; }
+
+        .footer-social a {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* ===== WHATSAPP ===== */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 32px;
+            left: 32px;
+            width: 64px;
+            height: 64px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 32px;
+            box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 32px rgba(37, 211, 102, 0.5);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .menu-btn { display: block; }
+            .hero-container { grid-template-columns: 1fr; text-align: center; }
+            .hero-image { order: -1; }
+            .hero p { margin: 0 auto 36px; }
+            .hero-btns { justify-content: center; }
+            .hero-destinations { justify-content: center; }
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 80px 5%; }
+            .section-header h2 { font-size: 30px; }
+            .hero-deal { display: none; }
+        }
+    </style>
+    <meta name="robots" content="noindex,nofollow"/>
+<style id="avcDemoBarOffset">
+:root{--avc-bar-h:36px}
+html{scroll-padding-top:calc(var(--nav-h,80px) + var(--avc-bar-h))}
+nav,#navbar{top:var(--avc-bar-h) !important}
+.hero{margin-top:calc(var(--nav-h,80px) + var(--avc-bar-h)) !important}
+@media(max-width:600px){#avcDemoBar span:last-child{font-size:10.5px}}
+</style>
+</head>
+<body class="nav-light">
+
+<div id="avcDemoBar" dir="rtl" style="position:fixed;top:0;left:0;right:0;height:36px;z-index:99999;background:#0B0F12;border-bottom:1px solid #C6844A;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:12px;color:#E6D5B8;box-sizing:border-box;gap:10px">
+  <div style="display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#14807B;border:1px solid #C6844A;color:#F7F5F0;font-weight:700;font-size:9px;font-family:Arial,sans-serif;flex-shrink:0">AVC</span>
+    <span style="overflow:hidden;text-overflow:ellipsis">نموذج معاينة تجريبي (بيانات وصور وأرقام توضيحية فقط)</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+    <a href="../gallery/index.html" style="color:#E6D5B8;text-decoration:none;padding:3px 9px;border:1px solid #2C3A44;border-radius:6px;font-size:11px">المعرض</a>
+    <a id="avcDemoRequestLink" href="../request.html?type=website&sector=travel" style="background:#C6844A;color:#0B0F12;text-decoration:none;padding:4px 11px;border-radius:6px;font-weight:700;font-size:11px">اطلب مثله</a>
+  </div>
+</div>
+<script>(function(){try{var p=new URLSearchParams(location.search);var n=p.get('name');var a=document.getElementById('avcDemoRequestLink');if(a&&n){a.href='../request.html?type=website&sector=travel&business='+encodeURIComponent(n)+'&demo='+encodeURIComponent(location.href);}}catch(e){}})();</script>
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-plane"><i class="fas fa-plane"></i></div>
+            <div class="loader-text" id="loaderText">وكالة السفر</div>
+        </div>
+    </div>
+
+    <nav>
+        <div class="logo">
+            <i class="fas fa-earth-americas"></i>
+            <span id="navLogo">وكالة السفر</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#hero">الرئيسية</a></li>
+            <li><a href="#services">خدماتنا</a></li>
+            <li><a href="#features">مميزاتنا</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="#contact" class="nav-cta">احجز رحلتك</a>
+        </div>
+        <button class="menu-btn"><i class="fas fa-bars"></i></button>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div class="hero-clouds">
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+        </div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i>
+                    وكالة سفر معتمدة من IATA
+                </div>
+                <h1>اكتشف <span>العالم</span> معنا</h1>
+                <p>نخطط لرحلاتك المثالية — حجوزات طيران، فنادق فاخرة، باقات سياحية، وتأشيرات بأسعار تنافسية وخدمة شخصية</p>
+                <div class="hero-btns">
+                    <a href="#services" class="btn btn-primary">
+                        <i class="fas fa-plane-departure"></i>
+                        استكشف الباقات
+                    </a>
+                    <a href="#contact" class="btn btn-outline">تواصل معنا</a>
+                </div>
+                <div class="hero-destinations">
+                    <span class="dest-tag"><i class="fas fa-location-dot"></i> دبي</span>
+                    <span class="dest-tag"><i class="fas fa-location-dot"></i> إسطنبول</span>
+                    <span class="dest-tag"><i class="fas fa-location-dot"></i> باريس</span>
+                    <span class="dest-tag"><i class="fas fa-location-dot"></i> المالديف</span>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&q=80" alt="سفر">
+                <div class="hero-deal">
+                    <span>خصم 20%</span>
+                    على الباقات
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-header">
+            <h2>خدماتنا <span>السياحية</span></h2>
+            <p>كل ما تحتاجه لرحلة لا تُنسى</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-plane"></i></div>
+                <h4>حجز تذاكر الطيران</h4>
+                <p>أفضل أسعار التذاكر على جميع خطوط الطيران العالمية والمحلية</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-hotel"></i></div>
+                <h4>حجز الفنادق</h4>
+                <p>فنادق 3 إلى 5 نجوم في أرقى الوجهات السياحية حول العالم</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-suitcase-rolling"></i></div>
+                <h4>باقات سياحية</h4>
+                <p>برامج سياحية متكاملة تشمل الإقامة والتنقل والجولات</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-passport"></i></div>
+                <h4>تأشيرات السفر</h4>
+                <p>استخراج تأشيرات شنغن وأمريكا وبريطانيا ودول الخليج</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-car"></i></div>
+                <h4>تأجير السيارات</h4>
+                <p>سيارات فاخرة واقتصادية مع تأمين شامل في وجهتك</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-kaaba"></i></div>
+                <h4>رحلات العمرة</h4>
+                <p>باقات عمرة مميزة بفنادق قريبة من الحرم مع مرشدين</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="section-header">
+            <h2>لماذا <span>نحن؟</span></h2>
+            <p>نصنع لك تجربة سفر استثنائية من البداية للنهاية</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-hand-holding-dollar"></i>
+                <h4>أفضل الأسعار</h4>
+                <p>نضمن لك أقل سعر متاح مع ضمان مطابقة الأسعار</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-shield-halved"></i>
+                <h4>حجز آمن</h4>
+                <p>معاملات مالية محمية وشهادات IATA معتمدة</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-headset"></i>
+                <h4>دعم 24/7</h4>
+                <p>فريق متخصص متاح قبل وأثناء وبعد رحلتك</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-route"></i>
+                <h4>خطط مخصصة</h4>
+                <p>نصمم رحلتك حسب ميزانيتك واهتماماتك الشخصية</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="section-header">
+            <h2>قصص <span>مسافرينا</span></h2>
+            <p>تجارب حقيقية من عملائنا السعداء</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"رحلة العمرة كانت منظمة بشكل ممتاز. الفندق قريب من الحرم والخدمة راقية. شكراً على الاهتمام بكل التفاصيل."</p>
+                <div class="testimonial-author">
+                    <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2240%22%20fill%3D%22%2318232B%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2231%22%20r%3D%2214%22%20fill%3D%22%231FA6A0%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M16%2070c4-14%2014-21%2024-21s20%207%2024%2021%22%20fill%3D%22%23C6844A%22%20opacity%3D%220.85%22%2F%3E%3C%2Fsvg%3E" alt="">
+                    <div>
+                        <h5>فهد القحطاني</h5>
+                        <span>رحلة عمرة</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"حجزنا رحلة عائلية إلى تركيا وكان كل شيء مثالياً — الطيران، الفندق، والجولات. أنصح بهم بكل ثقة."</p>
+                <div class="testimonial-author">
+                    <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2240%22%20fill%3D%22%2318232B%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2231%22%20r%3D%2214%22%20fill%3D%22%231FA6A0%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M16%2070c4-14%2014-21%2024-21s20%207%2024%2021%22%20fill%3D%22%23C6844A%22%20opacity%3D%220.85%22%2F%3E%3C%2Fsvg%3E" alt="">
+                    <div>
+                        <h5>ريم الشمري</h5>
+                        <span>رحلة عائلية</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="section-header">
+            <h2>تواصل <span>معنا</span></h2>
+            <p>ابدأ تخطيط رحلتك القادمة اليوم</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h4>العنوان</h4>
+                <p>جدة، حي الروضة</p>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-phone-alt"></i>
+                <h4>الهاتف</h4>
+                <a href="tel:+966533667844" id="contactPhone">0533667844</a>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-clock"></i>
+                <h4>ساعات العمل</h4>
+                <p>السبت - الخميس: 9ص - 9م</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-earth-americas"></i>
+                <span id="footerLogo">وكالة السفر</span>
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-snapchat"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            نموذج معاينة تجريبي (بيانات وهمية للتوضيح) — تصميم وتطوير AVC للحلول الرقمية
+        </div>
+    </footer>
+
+    <a href="https://wa.me/966533667844" class="whatsapp-btn" id="waBtn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const shopName = params.get('name') || 'وكالة السفر';
+        const phone = params.get('phone') || '966533667844';
+
+        document.getElementById('pageTitle').textContent = shopName;
+        document.getElementById('loaderText').textContent = shopName;
+        document.getElementById('navLogo').textContent = shopName;
+        document.getElementById('footerLogo').textContent = shopName;
+
+        const phoneDisplay = phone.replace('966', '0');
+        document.getElementById('contactPhone').textContent = phoneDisplay;
+        document.getElementById('contactPhone').href = 'tel:+' + phone;
+        document.getElementById('waBtn').href = 'https://wa.me/' + phone;
+
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.style.cursor = 'pointer';
+            card.addEventListener('click', () => {
+                const title = card.querySelector('h4').textContent;
+                const msg = encodeURIComponent('السلام عليكم، أريد الاستفسار عن: ' + title);
+                window.open('https://wa.me/' + phone + '?text=' + msg, '_blank');
+            });
+        });
+
+        document.querySelector('.nav-cta').addEventListener('click', (e) => {
+            e.preventDefault();
+            const msg = encodeURIComponent('السلام عليكم، أريد حجز رحلة / استفسار');
+            window.open('https://wa.me/' + phone + '?text=' + msg, '_blank');
+        });
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hide');
+            }, 1000);
+        });
+    </script>
+    <script src="shared-nav.js"></script>
+</body>
+</html>

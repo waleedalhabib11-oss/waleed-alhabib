@@ -1,0 +1,145 @@
+/* إصلاح الناف بار — فصل احترافي عن الهيرو (Desktop + Mobile) */
+:root {
+    --nav-h: 80px;
+    --hero-gap: 28px;
+}
+
+html {
+    scroll-padding-top: var(--nav-h);
+}
+
+/* ── Navbar ── */
+nav {
+    position: fixed !important;
+    top: var(--avc-bar-h, 0px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    min-height: var(--nav-h) !important;
+    height: auto !important;
+    padding: 0 5% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    box-sizing: border-box !important;
+    z-index: 1000 !important;
+}
+
+nav .logo,
+nav .logo span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 55vw;
+}
+
+/* ناف بار — خلفيات داكنة */
+body.nav-dark nav {
+    background: rgba(10, 10, 12, 0.92) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2) !important;
+}
+
+body.nav-dark nav.scrolled {
+    background: rgba(10, 10, 12, 0.98) !important;
+}
+
+/* ناف بار — خلفيات فاتحة */
+body.nav-light nav {
+    background: rgba(255, 255, 255, 0.96) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* ── Hero: يبدأ أسفل الناف (لا يلتصق) ── */
+.hero {
+    margin-top: var(--nav-h) !important;
+    padding-top: var(--hero-gap) !important;
+    padding-bottom: 48px !important;
+    min-height: calc(100vh - var(--nav-h)) !important;
+    min-height: calc(100dvh - var(--nav-h)) !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+}
+
+.hero-container {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ── Mobile ── */
+@media (max-width: 992px) {
+    :root {
+        --hero-gap: 24px;
+    }
+
+    /* إخفاء زر CTA في الناف على الجوال — يزاحم الشاشة */
+    nav .nav-cta,
+    nav .nav-actions .nav-cta {
+        display: none !important;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --hero-gap: 20px;
+    }
+
+    nav {
+        padding: 0 4% !important;
+        gap: 8px !important;
+    }
+
+    nav .logo {
+        font-size: clamp(18px, 5vw, 24px) !important;
+        max-width: 62vw;
+    }
+
+    /* الهيرو: محتوى من الأعلى وليس منتصف الشاشة */
+    .hero {
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+        padding-top: calc(var(--hero-gap) + 8px) !important;
+        padding-bottom: 40px !important;
+    }
+
+    .hero-container {
+        padding-top: 16px !important;
+        padding-bottom: 16px !important;
+        gap: 28px !important;
+    }
+
+    .hero-content {
+        padding-top: 0 !important;
+    }
+
+    /* عندما الصورة فوق النص على الجوال */
+    .hero-image {
+        margin-top: 4px !important;
+    }
+
+    .hero h1 {
+        line-height: 1.25 !important;
+    }
+
+    .hero-badge {
+        margin-bottom: 16px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --hero-gap: 16px;
+    }
+
+    nav .logo {
+        max-width: 58vw;
+    }
+}
