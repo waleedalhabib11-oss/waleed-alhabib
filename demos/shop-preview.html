@@ -836,14 +836,14 @@ nav,#navbar{top:var(--avc-bar-h) !important}
 <div id="avcDemoBar" dir="rtl" style="position:fixed;top:0;left:0;right:0;height:36px;z-index:99999;background:#0B0F12;border-bottom:1px solid #C6844A;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:12px;color:#E6D5B8;box-sizing:border-box;gap:10px">
   <div style="display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">
     <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#14807B;border:1px solid #C6844A;color:#F7F5F0;font-weight:700;font-size:9px;font-family:Arial,sans-serif;flex-shrink:0">AVC</span>
-    <span style="overflow:hidden;text-overflow:ellipsis">نموذج معاينة تجريبي (بيانات وصور وأرقام توضيحية فقط)</span>
+    <span style="overflow:hidden;text-overflow:ellipsis">معاينة غير رسمية من AVC — ليست الموقع الرسمي للمنشأة — بيانات توضيحية فقط</span>
   </div>
   <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
     <a href="../gallery/index.html" style="color:#E6D5B8;text-decoration:none;padding:3px 9px;border:1px solid #2C3A44;border-radius:6px;font-size:11px">المعرض</a>
     <a id="avcDemoRequestLink" href="../request.html?type=website&sector=shop" style="background:#C6844A;color:#0B0F12;text-decoration:none;padding:4px 11px;border-radius:6px;font-weight:700;font-size:11px">اطلب مثله</a>
   </div>
 </div>
-<script>(function(){try{var p=new URLSearchParams(location.search);var n=p.get('name');var a=document.getElementById('avcDemoRequestLink');if(a&&n){a.href='../request.html?type=website&sector=shop&business='+encodeURIComponent(n)+'&demo='+encodeURIComponent(location.href);}}catch(e){}})();</script>
+<script>(function(){try{var p=new URLSearchParams(location.search);var n=p.get('name');var lead=p.get('lead')||'';var a=document.getElementById('avcDemoRequestLink');if(a&&n){a.href='../request.html?type=website&sector=shop&business='+encodeURIComponent(n)+'&demo='+encodeURIComponent(location.href)+(lead?('&lead='+encodeURIComponent(lead)):'');}if(lead){document.documentElement.setAttribute('data-lead',lead);}}catch(e){}})();</script>
     <!-- Loader -->
     <div class="loader" id="loader">
         <div class="loader-content">

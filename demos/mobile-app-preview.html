@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>معاينة تطبيق جوال — AVC</title>
+<meta name="robots" content="noindex,nofollow"/>
+<link rel="stylesheet" href="../assets/avc.css"/>
+<style>
+body{background:#0B0F12;color:#F7F5F0;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 48px}
+.note{background:#12181D;border:1px solid #C6844A;border-radius:12px;padding:12px 14px;color:#E6D5B8;margin-bottom:18px}
+.stage{display:grid;grid-template-columns:280px 1fr;gap:24px;align-items:start}
+@media(max-width:800px){.stage{grid-template-columns:1fr}}
+.phone{width:280px;margin:0 auto;background:#101418;border:8px solid #1C262E;border-radius:32px;overflow:hidden;min-height:560px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.phone header{padding:18px 16px 10px;background:#14807B;color:#fff}
+.phone h1{margin:0;font-size:1.15rem}
+.tabs{display:flex;gap:6px;padding:10px;background:#12181D}
+.tabs button{flex:1;border:0;border-radius:8px;padding:8px;background:#1C262E;color:#E6D5B8;cursor:pointer}
+.tabs button.on{background:#C6844A;color:#101418;font-weight:700}
+.panel{display:none;padding:14px}
+.panel.on{display:block}
+.item{background:#182128;border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.btnx{display:block;width:100%;border:0;border-radius:10px;padding:10px;background:#1FA6A0;color:#071012;font-weight:700;cursor:pointer;margin-top:8px}
+.side h2{margin-top:0}
+label{display:block;margin:8px 0 4px;color:#A8B0B8}
+input,select{width:100%;padding:10px;border-radius:8px;border:1px solid #2C3A44;background:#12181D;color:#F7F5F0}
+</style>
+</head>
+<body>
+<div id="avcDemoBar" dir="rtl" style="position:sticky;top:0;z-index:9;background:#0B0F12;border-bottom:1px solid #C6844A;padding:8px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center">
+  <span>معاينة غير رسمية من AVC — ليست تطبيقاً منشوراً لمنشأة حقيقية — بيانات توضيحية فقط</span>
+  <a href="../request.html?type=webapp" style="background:#C6844A;color:#0B0F12;padding:6px 10px;border-radius:8px;font-weight:700">اطلب تطبيقاً مشابهاً</a>
+</div>
+<main class="wrap">
+  <p class="note" id="disclaimer">هذه معاينة تفاعلية مستقلة أعدّتها AVC. لا تعني شراكة أو اعتماداً من أي منشأة. المحتوى تجريبي.</p>
+  <div class="stage">
+    <div class="phone" aria-label="معاينة تطبيق">
+      <header>
+        <div style="font-size:11px;opacity:.85">تطبيق تجريبي</div>
+        <h1 id="appName">منشأتكم</h1>
+      </header>
+      <div class="tabs">
+        <button type="button" class="on" data-tab="home">الرئيسية</button>
+        <button type="button" data-tab="book">الحجز</button>
+        <button type="button" data-tab="me">حسابي</button>
+      </div>
+      <section class="panel on" id="home">
+        <div class="item">خدمات واضحة وأسعار ظاهرة</div>
+        <div class="item">طلب سريع من الجوال</div>
+        <div class="item">إشعار تأكيد تجريبي</div>
+        <button class="btnx" type="button" id="goBook">ابدأ الحجز</button>
+      </section>
+      <section class="panel" id="book">
+        <label>الخدمة</label>
+        <select id="svc"><option>استشارة</option><option>موعد</option><option>طلب عرض</option></select>
+        <label>اليوم</label>
+        <input id="day" type="date"/>
+        <button class="btnx" type="button" id="submitBook">تأكيد الطلب التجريبي</button>
+        <p id="bookMsg" style="color:#3DDC97"></p>
+      </section>
+      <section class="panel" id="me">
+        <div class="item">لا يوجد حساب حقيقي في هذه المعاينة</div>
+        <div class="item" id="leadBadge">معرف المعاينة: عام</div>
+      </section>
+    </div>
+    <div class="side">
+      <h2>ماذا تجرّب هنا؟</h2>
+      <p>واجهة جوال قابلة للاستخدام: تنقّل بين التبويبات، اختر خدمة، وأرسل طلباً تجريبياً. هذه ليست لقطة ثابتة.</p>
+      <p>عند التنفيذ الفعلي تُستبدل البيانات التجريبية بخدمات المنشأة وألوانها بعد الاتفاق على النطاق.</p>
+      <p><a href="../gallery/index.html">العودة إلى المعرض</a></p>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  var p=new URLSearchParams(location.search);
+  var name=(p.get('name')||'منشأتكم').slice(0,80);
+  var lead=(p.get('lead')||'').slice(0,40);
+  document.getElementById('appName').textContent=name;
+  document.title='معاينة تطبيق — '+name;
+  if(lead) document.getElementById('leadBadge').textContent='معرف المعاينة: '+lead;
+  var req=document.querySelector('#avcDemoBar a');
+  if(req) req.href='../request.html?type=webapp&business='+encodeURIComponent(name)+(lead?('&lead='+encodeURIComponent(lead)):'')+'&demo='+encodeURIComponent(location.href);
+  document.querySelectorAll('.tabs button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.tabs button').forEach(function(b){b.classList.remove('on')});
+      document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on')});
+      btn.classList.add('on');
+      document.getElementById(btn.getAttribute('data-tab')).classList.add('on');
+    });
+  });
+  document.getElementById('goBook').onclick=function(){document.querySelector('[data-tab="book"]').click();};
+  document.getElementById('submitBook').onclick=function(){
+    var svc=document.getElementById('svc').value;
+    document.getElementById('bookMsg').textContent='تم تسجيل طلب تجريبي لخدمة «'+svc+'» باسم '+name+' — لا يُرسل لأي جهة.';
+  };
+})();
+</script>
+</body>
+</html>

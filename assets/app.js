@@ -157,9 +157,9 @@
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
       });
-    }, { threshold: 0.05, rootMargin: "0px 0px 80px 0px" });
+    }, { threshold: 0.01, rootMargin: "0px 0px 120px 0px" });
     nodes.forEach(function (n) { io.observe(n); });
-    setTimeout(showAll, 1200);
+    setTimeout(showAll, 400);
   }
 
   function filters() {
@@ -206,6 +206,7 @@
       var qBiz = qp.get("business");
       var qDemo = qp.get("demo");
       var qSector = qp.get("sector");
+      var qLead = qp.get("lead");
       if (qType && form.querySelector('[name="projectType"]')) {
         var sel = form.querySelector('[name="projectType"]');
         if (Array.prototype.some.call(sel.options || [], function (o) { return o.value === qType; })) {
@@ -222,7 +223,8 @@
             ? "Requesting a customized website similar to the preview"
             : "أرغب بتخصيص موقع مشابه لنموذج المعاينة") +
             (qBiz ? " (" + qBiz + ")" : "") +
-            (qDemo ? " — " + qDemo : "");
+            (qDemo ? " — " + qDemo : "") +
+            (qLead ? " — lead:" + qLead : "");
         }
       }
     } catch (e) {}
