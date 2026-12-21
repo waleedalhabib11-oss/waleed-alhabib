@@ -305,12 +305,14 @@
         }
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 30px;
             max-width: 1200px;
             margin: 0 auto;
         }
         .stat-card {
+            min-width: 0;
+            overflow-wrap: anywhere;
             text-align: center;
             padding: 40px 20px;
             background: linear-gradient(145deg, #f8fcff, #fff);
@@ -681,7 +683,7 @@
             .hero-image { order: -1; }
             .hero-buttons { justify-content: center; }
             .hero-card { display: none; }
-            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         
         @media (max-width: 768px) {
