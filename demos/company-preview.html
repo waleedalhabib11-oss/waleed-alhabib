@@ -188,7 +188,7 @@
         .hero-bg {
             position: absolute;
             inset: 0;
-            background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80') center/cover no-repeat;
+            background: url('../assets/photos/photo-1497366216548-37526070297c.jpg') center/cover no-repeat;
             opacity: 0.1;
         }
         
@@ -1008,7 +1008,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
     <section class="about" id="about">
         <div class="about-container">
             <div class="about-image">
-                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=80" alt="">
+                <img src="../assets/photos/photo-1522071820081-009f0129c71c.jpg" alt="">
                 <div class="about-badge">
                     <h4>فريق العمل</h4>
                     <p>تعاون وتنسيق</p>
@@ -1100,7 +1100,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
         </div>
         <div class="portfolio-grid">
             <div class="portfolio-item">
-                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80" alt="">
+                <img src="../assets/photos/photo-1460925895917-afdab827c52f.jpg" alt="">
                 <div class="portfolio-overlay">
                     <div>
                         <h4>منصة تجارة إلكترونية</h4>
@@ -1109,7 +1109,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
                 </div>
             </div>
             <div class="portfolio-item">
-                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&q=80" alt="">
+                <img src="../assets/photos/photo-1551288049-bebda4e38f71.jpg" alt="">
                 <div class="portfolio-overlay">
                     <div>
                         <h4>نظام إدارة موارد</h4>
@@ -1118,7 +1118,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
                 </div>
             </div>
             <div class="portfolio-item">
-                <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=500&q=80" alt="">
+                <img src="../assets/photos/photo-1504868584819-f8e8b4b6d7e3.jpg" alt="">
                 <div class="portfolio-overlay">
                     <div>
                         <h4>تطبيق جوال</h4>
@@ -1127,7 +1127,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
                 </div>
             </div>
             <div class="portfolio-item">
-                <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=500&q=80" alt="">
+                <img src="../assets/photos/photo-1559136555-9303baea8ebd.jpg" alt="">
                 <div class="portfolio-overlay">
                     <div>
                         <h4>حملة تسويقية</h4>
@@ -1147,7 +1147,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
         <div class="team-grid">
             <div class="team-card">
                 <div class="team-image">
-                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=500&fit=crop&q=80" alt="">
+                    <img src="../assets/photos/photo-1560250097-0b93528c311a.jpg" alt="">
                 </div>
                 <div class="team-info">
                     <h4>اسم توضيحي</h4>
@@ -1160,7 +1160,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
             </div>
             <div class="team-card">
                 <div class="team-image">
-                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=500&fit=crop&q=80" alt="">
+                    <img src="../assets/photos/photo-1573496359142-b8d87734a5a2.jpg" alt="">
                 </div>
                 <div class="team-info">
                     <h4>اسم توضيحي</h4>
@@ -1173,7 +1173,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
             </div>
             <div class="team-card">
                 <div class="team-image">
-                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=500&fit=crop&q=80" alt="">
+                    <img src="../assets/photos/photo-1472099645785-5658abf4ff4e.jpg" alt="">
                 </div>
                 <div class="team-info">
                     <h4>اسم توضيحي</h4>
@@ -1276,7 +1276,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
         
         // Update all name elements
         document.getElementById('pageTitle').textContent = companyName;
-        document.getElementById('loaderText')?.textContent = companyName;
+        if (document.getElementById('loaderText')) document.getElementById('loaderText').textContent = companyName;
         document.getElementById('navLogo').textContent = companyName;
         document.getElementById('footerLogo').textContent = companyName;
         

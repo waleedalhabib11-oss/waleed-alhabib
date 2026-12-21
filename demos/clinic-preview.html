@@ -755,7 +755,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
                 </div>
             </div>
             <div class="hero-image">
-                <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=600" alt="المركز الطبي">
+                <img src="../assets/photos/photo-1631217868264-e5b90bb7e133.jpg" alt="المركز الطبي">
                 <div class="hero-card hero-card-1">
                     <i class="fas fa-user-md"></i>
                     <div>
@@ -985,7 +985,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
         const phone = params.get('phone') || '966533667844';
         
         document.getElementById('pageTitle').textContent = clinicName + ' - رعاية صحية متميزة';
-        document.getElementById('loaderLogo')?.textContent = clinicName;
+        if (document.getElementById('loaderLogo')) document.getElementById('loaderLogo').textContent = clinicName;
         document.getElementById('navLogo').textContent = clinicName;
         document.getElementById('footerLogo').textContent = clinicName;
         

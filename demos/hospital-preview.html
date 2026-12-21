@@ -985,7 +985,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
         const phone = params.get('phone') || '966533667844';
         
         document.getElementById('pageTitle').textContent = clinicName + ' - رعاية صحية متميزة';
-        document.getElementById('loaderLogo')?.textContent = clinicName;
+        if (document.getElementById('loaderLogo')) document.getElementById('loaderLogo').textContent = clinicName;
         document.getElementById('navLogo').textContent = clinicName;
         document.getElementById('footerLogo').textContent = clinicName;
         

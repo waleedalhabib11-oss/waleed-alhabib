@@ -812,7 +812,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
         const phone = params.get('phone') || '966533667844';
 
         document.getElementById('pageTitle').textContent = shopName;
-        document.getElementById('loaderText')?.textContent = shopName;
+        if (document.getElementById('loaderText')) document.getElementById('loaderText').textContent = shopName;
         document.getElementById('navLogo').textContent = shopName;
         document.getElementById('footerLogo').textContent = shopName;
 

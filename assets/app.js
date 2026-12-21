@@ -98,12 +98,12 @@
       '<header class="site-header"><div class="wrap bar">' +
       '<a class="brand" href="' + withLang(bp + "index.html", lang) + '">' +
       '<span class="brand-mark">AVC</span><span><strong data-i18n="brand">AVC</strong><em data-i18n="brandSub">' + dict.brandSub + "</em></span></a>" +
-      '<button class="nav-toggle" type="button" aria-label="Menu" id="navToggle">☰</button>' +
-      '<nav class="nav" id="mainNav">' +
+      '<button class="nav-toggle" type="button" aria-label="' + (lang === "en" ? "Menu" : "القائمة") + '" aria-controls="mainNav" aria-expanded="false" id="navToggle">☰</button>' +
+      '<nav class="nav" id="mainNav" aria-label="' + (lang === "en" ? "Main navigation" : "التنقل الرئيسي") + '">' +
       '<a href="' + withLang(bp + "index.html", lang) + '" data-i18n="nav.home">' + dict.nav.home + "</a>" +
       '<a href="' + withLang(bp + "services/index.html", lang) + '" data-i18n="nav.services">' + dict.nav.services + "</a>" +
-      '<a href="' + withLang(bp + "sectors/index.html", lang) + '" data-i18n="nav.sectors">' + dict.nav.sectors + "</a>" +
       '<a href="' + withLang(bp + "gallery/index.html", lang) + '" data-i18n="nav.gallery">' + dict.nav.gallery + "</a>" +
+      '<a href="' + withLang(bp + "sectors/index.html", lang) + '" data-i18n="nav.sectors">' + dict.nav.sectors + "</a>" +
       '<a href="' + withLang(bp + "about.html", lang) + '" data-i18n="nav.about">' + dict.nav.about + "</a>" +
       '<a href="' + withLang(bp + "contact.html", lang) + '" data-i18n="nav.contact">' + dict.nav.contact + "</a>" +
       '<span class="lang-switch" role="group" aria-label="Language">' +
@@ -116,27 +116,52 @@
       foot.innerHTML =
         '<footer class="site-footer"><div class="wrap cols">' +
         "<div><strong>AVC</strong><p data-i18n=\"footer.blurb\">" + dict.footer.blurb + "</p>" +
-        '<p class="note" data-i18n="footer.note">' + dict.footer.note + "</p></div>" +
-        "<div><strong data-i18n=\"footer.services\">" + dict.footer.services + "</strong>" +
-        '<p><a href="' + withLang(bp + "services/index.html", lang) + '" data-i18n="footer.servicesLink">' +
-        (lang === "en" ? "AI · Web · CRM · Automation" : "ذكاء · مواقع · إدارة عملاء · أتمتة") +
-        "</a></p></div>" +
-        "<div><strong data-i18n=\"footer.sectors\">" + dict.footer.sectors + "</strong>" +
-        '<p><a href="' + withLang(bp + "sectors/index.html", lang) + '" data-i18n="footer.sectorsLink">' +
-        (lang === "en" ? "Restaurants · Clinics · Retail" : "مطاعم · عيادات · تجارة") +
-        "</a></p></div>" +
+        '<p class="note" data-i18n="footer.note">' + dict.footer.note + "</p>" +
+        '<ul class="footer-links">' +
+        '<li><a href="' + withLang(bp + "contact.html", lang) + '">' + (lang === "en" ? "Contact" : "تواصل") + "</a></li>" +
+        '<li><a href="' + WA + '" target="_blank" rel="noopener"><span class="contact-line">WhatsApp · +966 53 366 7844</span></a></li>' +
+        '<li><a href="mailto:waleedalhabib11@gmail.com" class="contact-line">waleedalhabib11@gmail.com</a></li>' +
+        "</ul></div>" +
+        "<div><strong>" + (lang === "en" ? "Services" : "الخدمات") + "</strong>" +
+        '<ul class="footer-links">' +
+        '<li><a href="' + withLang(bp + "services/websites.html", lang) + '">' + (lang === "en" ? "Websites" : "تطوير المواقع") + "</a></li>" +
+        '<li><a href="' + withLang(bp + "services/ai-agents.html", lang) + '">' + (lang === "en" ? "AI systems" : "أنظمة الذكاء الاصطناعي") + "</a></li>" +
+        '<li><a href="' + withLang(bp + "services/chatbots.html", lang) + '">' + (lang === "en" ? "Chatbots" : "بوتات خدمة العملاء") + "</a></li>" +
+        '<li><a href="' + withLang(bp + "services/automation.html", lang) + '">' + (lang === "en" ? "Automation" : "أتمتة الأعمال") + "</a></li>" +
+        '<li><a href="' + withLang(bp + "services/crm.html", lang) + '">' + (lang === "en" ? "CRM" : "إدارة العملاء") + "</a></li>" +
+        "</ul></div>" +
+        "<div><strong>" + (lang === "en" ? "Demos and sectors" : "النماذج والقطاعات") + "</strong>" +
+        '<ul class="footer-links">' +
+        '<li><a href="' + withLang(bp + "gallery/index.html", lang) + '">' + (lang === "en" ? "Demo gallery" : "معرض النماذج") + "</a></li>" +
+        '<li><a href="' + withLang(bp + "demos/salon-preview.html", lang) + '">' + (lang === "en" ? "Women's salon" : "صالون نسائي") + "</a></li>" +
+        '<li><a href="' + withLang(bp + "demos/barber-preview.html", lang) + '">' + (lang === "en" ? "Men's barber" : "حلاق رجالي") + "</a></li>" +
+        '<li><a href="' + withLang(bp + "sectors/index.html", lang) + '">' + (lang === "en" ? "Sectors" : "القطاعات") + "</a></li>" +
+        '<li><a href="' + withLang(bp + "request.html", lang) + '">' + (lang === "en" ? "Request a project" : "اطلب مشروعك") + "</a></li>" +
+        "</ul></div>" +
         "<div><strong data-i18n=\"footer.legal\">" + dict.footer.legal + "</strong>" +
-        '<p><a href="' + withLang(bp + "privacy.html", lang) + '" data-i18n="footer.privacy">' + dict.footer.privacy + "</a><br>" +
-        '<a href="' + withLang(bp + "terms.html", lang) + '" data-i18n="footer.terms">' + dict.footer.terms + "</a><br>" +
-        '<a href="' + withLang(bp + "faq.html", lang) + '" data-i18n="footer.faq">' + dict.footer.faq + "</a></p></div>" +
-        "</div></footer>" +
+        '<ul class="footer-links"><li><a href="' + withLang(bp + "privacy.html", lang) + '" data-i18n="footer.privacy">' + dict.footer.privacy + "</a></li>" +
+        '<li><a href="' + withLang(bp + "terms.html", lang) + '" data-i18n="footer.terms">' + dict.footer.terms + "</a></li>" +
+        '<li><a href="' + withLang(bp + "faq.html", lang) + '" data-i18n="footer.faq">' + dict.footer.faq + "</a></li></ul></div>" +
+        '</div><div class="wrap footer-bottom"><span>© ' + new Date().getFullYear() + " AVC · " +
+        (lang === "en" ? "All rights reserved." : "جميع الحقوق محفوظة.") +
+        "</span><span>" + (lang === "en" ? "Freelance establishment · Riyadh" : "منشأة عمل حر · الرياض") +
+        "</span></div></footer>" +
         '<a class="wa-fab" href="' + WA + '" target="_blank" rel="noopener" data-i18n="wa">' + dict.wa + "</a>";
     }
 
     var toggle = document.getElementById("navToggle");
     var nav = document.getElementById("mainNav");
     if (toggle && nav) {
-      toggle.addEventListener("click", function () { nav.classList.toggle("open"); });
+      toggle.addEventListener("click", function () {
+        var open = nav.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      nav.addEventListener("click", function (e) {
+        if (e.target.closest("a")) {
+          nav.classList.remove("open");
+          toggle.setAttribute("aria-expanded", "false");
+        }
+      });
     }
     document.querySelectorAll(".lang-switch button").forEach(function (b) {
       b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });

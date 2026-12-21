@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"/>
@@ -27,7 +27,7 @@ a{color:var(--accent)}
 </head>
 <body>
 <main>
-  <nav class="nav"><a href="/services/">الخدمات</a><a href="/discover/">الاكتشاف</a></nav>
+  <nav class="nav"><a href="services/index.html">الخدمات</a><a href="gallery/index.html">معرض النماذج</a></nav>
   <h1>ادفع عبر طويق باي</h1>
   <p class="muted">دفع إلكتروني محلي (مدى / فيزا / ماستركارد). لا يُحتسب إيراداً إلا بعد تأكيد الويب هوك من البوابة.</p>
   <p><span class="badge" id="gw">فحص البوابة…</span></p>
@@ -45,9 +45,7 @@ a{color:var(--accent)}
   </form>
 
   <div class="card muted">
-    <p>بعد الدفع الناجح تؤكد البوابة عبر الويب هوك. قبول إنشاء الرابط ≠ تحصيل.</p>
-    <p>Webhook المتوقع لدى طويق:</p>
-    <p dir="ltr"><code id="wh">/api/webhooks/tuwaiqpay-payment</code></p>
+    <p>الدفع الإلكتروني غير متاح حاليًا على هذه الصفحة. لطلب خدمة أو الاتفاق على طريقة الدفع، أرسل طلبك من <a href="request.html">صفحة طلب المشروع</a> أو تواصل عبر <a href="contact.html">صفحة التواصل</a>.</p>
   </div>
 </main>
 <script>
@@ -57,49 +55,14 @@ a{color:var(--accent)}
   const err=document.getElementById('err');
   const ok=document.getElementById('ok');
   const go=document.getElementById('go');
-  try{
-    const st=await fetch('/api/payments/tuwaiq/status').then(r=>r.json());
-    gw.textContent = st.configured ? 'طويق باي: مهيأ' : 'طويق باي: غير مهيأ — يلزم ضبط البيئة';
-    gw.style.borderColor = st.configured ? 'rgba(46,196,182,.5)' : 'rgba(200,80,80,.5)';
-  }catch{ gw.textContent='تعذر فحص البوابة'; }
-
-  try{
-    const cat=await fetch('/api/payments/catalog').then(r=>r.json());
-    for(const it of (cat.catalog?.items||[])){
-      const o=document.createElement('option');
-      o.value=it.id;
-      o.textContent=it.titleAr+' — '+it.amountSar+' ر.س';
-      sku.appendChild(o);
-    }
-  }catch{
-    err.hidden=false; err.textContent='تعذر تحميل الكتالوج';
-  }
-
-  document.getElementById('form').addEventListener('submit', async (e)=>{
+  // GitHub Pages has no payment API and the gateway is not configured, so checkout stays disabled.
+  gw.textContent='الدفع الإلكتروني غير متاح حاليًا';
+  gw.style.borderColor='rgba(200,80,80,.5)';
+  go.disabled=true;
+  document.getElementById('form').addEventListener('submit', (e)=>{
     e.preventDefault();
-    err.hidden=true; ok.hidden=true; go.disabled=true;
-    try{
-      const res=await fetch('/api/payments/tuwaiq/checkout',{
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({
-          skuId: sku.value,
-          customerName: document.getElementById('name').value.trim(),
-          customerPhone: document.getElementById('phone').value.trim()
-        })
-      });
-      const data=await res.json();
-      if(!res.ok || !data.ok){
-        throw new Error(data.messageAr || data.error || 'فشل إنشاء الدفع');
-      }
-      ok.hidden=false;
-      ok.textContent='تم إنشاء الفاتورة. جارٍ التحويل لصفحة الدفع…';
-      location.href=data.checkoutUrl;
-    }catch(ex){
-      err.hidden=false;
-      err.textContent=ex.message||'خطأ';
-      go.disabled=false;
-    }
+    err.hidden=false;
+    err.textContent='الدفع الإلكتروني غير متاح حاليًا. أرسل طلبك من صفحة طلب المشروع.';
   });
 })();
 </script>

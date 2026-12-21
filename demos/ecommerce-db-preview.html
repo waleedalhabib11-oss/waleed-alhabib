@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"/>
@@ -40,13 +40,14 @@ h1{margin:0 0 8px;font-size:clamp(1.35rem,3.5vw,1.9rem)}
 <body>
 <div class="wrap">
   <nav class="nav">
-    <a class="btn" href="/">→ العودة لبوابة خدمات AVC</a>
+    <a class="btn" href="../index.html">→ العودة لبوابة خدمات AVC</a>
     <div>
-      <a class="btn" href="/nitaqat-check.html">أداة نطاقات التفاعلية</a>
-      <a class="btn cta" href="/#request-form">اطلب خدمة مماثلة</a>
+      <a class="btn" href="../tools/nitaqat.html">أداة نطاقات التفاعلية</a>
+      <a class="btn cta" href="../request.html">اطلب خدمة مماثلة</a>
     </div>
   </nav>
 
+  <p class="badge">نموذج تجريبي للعرض</p>
   <h1>معرض العينات الهندسية والتجارية المختبرة — AVC</h1>
   <p class="lead">نماذج عملية حقيقية مبنية ومختبرة فعليًا داخل مستودع الشركة لإثبات جودة التنفيذ قبل التعاقد.</p>
 
@@ -87,7 +88,7 @@ CREATE TABLE stock_movements (
   FOREIGN KEY (product_id) REFERENCES products(product_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;</pre>
     </div>
-    <p style="margin-top:12px"><a class="btn cta" href="/?service=svc-backend-db-api#request-form">اطلب تصميم قاعدة بيانات أو API لمشروعك</a></p>
+    <p style="margin-top:12px"><a class="btn cta" href="../request.html?service=svc-backend-db-api">اطلب تصميم قاعدة بيانات أو API لمشروعك</a></p>
   </section>
 
   <section class="panel" id="sql-reports">
@@ -108,7 +109,7 @@ WHERE o.status IN ('paid','shipped','delivered')
 GROUP BY p.product_id, p.sku, p.name_ar
 ORDER BY gross_profit DESC;</pre>
     </div>
-    <p style="margin-top:12px"><a class="btn cta" href="/?service=svc-data-cleaning-analytics#request-form">اطلب تنظيف بياناتك وبناء تقاريرك</a></p>
+    <p style="margin-top:12px"><a class="btn cta" href="../request.html?service=svc-data-cleaning-analytics">اطلب تنظيف بياناتك وبناء تقاريرك</a></p>
   </section>
 
   <section class="panel" id="qa-suite">
@@ -124,7 +125,7 @@ ORDER BY gross_profit DESC;</pre>
         <p>فحص اتجاه الواجهات من اليمين إلى اليسار، موقع شريط التمرير، حماية النماذج من المدخلات الضارة، وتوافق شاشات الهاتف.</p>
       </div>
     </div>
-    <p style="margin-top:12px"><a class="btn cta" href="/?service=svc-qa-testing-bugs#request-form">اطلب تدقيق جودة لموقعك أو نظامك</a></p>
+    <p style="margin-top:12px"><a class="btn cta" href="../request.html?service=svc-qa-testing-bugs">اطلب تدقيق جودة لموقعك أو نظامك</a></p>
   </section>
 
   <section class="panel" id="web-templates">
@@ -133,11 +134,11 @@ ORDER BY gross_profit DESC;</pre>
     <div class="grid">
       <div class="mini">
         <h3>أداة فحص نطاقات التفاعلية للمنشآت</h3>
-        <p>حاسبة ويب عربية فورية مبنية بالكامل وتعمل على المتصفح بدون تعقيد. <a href="/nitaqat-check.html">افتح الأداة الحية</a></p>
+        <p>حاسبة ويب عربية فورية مبنية بالكامل وتعمل على المتصفح بدون تعقيد. <a href="../tools/nitaqat.html">افتح الأداة الحية</a></p>
       </div>
       <div class="mini">
         <h3>حاسبة تسعير المنتجات البرمجية وقوائم الإطلاق</h3>
-        <p>أدوات ويب وصفحات منتجات عربية وإنجليزية سريعة التحميل. <a href="/saas-pricing-calculator.html">افتح حاسبة التسعير</a></p>
+        <p>أدوات ويب وصفحات منتجات عربية وإنجليزية سريعة التحميل. <a href="../request.html?type=webapp">اطلب حاسبة مشابهة</a></p>
       </div>
     </div>
   </section>
@@ -155,7 +156,7 @@ ORDER BY gross_profit DESC;</pre>
         <p>وكلاء متخصصون للفرز والتصنيف والتقارير يعملون 24/7 على السحابة مع فصل قاطع بين المهام الآلية والقرارات التي تتطلب اعتماد الإدارة.</p>
       </div>
     </div>
-    <p style="margin-top:12px"><a class="btn cta" href="/?service=svc-mobile-systems#request-form">اطلب توصيف مشروعك المؤسسي</a></p>
+    <p style="margin-top:12px"><a class="btn cta" href="../request.html?service=svc-mobile-systems">اطلب توصيف مشروعك المؤسسي</a></p>
   </section>
 </div>
 </body>

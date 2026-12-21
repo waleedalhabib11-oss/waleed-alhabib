@@ -663,7 +663,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
                 </div>
             </div>
             <div class="hero-image">
-                <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&q=80" alt="سفر">
+                <img src="../assets/photos/photo-1488646953014-85cb44e25828.jpg" alt="سفر">
                 <div class="hero-deal">
                     <span>خصم 20%</span>
                     على الباقات
@@ -827,7 +827,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
         const phone = params.get('phone') || '966533667844';
 
         document.getElementById('pageTitle').textContent = shopName;
-        document.getElementById('loaderText')?.textContent = shopName;
+        if (document.getElementById('loaderText')) document.getElementById('loaderText').textContent = shopName;
         document.getElementById('navLogo').textContent = shopName;
         document.getElementById('footerLogo').textContent = shopName;
 

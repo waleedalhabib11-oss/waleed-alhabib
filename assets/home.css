@@ -1,0 +1,88 @@
+/* Homepage redesign — charcoal, ivory, teal. Screenshots come from published AVC demos. */
+body.home{background:#0B0F12}
+.home .wrap{width:min(1180px,calc(100% - 40px))}
+.home .nav-cta,.home .btn-primary{background:#1FA6A0;color:#071211!important;box-shadow:none}
+@media (max-width:960px){.home .nav.open{background:#0B0F12;z-index:60;box-shadow:0 16px 32px rgba(0,0,0,.55)}}
+.home .btn-primary:hover,.home .nav-cta:hover{background:#36BDB6;color:#071211!important}
+.home .btn{min-height:48px;padding:12px 22px;font-size:1rem}
+.home-hero{padding:72px 0 64px;border-bottom:1px solid var(--line);background:radial-gradient(700px 360px at 12% 20%,rgba(31,166,160,.10),transparent 70%)}
+.home-hero .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center}
+.home-hero h1{font-family:var(--font-display);font-size:clamp(2rem,4.1vw,3.35rem);line-height:1.3;margin:0 0 18px;max-width:18ch;font-weight:800;color:#FFFCFA}
+html[lang="en"] .home-hero h1{font-family:var(--font-ar);line-height:1.2;max-width:18ch;font-size:clamp(1.9rem,3.4vw,2.8rem)}
+html[lang="en"] .home .section h2,html[lang="en"] .home .card h3{font-family:var(--font-ar)}
+.home-hero .lead{font-size:1.08rem;line-height:1.9;max-width:36rem;color:#C3CBD1}
+.hero-points{list-style:none;margin:22px 0 26px;padding:0;display:grid;gap:8px;color:var(--sand)}
+.hero-points li{display:flex;gap:10px;align-items:flex-start}
+.hero-points li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);margin-top:.7em;flex:none}
+.showcase{position:relative;min-height:470px}
+.showcase a{display:block;border-radius:16px;overflow:hidden;border:1px solid rgba(244,241,234,.16);background:#12181D;box-shadow:0 24px 60px rgba(0,0,0,.45);transition:transform .25s ease}
+.showcase a:hover{transform:translateY(-4px)}
+.showcase img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.shot-main{position:absolute;inset-inline-start:0;top:70px;width:64%;aspect-ratio:16/10}
+.shot-side{position:absolute;inset-inline-end:0;top:0;width:42%;aspect-ratio:16/10;z-index:2}
+.shot-bottom{position:absolute;inset-inline-end:4%;bottom:0;width:46%;aspect-ratio:16/10;z-index:3}
+.shot-label{position:absolute;inset-inline-start:12px;bottom:10px;background:rgba(11,15,18,.86);color:var(--sand);font-size:.78rem;padding:4px 10px;border-radius:8px}
+.demo-note{margin:18px 0 0;color:var(--muted);font-size:.88rem;text-align:center}
+.home .section{padding:84px 0}
+.home .section h2{font-size:clamp(1.7rem,3vw,2.35rem)}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:30px}
+.section-head .sub{margin:0}
+.service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.service-card,.demo-card,.sector-card{background:#12181D;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.service-card img,.demo-card img,.sector-card img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center;background:#1a2228}
+.showcase img{height:100%}
+.preview img{height:100%}
+.service-card .body,.demo-card .body,.sector-card .body{padding:18px;display:flex;flex-direction:column;flex:1}
+.service-card h3,.demo-card h3,.sector-card h3{margin:0 0 8px;font-size:1.12rem;font-family:var(--font-display)}
+.service-card p,.demo-card p,.sector-card p{margin:0 0 8px;color:#C3CBD1;font-size:.94rem}
+.problem{color:var(--sand)!important;font-size:.86rem!important}
+.card-link{margin-top:auto;padding-top:10px;color:#63D2CB;font-weight:700}
+.demo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.demo-card .tag{margin-bottom:8px}
+.demo-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}
+.demo-actions .btn{min-height:42px;padding:8px 14px;font-size:.9rem}
+.sector-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.band{background:#F4F1EA;color:#101418}
+.band .section h2{color:#101418}
+.band .sub,.band p{color:#4B565D}
+.band .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.band .step{background:#fff;border-color:#DDD6C8;color:#101418}
+.band .step p{color:#4B565D}
+.band .step::before{color:#14807B}
+.trust-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.trust-grid .panel{background:#12181D;padding:24px}
+.final-cta{border:1px solid rgba(31,166,160,.45);border-radius:22px;padding:42px;background:#10211F;display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center}
+.final-cta h2{margin:0 0 10px}
+.final-cta .cta-row{justify-content:flex-end}
+.img-fallback{display:grid;place-items:center;background:#18242A;color:var(--sand);aspect-ratio:16/10;font-weight:700}
+.site-footer .footer-links{display:grid;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.site-footer .footer-bottom{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.86rem}
+.site-footer .contact-line{direction:ltr;unicode-bidi:isolate;display:inline-block}
+@media (max-width:1080px){
+  .service-grid,.demo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .home-hero .hero-grid{gap:32px}
+}
+@media (max-width:960px){
+  .home-hero{padding:44px 0}
+  .home-hero .hero-grid{grid-template-columns:1fr}
+  .showcase{min-height:0;display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+  .shot-main,.shot-side,.shot-bottom{position:relative;inset:auto;width:100%}
+  .shot-main{grid-row:span 2}
+  .sector-grid,.trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .final-cta{grid-template-columns:1fr;padding:28px}
+  .final-cta .cta-row{justify-content:flex-start}
+}
+@media (max-width:700px){
+  .service-grid,.demo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .service-card .body,.demo-card .body,.sector-card .body{padding:14px}
+  .band .steps{grid-template-columns:1fr 1fr}
+  .section-head{display:block}
+}
+@media (max-width:480px){
+  .home .wrap{width:calc(100% - 28px)}
+  .service-grid,.demo-grid,.sector-grid,.trust-grid,.band .steps,.showcase{grid-template-columns:1fr}
+  .shot-main{grid-row:auto}
+  .home .section{padding:60px 0}
+  .cta-row .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){.showcase a:hover{transform:none}}

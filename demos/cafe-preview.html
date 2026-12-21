@@ -558,7 +558,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
                 </div>
             </div>
             <div class="hero-image">
-                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="قهوة">
+                <img src="../assets/photos/photo-1495474472287-4d71bcdd2085.jpg" alt="قهوة">
                 <div class="hero-tag"><span>نموذج</span> توضيحي</div>
             </div>
         </div>
@@ -579,7 +579,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
                 </div>
             </div>
             <div class="menu-card">
-                <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&q=80" alt="كابتشينو">
+                <img src="../assets/photos/photo-1572442388796-11668a67e53d.jpg" alt="كابتشينو">
                 <div class="menu-card-body">
                     <div class="menu-card-top"><h4>كابتشينو</h4><span class="menu-price">16 ر.س</span></div>
                     <p>إسبريسو مع حليب مبخر ورغوة حريرية</p>
@@ -595,7 +595,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
                 </div>
             </div>
             <div class="menu-card">
-                <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=80" alt="قهوة باردة">
+                <img src="../assets/photos/photo-1461023058943-07fcbe16d735.jpg" alt="قهوة باردة">
                 <div class="menu-card-body">
                     <div class="menu-card-top"><h4>كولد برو</h4><span class="menu-price">20 ر.س</span></div>
                     <p>قهوة باردة منقوعة ١٨ ساعة — منعشة وناعمة</p>
@@ -711,7 +711,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
         const phone = params.get('phone') || '966533667844';
 
         document.getElementById('pageTitle').textContent = shopName;
-        document.getElementById('loaderText')?.textContent = shopName;
+        if (document.getElementById('loaderText')) document.getElementById('loaderText').textContent = shopName;
         document.getElementById('navLogo').textContent = shopName;
         document.getElementById('footerLogo').textContent = shopName;
 
