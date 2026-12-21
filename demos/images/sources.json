@@ -1,0 +1,203 @@
+{
+  "updatedAt": "2026-12-21T05:02:52.217Z",
+  "images": [
+    {
+      "dest": "site/demos/images/salon/interior.jpg",
+      "source": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f",
+      "bytes": 87526,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/salon/hair-styling.jpg",
+      "source": "https://images.unsplash.com/photo-1562322140-8baeececf3df",
+      "bytes": 114278,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/salon/hair-curls.jpg",
+      "source": "https://images.unsplash.com/photo-1560869713-7d0a29430803",
+      "bytes": 145895,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/salon/hair-care.jpg",
+      "source": "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1",
+      "bytes": 208239,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/salon/makeup.jpg",
+      "source": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2",
+      "bytes": 27435,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/salon/skincare.jpg",
+      "source": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881",
+      "bytes": 91280,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/salon/manicure.jpg",
+      "source": "https://images.unsplash.com/photo-1632345031435-8727f6897d53",
+      "bytes": 64965,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/salon/long-hair.jpg",
+      "source": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e",
+      "bytes": 22341,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/salon/nails-pink.jpg",
+      "source": "https://images.unsplash.com/photo-1610992015732-2449b76344bc",
+      "bytes": 58861,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/salon/cosmetics.jpg",
+      "source": "https://images.unsplash.com/photo-1596462502278-27bfdc403348",
+      "bytes": 94024,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/salon/brushes.jpg",
+      "source": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937",
+      "bytes": 77870,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/salon/nails-pastel.jpg",
+      "source": "https://images.unsplash.com/photo-1607779097040-26e80aa78e66",
+      "bytes": 94692,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/salon/curly-hair.jpg",
+      "source": "https://images.unsplash.com/photo-1519699047748-de8e457a634e",
+      "bytes": 32649,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/salon/nail-polish.jpg",
+      "source": "https://images.unsplash.com/photo-1522337660859-02fbefca4702",
+      "bytes": 63910,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/salon/products.jpg",
+      "source": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796",
+      "bytes": 330588,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/barber/interior.jpg",
+      "source": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70",
+      "bytes": 184900,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/barber/haircut.jpg",
+      "source": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a",
+      "bytes": 271016,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/barber/beard.jpg",
+      "source": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1",
+      "bytes": 50873,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/barber/tools.jpg",
+      "source": "https://images.unsplash.com/photo-1621605815971-fbc98d665033",
+      "bytes": 119644,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/barber/fade.jpg",
+      "source": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c",
+      "bytes": 94732,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/barber/beard-trim.jpg",
+      "source": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186",
+      "bytes": 168577,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/laundry/machines.jpg",
+      "source": "https://images.unsplash.com/photo-1545173168-9f1947eebb7f",
+      "bytes": 139418,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/laundry/washers.jpg",
+      "source": "https://images.unsplash.com/photo-1604335399105-a0c585fd81a1",
+      "bytes": 121034,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/laundry/folded.jpg",
+      "source": "https://images.unsplash.com/photo-1517677208171-0bc6725a3e60",
+      "bytes": 90656,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/laundry/basket.jpg",
+      "source": "https://images.unsplash.com/photo-1582735689369-4fe89db7114c",
+      "bytes": 62680,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/hospital/ward.jpg",
+      "source": "https://images.unsplash.com/photo-1538108149393-fbbd81895907",
+      "bytes": 93755,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/pharmacy/medicine.jpg",
+      "source": "https://images.unsplash.com/photo-1631549916768-4119b2e5f926",
+      "bytes": 207122,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/bakery/cinnamon.jpg",
+      "source": "https://images.unsplash.com/photo-1509365465985-25d11c17e812",
+      "bytes": 624723,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/bakery/cookies.jpg",
+      "source": "https://images.unsplash.com/photo-1558961363-fa8fdf82db35",
+      "bytes": 199093,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/cafe/latte.jpg",
+      "source": "https://images.unsplash.com/photo-1509042239860-f550ce710b93",
+      "bytes": 246767,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/cafe/pour.jpg",
+      "source": "https://images.unsplash.com/photo-1442512595331-e89e73853f31",
+      "bytes": 82264,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/cafe/espresso.jpg",
+      "source": "https://images.unsplash.com/photo-1511920170033-f8396924c348",
+      "bytes": 239350,
+      "license": "Unsplash License"
+    },
+    {
+      "dest": "site/demos/images/cafe/beans.jpg",
+      "source": "https://images.unsplash.com/photo-1447933601403-0c6688de566e",
+      "bytes": 211988,
+      "license": "Unsplash License"
+    }
+  ]
+}

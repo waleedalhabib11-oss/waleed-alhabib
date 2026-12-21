@@ -929,6 +929,8 @@ nav,#navbar{top:var(--avc-bar-h) !important}
 .hero{margin-top:calc(var(--nav-h,80px) + var(--avc-bar-h)) !important}
 @media(max-width:600px){#avcDemoBar span:last-child{font-size:10.5px}}
 </style>
+<style id="avcNoLoader">.loader{display:none!important}</style>
+<style id="avcDemoBarMobile">@media(max-width:600px){#avcDemoBar{padding:0 8px;gap:6px}#avcDemoBar a{white-space:nowrap;padding:3px 7px!important;font-size:10.5px!important}#avcDemoBar .brand,#avcDemoBar>div:first-child{min-width:0}}</style>
 </head>
 <body class="nav-dark">
 
@@ -943,13 +945,6 @@ nav,#navbar{top:var(--avc-bar-h) !important}
   </div>
 </div>
 <script>(function(){try{var p=new URLSearchParams(location.search);var n=p.get('name');var lead=p.get('lead')||'';var a=document.getElementById('avcDemoRequestLink');if(a&&n){a.href='../request.html?type=website&sector=company&business='+encodeURIComponent(n)+'&demo='+encodeURIComponent(location.href)+(lead?('&lead='+encodeURIComponent(lead)):'');}if(lead){document.documentElement.setAttribute('data-lead',lead);}}catch(e){}})();</script>
-    <!-- Loader -->
-    <div class="loader" id="loader">
-        <div class="loader-content">
-            <div class="loader-icon"></div>
-            <div class="loader-text" id="loaderText">الشركة</div>
-        </div>
-    </div>
     
     <!-- Navigation -->
     <nav id="nav">
@@ -1281,7 +1276,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
         
         // Update all name elements
         document.getElementById('pageTitle').textContent = companyName;
-        document.getElementById('loaderText').textContent = companyName;
+        document.getElementById('loaderText')?.textContent = companyName;
         document.getElementById('navLogo').textContent = companyName;
         document.getElementById('footerLogo').textContent = companyName;
         
@@ -1301,7 +1296,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
         // Loader
         window.addEventListener('load', () => {
             setTimeout(() => {
-                document.getElementById('loader').classList.add('hide');
+                document.getElementById('loader')?.classList.add('hide');
             }, 1000);
         });
         

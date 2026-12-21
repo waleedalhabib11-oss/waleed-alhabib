@@ -504,6 +504,8 @@ nav,#navbar{top:var(--avc-bar-h) !important}
 .hero{margin-top:calc(var(--nav-h,80px) + var(--avc-bar-h)) !important}
 @media(max-width:600px){#avcDemoBar span:last-child{font-size:10.5px}}
 </style>
+<style id="avcNoLoader">.loader{display:none!important}</style>
+<style id="avcDemoBarMobile">@media(max-width:600px){#avcDemoBar{padding:0 8px;gap:6px}#avcDemoBar a{white-space:nowrap;padding:3px 7px!important;font-size:10.5px!important}#avcDemoBar .brand,#avcDemoBar>div:first-child{min-width:0}}</style>
 </head>
 <body class="nav-light">
 
@@ -518,12 +520,6 @@ nav,#navbar{top:var(--avc-bar-h) !important}
   </div>
 </div>
 <script>(function(){try{var p=new URLSearchParams(location.search);var n=p.get('name');var lead=p.get('lead')||'';var a=document.getElementById('avcDemoRequestLink');if(a&&n){a.href='../request.html?type=website&sector=cafe&business='+encodeURIComponent(n)+'&demo='+encodeURIComponent(location.href)+(lead?('&lead='+encodeURIComponent(lead)):'');}if(lead){document.documentElement.setAttribute('data-lead',lead);}}catch(e){}})();</script>
-    <div class="loader" id="loader">
-        <div class="loader-content">
-            <div class="loader-cup"><i class="fas fa-mug-hot"></i></div>
-            <div class="loader-text" id="loaderText">المقهى</div>
-        </div>
-    </div>
 
     <div class="mobile-overlay" id="mobileOverlay"></div>
     <div class="mobile-nav" id="mobileNav">
@@ -575,7 +571,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
         </div>
         <div class="menu-grid">
             <div class="menu-card">
-                <img src="https://images.unsplash.com/photo-1514432324607-09f9eaebed1c?w=400&q=80" alt="إسبريسو">
+                <img src="images/cafe/espresso.jpg" alt="إسبريسو">
                 <div class="menu-card-body">
                     <div class="menu-card-top"><h4>إسبريسو كلاسيك</h4><span class="menu-price">12 ر.س</span></div>
                     <p>جرعة مركّزة من أجود حبوب البن المحمص</p>
@@ -591,7 +587,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
                 </div>
             </div>
             <div class="menu-card">
-                <img src="https://images.unsplash.com/photo-1561882468-086b62e47a52?w=400&q=80" alt="لاتيه">
+                <img src="images/cafe/latte.jpg" alt="لاتيه">
                 <div class="menu-card-body">
                     <div class="menu-card-top"><h4>لاتيه فانيلا</h4><span class="menu-price">18 ر.س</span></div>
                     <p>لاتيه كريمي بنكهة الفانيلا الطبيعية</p>
@@ -607,18 +603,18 @@ nav,#navbar{top:var(--avc-bar-h) !important}
                 </div>
             </div>
             <div class="menu-card">
-                <img src="https://images.unsplash.com/photo-1544787219-97fbf95b4c82?w=400&q=80" alt="موكا">
+                <img src="images/cafe/pour.jpg" alt="تحضير القهوة بالتقطير">
                 <div class="menu-card-body">
-                    <div class="menu-card-top"><h4>موكا شوكولاتة</h4><span class="menu-price">19 ر.س</span></div>
-                    <p>مزيج فاخر من القهوة والشوكولاتة البلجيكية</p>
+                    <div class="menu-card-top"><h4>قهوة مقطرة</h4><span class="menu-price">19 ر.س</span></div>
+                    <p>قهوة محضرة بالتقطير اليدوي</p>
                     <button class="order-btn">اطلب عبر واتساب</button>
                 </div>
             </div>
             <div class="menu-card">
-                <img src="https://images.unsplash.com/photo-1571934811356-5cc061f682a8?w=400&q=80" alt="شاي">
+                <img src="images/cafe/beans.jpg" alt="حبوب القهوة">
                 <div class="menu-card-body">
-                    <div class="menu-card-top"><h4>شاي أخضر بالنعناع</h4><span class="menu-price">14 ر.س</span></div>
-                    <p>شاي أخضر منعش مع أوراق نعناع طازجة</p>
+                    <div class="menu-card-top"><h4>حبوب بن محمصة</h4><span class="menu-price">سعر توضيحي</span></div>
+                    <p>حبوب قهوة محمصة متاحة للشراء من المقهى</p>
                     <button class="order-btn">اطلب عبر واتساب</button>
                 </div>
             </div>
@@ -715,7 +711,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
         const phone = params.get('phone') || '966533667844';
 
         document.getElementById('pageTitle').textContent = shopName;
-        document.getElementById('loaderText').textContent = shopName;
+        document.getElementById('loaderText')?.textContent = shopName;
         document.getElementById('navLogo').textContent = shopName;
         document.getElementById('footerLogo').textContent = shopName;
 
@@ -744,7 +740,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
         mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', toggleMenu));
 
         window.addEventListener('load', () => {
-            setTimeout(() => document.getElementById('loader').classList.add('hide'), 1000);
+            setTimeout(() => document.getElementById('loader')?.classList.add('hide'), 1000);
         });
 
         window.addEventListener('scroll', () => {

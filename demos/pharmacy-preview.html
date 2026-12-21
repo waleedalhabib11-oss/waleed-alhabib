@@ -578,6 +578,8 @@ nav,#navbar{top:var(--avc-bar-h) !important}
 .hero{margin-top:calc(var(--nav-h,80px) + var(--avc-bar-h)) !important}
 @media(max-width:600px){#avcDemoBar span:last-child{font-size:10.5px}}
 </style>
+<style id="avcNoLoader">.loader{display:none!important}</style>
+<style id="avcDemoBarMobile">@media(max-width:600px){#avcDemoBar{padding:0 8px;gap:6px}#avcDemoBar a{white-space:nowrap;padding:3px 7px!important;font-size:10.5px!important}#avcDemoBar .brand,#avcDemoBar>div:first-child{min-width:0}}</style>
 </head>
 <body class="nav-light">
 
@@ -592,12 +594,6 @@ nav,#navbar{top:var(--avc-bar-h) !important}
   </div>
 </div>
 <script>(function(){try{var p=new URLSearchParams(location.search);var n=p.get('name');var lead=p.get('lead')||'';var a=document.getElementById('avcDemoRequestLink');if(a&&n){a.href='../request.html?type=website&sector=pharmacy&business='+encodeURIComponent(n)+'&demo='+encodeURIComponent(location.href)+(lead?('&lead='+encodeURIComponent(lead)):'');}if(lead){document.documentElement.setAttribute('data-lead',lead);}}catch(e){}})();</script>
-    <div class="loader" id="loader">
-        <div class="loader-content">
-            <div class="loader-icon"><i class="fas fa-pills"></i></div>
-            <div class="loader-text" id="loaderText">الصيدلية</div>
-        </div>
-    </div>
 
     <nav>
         <div class="logo">
@@ -652,7 +648,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
                 </div>
             </div>
             <div class="hero-image">
-                <img src="https://images.unsplash.com/photo-1587854692152-c104d329b145?w=600&q=80" alt="صيدلية">
+                <img src="images/pharmacy/medicine.jpg" alt="صيدلية">
                 <div class="hero-tag">
                     <span>نموذج</span>
                     أدوية أصلية
@@ -816,7 +812,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
         const phone = params.get('phone') || '966533667844';
 
         document.getElementById('pageTitle').textContent = shopName;
-        document.getElementById('loaderText').textContent = shopName;
+        document.getElementById('loaderText')?.textContent = shopName;
         document.getElementById('navLogo').textContent = shopName;
         document.getElementById('footerLogo').textContent = shopName;
 
@@ -841,7 +837,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
 
         window.addEventListener('load', () => {
             setTimeout(() => {
-                document.getElementById('loader').classList.add('hide');
+                document.getElementById('loader')?.classList.add('hide');
             }, 1000);
         });
     </script>

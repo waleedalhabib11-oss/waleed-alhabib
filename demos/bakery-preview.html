@@ -515,6 +515,8 @@ nav,#navbar{top:var(--avc-bar-h) !important}
 .hero{margin-top:calc(var(--nav-h,80px) + var(--avc-bar-h)) !important}
 @media(max-width:600px){#avcDemoBar span:last-child{font-size:10.5px}}
 </style>
+<style id="avcNoLoader">.loader{display:none!important}</style>
+<style id="avcDemoBarMobile">@media(max-width:600px){#avcDemoBar{padding:0 8px;gap:6px}#avcDemoBar a{white-space:nowrap;padding:3px 7px!important;font-size:10.5px!important}#avcDemoBar .brand,#avcDemoBar>div:first-child{min-width:0}}</style>
 </head>
 <body class="nav-light">
 
@@ -529,12 +531,6 @@ nav,#navbar{top:var(--avc-bar-h) !important}
   </div>
 </div>
 <script>(function(){try{var p=new URLSearchParams(location.search);var n=p.get('name');var lead=p.get('lead')||'';var a=document.getElementById('avcDemoRequestLink');if(a&&n){a.href='../request.html?type=website&sector=bakery&business='+encodeURIComponent(n)+'&demo='+encodeURIComponent(location.href)+(lead?('&lead='+encodeURIComponent(lead)):'');}if(lead){document.documentElement.setAttribute('data-lead',lead);}}catch(e){}})();</script>
-    <div class="loader" id="loader">
-        <div class="loader-content">
-            <div class="loader-bread"><i class="fas fa-bread-slice"></i></div>
-            <div class="loader-text" id="loaderText">المخبز</div>
-        </div>
-    </div>
 
     <div class="mobile-overlay" id="mobileOverlay"></div>
     <div class="mobile-nav" id="mobileNav">
@@ -614,7 +610,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
             </div>
             <div class="product-card">
                 <div class="product-img">
-                    <img src="https://images.unsplash.com/photo-1607958996338-0108139a9a4e?w=400&q=80" alt="قرفة">
+                    <img src="images/bakery/cinnamon.jpg" alt="قرفة">
                     <span class="product-badge">جديد</span>
                 </div>
                 <div class="product-body">
@@ -641,11 +637,11 @@ nav,#navbar{top:var(--avc-bar-h) !important}
             </div>
             <div class="product-card">
                 <div class="product-img">
-                    <img src="https://images.unsplash.com/photo-1608198093002-47d5578147d1?w=400&q=80" alt="معمول">
+                    <img src="images/bakery/cookies.jpg" alt="بسكويت برقائق الشوكولاتة">
                 </div>
                 <div class="product-body">
-                    <h4>معمول تمر</h4>
-                    <p>معمول تقليدي محشوّ بتمر العجوة الفاخر</p>
+                    <h4>بسكويت برقائق الشوكولاتة</h4>
+                    <p>بسكويت مخبوز برقائق الشوكولاتة</p>
                     <div class="product-footer">
                         <span class="product-price">35 ر.س</span>
                         <button class="order-btn">اطلب</button>
@@ -758,7 +754,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
         const phone = params.get('phone') || '966533667844';
 
         document.getElementById('pageTitle').textContent = shopName;
-        document.getElementById('loaderText').textContent = shopName;
+        document.getElementById('loaderText')?.textContent = shopName;
         document.getElementById('navLogo').textContent = shopName;
         document.getElementById('footerLogo').textContent = shopName;
 
@@ -787,7 +783,7 @@ nav,#navbar{top:var(--avc-bar-h) !important}
         mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', toggleMenu));
 
         window.addEventListener('load', () => {
-            setTimeout(() => document.getElementById('loader').classList.add('hide'), 1000);
+            setTimeout(() => document.getElementById('loader')?.classList.add('hide'), 1000);
         });
 
         window.addEventListener('scroll', () => {

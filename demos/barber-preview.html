@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title id="pageTitle">صالون حلاقة رجالي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--bg:#12100e;--panel:#1d1916;--line:#3a3028;--gold:#c79a5b;--cream:#f1e6d6;--muted:#b7a997;--bar-h:36px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font-family:'Tajawal',Tahoma,sans-serif;background:var(--bg);color:var(--cream)}
+img{display:block;max-width:100%}
+#avcDemoBar{position:fixed;top:0;left:0;right:0;height:36px;z-index:99999;background:#0b0f12;border-bottom:1px solid var(--gold);display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:12px;color:#e6d5b8;gap:10px}
+#avcDemoBar .brand{display:flex;gap:8px;align-items:center;min-width:0;white-space:nowrap;overflow:hidden}
+#avcDemoBar .mark{width:22px;height:22px;border-radius:6px;background:#3b2a1b;border:1px solid var(--gold);display:inline-flex;align-items:center;justify-content:center;font:700 9px Arial;flex-shrink:0}
+#avcDemoBar a{color:#e6d5b8;text-decoration:none;border:1px solid #4a3b2c;border-radius:6px;padding:3px 9px;font-size:11px}
+#avcDemoBar a.req{background:var(--gold);color:#17120d;font-weight:700}
+nav{position:fixed;top:var(--bar-h);inset-inline:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:16px 5%;background:rgba(18,16,14,.94);border-bottom:1px solid var(--line)}
+.logo{font-family:'Amiri',serif;font-size:26px;color:var(--gold);max-width:45vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.links{display:flex;gap:24px;list-style:none}
+.links a{color:var(--cream);text-decoration:none;font-weight:600}
+.cta{background:var(--gold);color:#17120d;text-decoration:none;font-weight:800;padding:11px 22px;border-radius:8px}
+.toggle{display:none;background:none;border:0;color:var(--gold);font-size:24px}
+.hero{position:relative;min-height:86vh;display:flex;align-items:center;padding:calc(var(--bar-h) + 110px) 5% 70px;background:linear-gradient(90deg,rgba(18,16,14,.96) 0%,rgba(18,16,14,.72) 48%,rgba(18,16,14,.25) 100%),url('images/barber/interior.jpg') center/cover}
+.hero-inner{max-width:620px}
+.tag{color:var(--gold);font-weight:700;margin-bottom:14px}
+h1{font-family:'Amiri',serif;font-size:clamp(40px,6vw,70px);line-height:1.25;margin-bottom:18px}
+.hero p{font-size:19px;line-height:1.9;color:#d8cbbb;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--gold);color:#17120d;text-decoration:none;font-weight:800;padding:14px 28px;border-radius:8px;border:0;cursor:pointer;font-size:17px;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--gold);margin-inline-start:10px}
+section{padding:88px 5%}
+.wrap{max-width:1200px;margin:auto}
+.head{text-align:center;margin-bottom:44px}
+.head h2{font-family:'Amiri',serif;font-size:clamp(32px,4vw,46px);color:var(--gold)}
+.head p{color:var(--muted);margin-top:8px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card img{width:100%;height:230px;object-fit:cover}
+.card .b{padding:22px}
+.card h3{font-size:22px;margin-bottom:8px;color:var(--cream)}
+.card p{color:var(--muted);line-height:1.8}
+.price{margin-top:14px;color:var(--gold);font-weight:800}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gallery figure{position:relative;border-radius:14px;overflow:hidden;height:260px}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery figcaption{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.65);padding:5px 12px;border-radius:999px;font-size:14px}
+.booking{background:var(--panel)}
+form{max-width:680px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;margin-bottom:6px;color:var(--gold);font-weight:700}
+input,select{width:100%;padding:14px;border-radius:10px;border:1px solid var(--line);background:#151210;color:var(--cream);font:inherit;font-size:16px}
+.full{grid-column:1/-1}
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:center}
+.contact div{border:1px solid var(--line);border-radius:14px;padding:30px 18px;background:var(--panel)}
+.contact i{color:var(--gold);font-size:28px;margin-bottom:12px}
+.contact a{color:var(--gold);text-decoration:none;font-weight:700}
+footer{text-align:center;padding:34px 5%;border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:900px){
+ .grid,.contact{grid-template-columns:1fr 1fr}
+ .gallery{grid-template-columns:1fr 1fr}
+ .links{display:none;position:absolute;top:100%;right:0;left:0;flex-direction:column;background:var(--bg);padding:18px 5%}
+ .links.open{display:flex}
+ .toggle{display:block}
+ .cta{display:none}
+ .hero{background:linear-gradient(180deg,rgba(18,16,14,.55),rgba(18,16,14,.94)),url('images/barber/interior.jpg') center/cover}
+}
+@media(max-width:600px){
+ .grid,.contact,form{grid-template-columns:1fr}
+ .btn.ghost{margin:12px 0 0}
+ #avcDemoBar .brand span:last-child{font-size:10.5px}
+}
+</style>
+<style id="avcNoLoader">.loader{display:none!important}</style>
+<style id="avcDemoBarMobile">@media(max-width:600px){#avcDemoBar{padding:0 8px;gap:6px}#avcDemoBar a{white-space:nowrap;padding:3px 7px!important;font-size:10.5px!important}#avcDemoBar .brand,#avcDemoBar>div:first-child{min-width:0}}</style>
+</head>
+<body>
+<div id="avcDemoBar">
+  <div class="brand"><span class="mark">AVC</span><span>معاينة غير رسمية من AVC — ليست الموقع الرسمي للمنشأة — بيانات توضيحية فقط</span></div>
+  <div style="display:flex;gap:8px"><a href="../gallery/index.html">المعرض</a><a id="avcDemoRequestLink" class="req" href="../request.html?type=website&amp;sector=barber">اطلب مثله</a></div>
+</div>
+<nav>
+  <div class="logo" id="navLogo">صالون الحلاقة</div>
+  <ul class="links" id="links">
+    <li><a href="#home">الرئيسية</a></li>
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#gallery">الأعمال</a></li>
+    <li><a href="#booking">الحجز</a></li>
+    <li><a href="#contact">التواصل</a></li>
+  </ul>
+  <a class="cta" href="#booking">احجز موعدك</a>
+  <button class="toggle" id="toggle" type="button" aria-label="فتح القائمة"><i class="fas fa-bars"></i></button>
+</nav>
+<header class="hero" id="home">
+  <div class="hero-inner">
+    <div class="tag">صالون حلاقة رجالي</div>
+    <h1>قصة دقيقة وإطلالة مرتبة</h1>
+    <p>تصور لموقع حلاقة رجالي يعرض قص الشعر، وتشذيب اللحية، والعناية، مع حجز الموعد من الجوال.</p>
+    <a class="btn" href="#booking"><i class="fas fa-calendar-check"></i> احجز موعدك</a>
+    <a class="btn ghost" href="#services">الخدمات</a>
+  </div>
+</header>
+<section id="services">
+  <div class="wrap">
+    <div class="head"><h2>خدمات الحلاقة</h2><p>الأسعار توضيحية داخل النموذج وتُستبدل بأسعار الصالون عند التنفيذ.</p></div>
+    <div class="grid">
+      <article class="card"><img src="images/barber/haircut.jpg" alt="قص شعر رجالي" loading="lazy"><div class="b"><h3>قص الشعر</h3><p>قصات رجالية كلاسيكية وعصرية.</p><div class="price">سعر توضيحي: 50 ر.س</div></div></article>
+      <article class="card"><img src="images/barber/beard.jpg" alt="تشذيب لحية رجالية" loading="lazy"><div class="b"><h3>تشذيب اللحية</h3><p>تحديد وتشذيب اللحية بعناية.</p><div class="price">سعر توضيحي: 40 ر.س</div></div></article>
+      <article class="card"><img src="images/barber/fade.jpg" alt="قصة شعر رجالية متدرجة" loading="lazy"><div class="b"><h3>قصة متدرجة</h3><p>تدرج دقيق للشعر يناسب الإطلالة المطلوبة.</p><div class="price">سعر توضيحي: 60 ر.س</div></div></article>
+    </div>
+  </div>
+</section>
+<section id="gallery">
+  <div class="wrap">
+    <div class="head"><h2>من أجواء الحلاقة</h2><p>صور توضيحية لصالون رجالي.</p></div>
+    <div class="gallery">
+      <figure><img src="images/barber/interior.jpg" alt="كراسي صالون حلاقة رجالي" loading="lazy"><figcaption>الصالون</figcaption></figure>
+      <figure><img src="images/barber/tools.jpg" alt="أدوات حلاقة رجالية" loading="lazy"><figcaption>أدوات الحلاقة</figcaption></figure>
+      <figure><img src="images/barber/haircut.jpg" alt="حلاقة شعر رجالي" loading="lazy"><figcaption>قص الشعر</figcaption></figure>
+      <figure><img src="images/barber/beard-trim.jpg" alt="تشذيب اللحية بالمقص" loading="lazy"><figcaption>اللحية</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="booking" id="booking">
+  <div class="wrap">
+    <div class="head"><h2>احجز موعدك</h2><p>يُرسل طلب الحجز عبر واتساب.</p></div>
+    <form id="bookingForm">
+      <div><label for="bName">الاسم</label><input id="bName" name="name" required></div>
+      <div><label for="bPhone">رقم الجوال</label><input id="bPhone" name="phone" type="tel" required></div>
+      <div class="full"><label for="bService">الخدمة</label><select id="bService" name="service"><option>قص الشعر</option><option>تشذيب اللحية</option><option>قصة متدرجة</option><option>قص وتشذيب</option></select></div>
+      <div><label for="bDate">التاريخ</label><input id="bDate" name="date" type="date" required></div>
+      <div><label for="bTime">الوقت</label><input id="bTime" name="time" type="time" required></div>
+      <div class="full"><button class="btn" type="submit"><i class="fab fa-whatsapp"></i> إرسال طلب الحجز</button></div>
+    </form>
+  </div>
+</section>
+<section id="contact">
+  <div class="wrap contact">
+    <div><i class="fas fa-location-dot"></i><h3>الموقع</h3><p>عنوان توضيحي داخل النموذج</p></div>
+    <div><i class="fas fa-phone"></i><h3>الاتصال</h3><a id="contactPhone" href="tel:+966533667844">0533667844</a></div>
+    <div><i class="far fa-clock"></i><h3>ساعات العمل</h3><p>ساعات توضيحية داخل النموذج</p></div>
+  </div>
+</section>
+<footer><p id="footerLogo">صالون الحلاقة</p><p>نموذج معاينة تجريبي ببيانات توضيحية — تصميم وتطوير AVC للحلول الرقمية</p></footer>
+<script>
+(function(){
+  var p=new URLSearchParams(location.search);
+  var name=(p.get('name')||'').trim()||'صالون الحلاقة';
+  var lead=(p.get('lead')||'').trim();
+  var phone=(p.get('phone')||'966533667844').replace(/[^\d]/g,'')||'966533667844';
+  document.getElementById('pageTitle').textContent=name+' - صالون حلاقة رجالي';
+  ['navLogo','footerLogo'].forEach(function(id){document.getElementById(id).textContent=name;});
+  document.getElementById('contactPhone').href='tel:+'+phone;
+  document.getElementById('contactPhone').textContent=phone.replace(/^966/,'0');
+  if(lead) document.documentElement.setAttribute('data-lead',lead);
+  if(p.get('name')) document.getElementById('avcDemoRequestLink').href='../request.html?type=website&sector=barber&business='+encodeURIComponent(name)+'&demo='+encodeURIComponent(location.href)+(lead?'&lead='+encodeURIComponent(lead):'');
+  var links=document.getElementById('links');
+  document.getElementById('toggle').addEventListener('click',function(){links.classList.toggle('open');});
+  document.getElementById('bookingForm').addEventListener('submit',function(e){
+    e.preventDefault();var f=e.currentTarget;
+    var msg='السلام عليكم، أرغب في حجز موعد لدى '+name+'\nالاسم: '+f.name.value+'\nالجوال: '+f.phone.value+'\nالخدمة: '+f.service.value+'\nالتاريخ: '+f.date.value+'\nالوقت: '+f.time.value;
+    window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank','noopener');
+  });
+})();
+</script>
+</body>
+</html>

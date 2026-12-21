@@ -1,1022 +1,397 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="pageTitle">صالون الأناقة - للجمال والعناية</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="shared-nav.css">
-    <style>
-        :root {
-            --primary: #e8b4b8;
-            --primary-dark: #d4949a;
-            --accent: #a4636a;
-            --dark: #2d2d2d;
-            --darker: #1a1a1a;
-            --light: #fff;
-            --rose: linear-gradient(135deg, #e8b4b8 0%, #f5d0d3 50%, #e8b4b8 100%);
-        }
-        
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        
-        body {
-            font-family: 'Tajawal', sans-serif;
-            background: var(--light);
-            color: var(--dark);
-            overflow-x: hidden;
-        }
-        
-        /* Loader */
-        .loader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #fdf6f7 0%, #fff 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            transition: opacity 0.5s, visibility 0.5s;
-        }
-        .loader.hidden { opacity: 0; visibility: hidden; }
-        .loader-content { text-align: center; }
-        .loader-logo {
-            font-size: 48px;
-            font-weight: 900;
-            color: var(--accent);
-            animation: pulse 1.5s infinite;
-        }
-        .loader-text { color: var(--primary-dark); margin-top: 15px; }
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.05); opacity: 0.8; }
-        }
-        
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 20px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            transition: all 0.3s;
-        }
-        nav.scrolled {
-            background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(20px);
-            padding: 15px 5%;
-            box-shadow: 0 5px 30px rgba(0,0,0,0.08);
-        }
-        .logo {
-            font-size: 28px;
-            font-weight: 900;
-            color: var(--accent);
-        }
-        .nav-links {
-            display: flex;
-            gap: 40px;
-            list-style: none;
-        }
-        .nav-links a {
-            color: var(--dark);
-            text-decoration: none;
-            font-weight: 500;
-            position: relative;
-            transition: color 0.3s;
-        }
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--rose);
-            transition: width 0.3s;
-        }
-        .nav-links a:hover::after { width: 100%; }
-        .nav-links a:hover { color: var(--accent); }
-        
-        .nav-cta {
-            background: var(--rose);
-            color: var(--dark);
-            padding: 12px 30px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            transition: all 0.3s;
-            box-shadow: 0 5px 20px rgba(232, 180, 184, 0.4);
-        }
-        .nav-cta:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(232, 180, 184, 0.5);
-        }
-        
-        .menu-toggle {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-        }
-        .menu-toggle span {
-            width: 30px;
-            height: 3px;
-            background: var(--accent);
-            transition: 0.3s;
-        }
-        
-        /* Hero Section */
-        .hero {
-            position: relative;
-            display: flex;
-            align-items: center;
-            background: linear-gradient(135deg, #fdf6f7 0%, #fff 50%, #fef9f9 100%);
-            overflow: hidden;
-        }
-        .hero-shapes {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-        }
-        .shape {
-            position: absolute;
-            border-radius: 50%;
-            background: var(--rose);
-            opacity: 0.1;
-        }
-        .shape-1 { width: 600px; height: 600px; top: -200px; right: -200px; }
-        .shape-2 { width: 400px; height: 400px; bottom: -100px; left: -100px; }
-        .shape-3 { width: 200px; height: 200px; top: 50%; left: 30%; }
-        
-        .hero-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 48px 5%;
-            position: relative;
-        }
-        .hero-content { z-index: 1; }
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: rgba(232, 180, 184, 0.2);
-            border: 1px solid var(--primary);
-            padding: 10px 25px;
-            border-radius: 50px;
-            font-size: 14px;
-            color: var(--accent);
-            margin-bottom: 30px;
-            animation: fadeInUp 1s;
-        }
-        .hero h1 {
-            font-size: clamp(36px, 5vw, 60px);
-            font-weight: 900;
-            line-height: 1.2;
-            margin-bottom: 25px;
-            color: var(--dark);
-            animation: fadeInUp 1s 0.2s both;
-        }
-        .hero h1 span { color: var(--accent); }
-        .hero p {
-            font-size: 18px;
-            color: #666;
-            margin-bottom: 40px;
-            line-height: 1.8;
-            animation: fadeInUp 1s 0.4s both;
-        }
-        .hero-buttons {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-            animation: fadeInUp 1s 0.6s both;
-        }
-        .btn-primary {
-            background: var(--rose);
-            color: var(--dark);
-            padding: 18px 40px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 16px;
-            transition: all 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 10px 30px rgba(232, 180, 184, 0.4);
-        }
-        .btn-primary:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(232, 180, 184, 0.5);
-        }
-        .btn-secondary {
-            background: transparent;
-            border: 2px solid var(--primary);
-            color: var(--accent);
-            padding: 16px 38px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 16px;
-            transition: all 0.3s;
-        }
-        .btn-secondary:hover {
-            background: var(--primary);
-            color: var(--dark);
-        }
-        
-        .hero-image {
-            position: relative;
-            animation: fadeInRight 1s 0.4s both;
-        }
-        .hero-image img {
-            width: 100%;
-            max-width: 500px;
-            border-radius: 30px;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
-        }
-        .hero-stats {
-            position: absolute;
-            bottom: -30px;
-            left: -30px;
-            background: white;
-            padding: 25px 35px;
-            border-radius: 20px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
-            display: flex;
-            gap: 30px;
-        }
-        .stat-item { text-align: center; }
-        .stat-item h3 {
-            font-size: 32px;
-            color: var(--accent);
-            font-weight: 900;
-        }
-        .stat-item p { color: #888; font-size: 14px; }
-        
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeInRight {
-            from { opacity: 0; transform: translateX(30px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-        
-        /* Services */
-        .services {
-            padding: 100px 5%;
-            background: white;
-        }
-        .section-header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-        .section-header h2 {
-            font-size: 42px;
-            font-weight: 800;
-            margin-bottom: 15px;
-            color: var(--dark);
-        }
-        .section-header h2 span { color: var(--accent); }
-        .section-header p { color: #888; font-size: 18px; }
-        
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        .service-card {
-            background: linear-gradient(145deg, #fdf6f7, #fff);
-            border: 1px solid rgba(232, 180, 184, 0.2);
-            border-radius: 25px;
-            padding: 40px;
-            text-align: center;
-            transition: all 0.4s;
-            position: relative;
-            overflow: hidden;
-        }
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 5px;
-            background: var(--rose);
-            transform: scaleX(0);
-            transition: transform 0.4s;
-        }
-        .service-card:hover::before { transform: scaleX(1); }
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 50px rgba(232, 180, 184, 0.2);
-        }
-        .service-icon {
-            width: 90px;
-            height: 90px;
-            background: var(--rose);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 25px;
-        }
-        .service-icon i {
-            font-size: 36px;
-            color: var(--dark);
-        }
-        .service-card h3 {
-            font-size: 22px;
-            margin-bottom: 15px;
-            color: var(--dark);
-        }
-        .service-card p {
-            color: #888;
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
-        .service-price {
-            font-size: 24px;
-            font-weight: 800;
-            color: var(--accent);
-        }
-        .service-price span {
-            font-size: 14px;
-            color: #888;
-            font-weight: 400;
-        }
-        
-        /* Gallery */
-        .gallery {
-            padding: 100px 5%;
-            background: linear-gradient(135deg, #fdf6f7 0%, #fff 100%);
-        }
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        .gallery-item {
-            position: relative;
-            overflow: hidden;
-            border-radius: 20px;
-            aspect-ratio: 1;
-            cursor: pointer;
-        }
-        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s;
-        }
-        .gallery-item:hover img { transform: scale(1.1); }
-        .gallery-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to top, rgba(164, 99, 106, 0.8), transparent);
-            display: flex;
-            align-items: flex-end;
-            padding: 20px;
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-        .gallery-item:hover .gallery-overlay { opacity: 1; }
-        .gallery-overlay span {
-            color: white;
-            font-weight: 600;
-        }
-        
-        /* Testimonials */
-        .testimonials {
-            padding: 100px 5%;
-            background: white;
-        }
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .testimonial-card {
-            background: linear-gradient(145deg, #fdf6f7, #fff);
-            border: 1px solid rgba(232, 180, 184, 0.2);
-            border-radius: 25px;
-            padding: 40px;
-            position: relative;
-        }
-        .testimonial-card::before {
-            content: '"';
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            font-size: 100px;
-            color: var(--primary);
-            opacity: 0.3;
-            font-family: serif;
-            line-height: 1;
-        }
-        .testimonial-stars {
-            color: #ffc107;
-            margin-bottom: 20px;
-        }
-        .testimonial-card p {
-            font-size: 16px;
-            line-height: 1.8;
-            color: #666;
-            margin-bottom: 25px;
-        }
-        .testimonial-author {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-        .testimonial-author img {
-            width: 55px;
-            height: 55px;
-            border-radius: 50%;
-            border: 3px solid var(--primary);
-        }
-        .testimonial-author h5 {
-            font-size: 16px;
-            color: var(--dark);
-        }
-        .testimonial-author span {
-            color: #888;
-            font-size: 13px;
-        }
-        
-        /* Booking */
-        .booking {
-            padding: 100px 5%;
-            background: linear-gradient(135deg, var(--accent) 0%, #c4797f 100%);
-            color: white;
-        }
-        .booking .section-header h2 { color: white; }
-        .booking .section-header h2 span { color: var(--primary); }
-        .booking .section-header p { color: rgba(255,255,255,0.8); }
-        
-        .booking-container {
-            max-width: 600px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 30px;
-            padding: 50px;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
-        }
-        .booking-container h3 {
-            font-size: 28px;
-            text-align: center;
-            margin-bottom: 30px;
-            color: var(--dark);
-        }
-        .form-group {
-            margin-bottom: 25px;
-        }
-        .form-group label {
-            display: block;
-            margin-bottom: 10px;
-            color: var(--accent);
-            font-weight: 600;
-        }
-        .form-group input, .form-group select {
-            width: 100%;
-            padding: 15px 20px;
-            background: #f8f8f8;
-            border: 2px solid transparent;
-            border-radius: 12px;
-            color: var(--dark);
-            font-family: inherit;
-            font-size: 16px;
-            transition: border-color 0.3s;
-        }
-        .form-group input:focus, .form-group select:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-        .submit-btn {
-            width: 100%;
-            padding: 18px;
-            background: var(--rose);
-            border: none;
-            border-radius: 50px;
-            color: var(--dark);
-            font-family: inherit;
-            font-size: 18px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        .submit-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(232, 180, 184, 0.5);
-        }
-        
-        /* Contact */
-        .contact {
-            padding: 100px 5%;
-            background: white;
-        }
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .contact-card {
-            text-align: center;
-            padding: 40px;
-            background: linear-gradient(145deg, #fdf6f7, #fff);
-            border: 1px solid rgba(232, 180, 184, 0.2);
-            border-radius: 20px;
-            transition: all 0.3s;
-        }
-        .contact-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(232, 180, 184, 0.2);
-        }
-        .contact-card i {
-            font-size: 40px;
-            color: var(--accent);
-            margin-bottom: 20px;
-        }
-        .contact-card h4 {
-            font-size: 20px;
-            margin-bottom: 10px;
-            color: var(--dark);
-        }
-        .contact-card p { color: #888; }
-        .contact-card a {
-            color: var(--accent);
-            text-decoration: none;
-            font-size: 20px;
-            font-weight: 700;
-        }
-        
-        /* Footer */
-        footer {
-            background: var(--darker);
-            color: white;
-            padding: 60px 5% 30px;
-        }
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 30px;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        .footer-logo {
-            font-size: 32px;
-            font-weight: 900;
-            color: var(--primary);
-        }
-        .footer-social {
-            display: flex;
-            gap: 15px;
-        }
-        .footer-social a {
-            width: 50px;
-            height: 50px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(232, 180, 184, 0.3);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--light);
-            font-size: 20px;
-            transition: all 0.3s;
-        }
-        .footer-social a:hover {
-            background: var(--rose);
-            color: var(--dark);
-            transform: translateY(-5px);
-        }
-        .footer-bottom {
-            text-align: center;
-            margin-top: 40px;
-            padding-top: 30px;
-            border-top: 1px solid rgba(255,255,255,0.05);
-            color: #666;
-        }
-        
-        /* WhatsApp */
-        .whatsapp-float {
-            position: fixed;
-            bottom: 30px;
-            left: 30px;
-            width: 65px;
-            height: 65px;
-            background: #25D366;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 35px;
-            box-shadow: 0 5px 25px rgba(37, 211, 102, 0.4);
-            z-index: 999;
-            animation: pulse-wa 2s infinite;
-            text-decoration: none;
-        }
-        @keyframes pulse-wa {
-            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
-            70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-        }
-        
-        /* Responsive */
-        @media (max-width: 992px) {
-            .nav-links { display: none; }
-            .menu-toggle { display: flex; }
-            .hero-container { grid-template-columns: 1fr; text-align: center; }
-            .hero-image { order: -1; }
-            .hero-buttons { justify-content: center; }
-            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-            .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
-        }
-        
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 32px; }
-            .section-header h2 { font-size: 32px; }
-            .form-row { grid-template-columns: 1fr; }
-            .hero-stats { position: relative; bottom: 0; left: 0; margin-top: 30px; justify-content: center; }
-        }
-    </style>
-    <meta name="robots" content="noindex,nofollow"/>
-<style id="avcDemoBarOffset">
-:root{--avc-bar-h:36px}
-html{scroll-padding-top:calc(var(--nav-h,80px) + var(--avc-bar-h))}
-nav,#navbar{top:var(--avc-bar-h) !important}
-.hero{margin-top:calc(var(--nav-h,80px) + var(--avc-bar-h)) !important}
-@media(max-width:600px){#avcDemoBar span:last-child{font-size:10.5px}}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title id="pageTitle">مركز تجميل نسائي - للجمال والعناية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{
+  --ivory:#fbf6ef;
+  --sand:#efe2d0;
+  --blush:#d9a3a6;
+  --rose:#a65363;
+  --rose-deep:#743343;
+  --plum:#2c1b22;
+  --gold:#b88a55;
+  --ink:#3a2a2f;
+  --muted:#756268;
+  --bar-h:36px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font-family:'Tajawal',Tahoma,sans-serif;background:var(--ivory);color:var(--ink);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+#avcDemoBar{position:fixed;top:0;left:0;right:0;height:36px;z-index:99999;background:#21151a;border-bottom:1px solid #b88a55;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:12px;color:#f3e4cf;gap:10px}
+#avcDemoBar .brand{display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap;overflow:hidden}
+#avcDemoBar .mark{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#743343;border:1px solid #d9a3a6;color:#fff;font-weight:700;font-size:9px;font-family:Arial,sans-serif;flex-shrink:0}
+#avcDemoBar .note{overflow:hidden;text-overflow:ellipsis}
+#avcDemoBar .actions{display:flex;gap:8px;flex-shrink:0}
+#avcDemoBar .actions a{text-decoration:none;padding:3px 9px;border:1px solid #6d4b55;border-radius:6px;font-size:11px}
+#avcDemoBar .actions a.req{background:#d9a3a6;color:#2c1b22;border-color:#d9a3a6;font-weight:700}
+nav{position:fixed;top:var(--bar-h);left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:16px 5%;background:rgba(251,246,239,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(166,83,99,.14)}
+.logo{font-family:'Amiri',serif;font-size:27px;font-weight:700;color:var(--rose-deep);max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{text-decoration:none;font-weight:600;color:var(--ink);font-size:15px}
+.nav-links a:hover{color:var(--rose)}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;border-radius:999px;font-weight:700;transition:transform .25s,box-shadow .25s,background .25s}
+.nav-cta{background:var(--rose-deep);color:#fff;padding:11px 24px}
+.menu-toggle{display:none;background:none;border:0;font-size:24px;color:var(--rose-deep);cursor:pointer}
+.hero{padding:calc(var(--bar-h) + 120px) 5% 80px;background:radial-gradient(circle at 85% 20%,rgba(217,163,166,.38),transparent 42%),linear-gradient(160deg,#fbf6ef 0%,#f4e6da 55%,#ecd3cf 100%)}
+.hero-grid{max-width:1240px;margin:auto;display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center}
+.eyebrow{display:inline-block;color:var(--rose-deep);font-weight:700;letter-spacing:.4px;padding:7px 16px;border:1px solid rgba(166,83,99,.35);border-radius:999px;background:rgba(255,255,255,.55);margin-bottom:22px}
+.hero h1{font-family:'Amiri',serif;font-size:clamp(40px,5.4vw,68px);line-height:1.28;color:var(--plum);margin-bottom:18px}
+.hero h1 span{color:var(--rose)}
+.hero p{font-size:19px;line-height:1.9;color:var(--muted);max-width:560px;margin-bottom:30px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,var(--rose),var(--rose-deep));color:#fff;padding:15px 32px;box-shadow:0 12px 28px rgba(116,51,67,.25)}
+.btn-secondary{border:1.5px solid var(--rose);color:var(--rose-deep);padding:14px 30px;background:rgba(255,255,255,.5)}
+.btn:hover,.nav-cta:hover{transform:translateY(-2px)}
+.hero-visual{position:relative}
+.hero-visual .main{width:100%;height:560px;object-fit:cover;border-radius:220px 220px 28px 28px;box-shadow:0 30px 70px rgba(70,35,45,.22);border:8px solid rgba(255,255,255,.8)}
+.hero-visual .side{position:absolute;bottom:-28px;left:-24px;width:190px;height:230px;object-fit:cover;border-radius:100px 100px 20px 20px;border:7px solid #fff;box-shadow:0 18px 40px rgba(70,35,45,.2)}
+.hero-tag{position:absolute;top:34px;right:-18px;background:#fff;color:var(--rose-deep);padding:14px 20px;border-radius:18px;box-shadow:0 12px 30px rgba(70,35,45,.15);font-weight:700}
+section{padding:96px 5%}
+.wrap{max-width:1240px;margin:auto}
+.head{text-align:center;max-width:720px;margin:0 auto 52px}
+.head .kicker{color:var(--gold);font-weight:700;margin-bottom:8px}
+.head h2{font-family:'Amiri',serif;font-size:clamp(32px,4vw,48px);color:var(--plum);line-height:1.35}
+.head p{color:var(--muted);font-size:17px;line-height:1.8;margin-top:10px}
+.services{background:#fff}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.service{background:linear-gradient(180deg,#fffaf6,#f8eee6);border:1px solid #ecdccf;border-radius:26px;overflow:hidden}
+.service img{width:100%;height:210px;object-fit:cover}
+.service .body{padding:24px 24px 28px}
+.service h3{font-family:'Amiri',serif;font-size:27px;color:var(--plum);margin-bottom:8px}
+.service p{color:var(--muted);line-height:1.8;margin-bottom:14px}
+.price{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px dashed #dfc6bb;padding-top:14px;color:var(--rose-deep);font-weight:800;font-size:20px}
+.price small{font-size:13px;color:var(--muted);font-weight:500}
+.offers{background:var(--plum);color:#f8eee6}
+.offers .head h2{color:#fff}
+.offers .head p,.offers .head .kicker{color:#e7c7c4}
+.offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.offer{border:1px solid rgba(217,163,166,.35);background:rgba(255,255,255,.05);border-radius:24px;padding:32px 26px;text-align:center}
+.offer i{font-size:30px;color:var(--blush);margin-bottom:16px}
+.offer h3{font-family:'Amiri',serif;font-size:28px;margin-bottom:10px}
+.offer p{color:#ead8d5;line-height:1.8}
+.offer a{display:inline-block;margin-top:18px;color:#f6d7d3;font-weight:700}
+.gallery{background:linear-gradient(180deg,var(--ivory),#f4e5dc)}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:16px}
+.g{position:relative;overflow:hidden;border-radius:22px;background:var(--sand)}
+.g.tall{grid-row:span 2}
+.g.wide{grid-column:span 2}
+.g img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.g:hover img{transform:scale(1.05)}
+.g span{position:absolute;right:14px;bottom:14px;background:rgba(44,27,34,.78);color:#fff;padding:6px 14px;border-radius:999px;font-size:14px}
+.team{background:#fff}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.member{text-align:center;background:var(--ivory);border-radius:24px;overflow:hidden;border:1px solid #efdfd4}
+.member .icon{height:150px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f3dcd8,#ead6c2);font-size:46px;color:var(--rose-deep)}
+.member img{width:100%;height:270px;object-fit:cover}
+.member .body{padding:20px}
+.member h3{font-family:'Amiri',serif;font-size:24px;color:var(--plum)}
+.member p{color:var(--muted);margin-top:4px}
+.reviews{background:#f6ebe3}
+.review-box{max-width:820px;margin:auto;text-align:center;background:#fff;border-radius:28px;padding:46px 34px;border:1px solid #ecd9cf}
+.review-box i{color:var(--gold);font-size:28px;margin-bottom:14px}
+.review-box p{font-size:18px;line-height:1.9;color:var(--muted)}
+.booking{background:linear-gradient(135deg,#a65363,#743343);color:#fff}
+.booking .head h2{color:#fff}
+.booking .head p,.booking .head .kicker{color:#f4d8d6}
+.booking-box{max-width:720px;margin:auto;background:var(--ivory);color:var(--ink);border-radius:30px;padding:42px;box-shadow:0 30px 60px rgba(40,15,24,.3)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.field.full{grid-column:1 / -1}
+.field label{font-weight:700;color:var(--rose-deep)}
+.field input,.field select{width:100%;padding:14px 16px;border:1px solid #e2cec4;border-radius:14px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}
+.field input:focus,.field select:focus{outline:2px solid var(--blush);border-color:var(--rose)}
+.submit{width:100%;border:0;cursor:pointer;font:inherit;font-size:18px}
+.form-note{text-align:center;color:var(--muted);font-size:14px;margin-top:12px}
+.contact{background:#fff}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.contact-card{text-align:center;padding:36px 24px;border-radius:24px;background:var(--ivory);border:1px solid #efdfd4}
+.contact-card i{font-size:30px;color:var(--rose);margin-bottom:14px}
+.contact-card h3{font-family:'Amiri',serif;font-size:25px;color:var(--plum);margin-bottom:8px}
+.contact-card p,.contact-card a{color:var(--muted);text-decoration:none;font-size:17px;line-height:1.7}
+.contact-card a{color:var(--rose-deep);font-weight:700}
+footer{background:var(--plum);color:#efdcd7;padding:42px 5% 28px;text-align:center}
+footer .f-logo{font-family:'Amiri',serif;font-size:32px;color:#fff;margin-bottom:8px}
+footer p{font-size:14px;color:#cdb4b6}
+.wa{position:fixed;bottom:24px;left:24px;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;z-index:900;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:44px;text-align:center}
+  .hero p{margin-inline:auto}
+  .hero-actions{justify-content:center}
+  .hero-visual .main{height:460px}
+  .service-grid,.offer-grid{grid-template-columns:1fr 1fr}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none;position:absolute;top:100%;right:0;left:0;background:var(--ivory);flex-direction:column;padding:18px 5%;gap:14px;border-bottom:1px solid #ecd9cf}
+  .nav-links.open{display:flex}
+  .menu-toggle{display:block}
+  .nav-cta{display:none}
+}
+@media(max-width:640px){
+  .hero{padding-top:calc(var(--bar-h) + 96px)}
+  .hero-visual .main{height:380px}
+  .hero-visual .side{width:130px;height:160px;left:4px}
+  .hero-tag{right:4px;font-size:13px}
+  .service-grid,.offer-grid,.contact-grid,.form-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+  .g.wide{grid-column:span 2}
+  .booking-box{padding:28px 18px}
+  section{padding:70px 5%}
+  #avcDemoBar .note{font-size:10.5px}
+}
 </style>
+<style id="avcNoLoader">.loader{display:none!important}</style>
+<style id="avcDemoBarMobile">@media(max-width:600px){#avcDemoBar{padding:0 8px;gap:6px}#avcDemoBar a{white-space:nowrap;padding:3px 7px!important;font-size:10.5px!important}#avcDemoBar .brand,#avcDemoBar>div:first-child{min-width:0}}</style>
 </head>
-<body class="nav-light">
+<body>
 
-<div id="avcDemoBar" dir="rtl" style="position:fixed;top:0;left:0;right:0;height:36px;z-index:99999;background:#0B0F12;border-bottom:1px solid #C6844A;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:12px;color:#E6D5B8;box-sizing:border-box;gap:10px">
-  <div style="display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">
-    <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#14807B;border:1px solid #C6844A;color:#F7F5F0;font-weight:700;font-size:9px;font-family:Arial,sans-serif;flex-shrink:0">AVC</span>
-    <span style="overflow:hidden;text-overflow:ellipsis">معاينة غير رسمية من AVC — ليست الموقع الرسمي للمنشأة — بيانات توضيحية فقط</span>
+<div id="avcDemoBar" dir="rtl">
+  <div class="brand">
+    <span class="mark">AVC</span>
+    <span class="note">معاينة غير رسمية من AVC — ليست الموقع الرسمي للمنشأة — بيانات توضيحية فقط</span>
   </div>
-  <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
-    <a href="../gallery/index.html" style="color:#E6D5B8;text-decoration:none;padding:3px 9px;border:1px solid #2C3A44;border-radius:6px;font-size:11px">المعرض</a>
-    <a id="avcDemoRequestLink" href="../request.html?type=website&sector=salon" style="background:#C6844A;color:#0B0F12;text-decoration:none;padding:4px 11px;border-radius:6px;font-weight:700;font-size:11px">اطلب مثله</a>
+  <div class="actions">
+    <a href="../gallery/index.html">المعرض</a>
+    <a id="avcDemoRequestLink" class="req" href="../request.html?type=website&amp;sector=salon">اطلب مثله</a>
   </div>
 </div>
-<script>(function(){try{var p=new URLSearchParams(location.search);var n=p.get('name');var lead=p.get('lead')||'';var a=document.getElementById('avcDemoRequestLink');if(a&&n){a.href='../request.html?type=website&sector=salon&business='+encodeURIComponent(n)+'&demo='+encodeURIComponent(location.href)+(lead?('&lead='+encodeURIComponent(lead)):'');}if(lead){document.documentElement.setAttribute('data-lead',lead);}}catch(e){}})();</script>
-    <!-- Loader -->
-    <div class="loader" id="loader">
-        <div class="loader-content">
-            <div class="loader-logo" id="loaderLogo">الصالون</div>
-            <p class="loader-text">جمالك... أولويتنا</p>
-        </div>
+
+<nav id="navbar">
+  <div class="logo" id="navLogo">مركز التجميل</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">الرئيسية</a></li>
+    <li><a href="#services">الخدمات والأسعار</a></li>
+    <li><a href="#offers">العروض</a></li>
+    <li><a href="#gallery">المعرض</a></li>
+    <li><a href="#team">فريق العمل</a></li>
+    <li><a href="#contact">الموقع</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">احجزي موعدك</a>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false"><i class="fas fa-bars"></i></button>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">مركز تجميل وعناية للنساء</span>
+      <h1>أناقة <span>تليق بكِ</span> في كل مناسبة</h1>
+      <p>تصور لموقع يجمع تصفيف الشعر وصبغاته، والمكياج، والعناية بالبشرة، والأظافر، وتجهيز العرائس، مع حجز واضح من الجوال.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn btn-primary"><i class="fas fa-calendar-check"></i> احجزي موعدك</a>
+        <a href="#services" class="btn btn-secondary">الخدمات والأسعار</a>
+      </div>
     </div>
-    
-    <!-- Navigation -->
-    <nav id="navbar">
-        <div class="logo" id="navLogo">الصالون</div>
-        <ul class="nav-links">
-            <li><a href="#home">الرئيسية</a></li>
-            <li><a href="#services">خدماتنا</a></li>
-            <li><a href="#gallery">أعمالنا</a></li>
-            <li><a href="#testimonials">آراء العملاء</a></li>
-            <li><a href="#booking">احجزي موعدك</a></li>
-        </ul>
-        <a href="#booking" class="nav-cta">احجزي الآن</a>
-        <div class="menu-toggle">
-            <span></span>
-            <span></span>
-            <span></span>
+    <div class="hero-visual">
+      <img class="main" src="images/salon/interior.jpg" alt="ديكور صالون تجميل نسائي بكراسي وردية" width="1000" height="667">
+      <img class="side" src="images/salon/hair-styling.jpg" alt="تصفيف شعر نسائي" width="1000" height="667">
+      <div class="hero-tag">جمال وعناية نسائية</div>
+    </div>
+  </div>
+</header>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">خدماتنا</div>
+      <h2>الخدمات والأسعار</h2>
+      <p>الأسعار المعروضة توضيحية داخل النموذج، وتُستبدل بأسعار المركز عند التنفيذ.</p>
+    </div>
+    <div class="service-grid">
+      <article class="service">
+        <img src="images/salon/hair-curls.jpg" alt="تصفيف شعر نسائي باللف" loading="lazy">
+        <div class="body"><h3>قص وتصفيف الشعر</h3><p>قصات وتسريحات نسائية تناسب المناسبة وشكل الوجه.</p><div class="price">150 ر.س <small>سعر توضيحي، يبدأ من</small></div></div>
+      </article>
+      <article class="service">
+        <img src="images/salon/hair-care.jpg" alt="غسل الشعر والعناية به في صالون نسائي" loading="lazy">
+        <div class="body"><h3>صبغات وعناية بالشعر</h3><p>ألوان وعلاجات للعناية بحيوية الشعر ولمعانه.</p><div class="price">200 ر.س <small>سعر توضيحي، يبدأ من</small></div></div>
+      </article>
+      <article class="service">
+        <img src="images/salon/makeup.jpg" alt="تطبيق مكياج نسائي" loading="lazy">
+        <div class="body"><h3>مكياج المناسبات</h3><p>مكياج ناعم أو كامل للمناسبات والسهرات.</p><div class="price">300 ر.س <small>سعر توضيحي، يبدأ من</small></div></div>
+      </article>
+      <article class="service">
+        <img src="images/salon/skincare.jpg" alt="جلسة عناية بالبشرة لامرأة" loading="lazy">
+        <div class="body"><h3>العناية بالبشرة</h3><p>جلسات تنظيف وعناية تمنح البشرة انتعاشاً.</p><div class="price">180 ر.س <small>سعر توضيحي، يبدأ من</small></div></div>
+      </article>
+      <article class="service">
+        <img src="images/salon/manicure.jpg" alt="جلسة مانيكير للأظافر" loading="lazy">
+        <div class="body"><h3>مانيكير وباديكير</h3><p>عناية بالأظافر وألوان أنيقة لليدين والقدمين.</p><div class="price">100 ر.س <small>سعر توضيحي، يبدأ من</small></div></div>
+      </article>
+      <article class="service">
+        <img src="images/salon/long-hair.jpg" alt="شعر نسائي طويل مصفف" loading="lazy">
+        <div class="body"><h3>تجهيز العرائس</h3><p>تسريحة ومكياج للعروس مع تنسيق الإطلالة قبل المناسبة.</p><div class="price">حسب الباقة <small>تفاصيل توضيحية</small></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="offers" id="offers">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">الباقات</div>
+      <h2>عروض ومناسبات</h2>
+      <p>نماذج لباقات يمكن أن يعرضها المركز، وتُحدد تفاصيلها وأسعارها من إدارة الصالون.</p>
+    </div>
+    <div class="offer-grid">
+      <div class="offer"><i class="fas fa-gem"></i><h3>باقة العروس</h3><p>تسريحة ومكياج وتجهيز للعروس قبل يوم المناسبة.</p><a href="#booking">اطلبي تفاصيل الباقة</a></div>
+      <div class="offer"><i class="fas fa-spa"></i><h3>باقة العناية</h3><p>جلسة عناية بالبشرة مع عناية بالشعر في زيارة واحدة.</p><a href="#booking">اطلبي تفاصيل الباقة</a></div>
+      <div class="offer"><i class="fas fa-hand-sparkles"></i><h3>باقة الأظافر</h3><p>مانيكير وباديكير مع اختيار الألوان المناسبة لإطلالتك.</p><a href="#booking">اطلبي تفاصيل الباقة</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">معرض الأعمال</div>
+      <h2>لمسات من عالم الجمال النسائي</h2>
+      <p>صور توضيحية للتجميل النسائي، وتُستبدل بصور أعمال المركز عند التنفيذ.</p>
+    </div>
+    <div class="gallery-grid">
+      <figure class="g tall wide"><img src="images/salon/interior.jpg" alt="ديكور صالون تجميل نسائي" loading="lazy"><span>أجواء الصالون</span></figure>
+      <figure class="g"><img src="images/salon/nails-dark.jpg" alt="أظافر نسائية بطلاء داكن" loading="lazy"><span>تصميم الأظافر</span></figure>
+      <figure class="g"><img src="images/salon/nails-pink.jpg" alt="أظافر بطلاء وردي" loading="lazy"><span>أظافر</span></figure>
+      <figure class="g"><img src="images/salon/cosmetics.jpg" alt="أدوات ومنتجات مكياج" loading="lazy"><span>منتجات تجميل</span></figure>
+      <figure class="g"><img src="images/salon/makeup-flat.jpg" alt="منتجات مكياج على سطح رخامي" loading="lazy"><span>أدوات التجميل</span></figure>
+      <figure class="g wide"><img src="images/salon/brushes.jpg" alt="فرش وأدوات مكياج" loading="lazy"><span>أدوات المكياج</span></figure>
+      <figure class="g"><img src="images/salon/nails-pastel.jpg" alt="أظافر بألوان هادئة" loading="lazy"><span>مانيكير</span></figure>
+      <figure class="g"><img src="images/salon/curly-hair.jpg" alt="شعر نسائي مجعد" loading="lazy"><span>عناية بالشعر</span></figure>
+      <figure class="g"><img src="images/salon/nail-polish.jpg" alt="طلاء أظافر وردي" loading="lazy"><span>طلاء الأظافر</span></figure>
+      <figure class="g"><img src="images/salon/products.jpg" alt="منتجات مكياج وعناية" loading="lazy"><span>منتجات العناية</span></figure>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">فريق العمل</div>
+      <h2>خبيرات الجمال والعناية</h2>
+      <p>أقسام توضيحية لفريق نسائي، وتُضاف أسماء الخبيرات وصورهن الحقيقية بعد اعتماد المركز.</p>
+    </div>
+    <div class="team-grid">
+      <article class="member"><div class="icon"><i class="fas fa-cut"></i></div><div class="body"><h3>خبيرة تصفيف الشعر</h3><p>قص وتسريحات</p></div></article>
+      <article class="member"><div class="icon"><i class="fas fa-fill-drip"></i></div><div class="body"><h3>خبيرة العناية بالشعر</h3><p>صبغات وعلاجات</p></div></article>
+      <article class="member"><div class="icon"><i class="fas fa-wand-magic-sparkles"></i></div><div class="body"><h3>خبيرة المكياج</h3><p>مناسبات وعرائس</p></div></article>
+      <article class="member"><div class="icon"><i class="fas fa-hand-sparkles"></i></div><div class="body"><h3>خبيرة الأظافر</h3><p>مانيكير وباديكير</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="review-box">
+      <i class="fas fa-star"></i>
+      <h2 style="font-family:'Amiri',serif;font-size:34px;color:#2c1b22;margin-bottom:12px">تقييمات العميلات</h2>
+      <p>يُخصص هذا القسم لتقييمات العميلات الحقيقية المنشورة من مصادر المركز، بعد اعتمادها. لا يتضمن النموذج شهادات مختلقة.</p>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">الحجز</div>
+      <h2>احجزي موعدك</h2>
+      <p>اختاري الخدمة والوقت المناسبين، ويُرسل الطلب عبر واتساب.</p>
+    </div>
+    <div class="booking-box">
+      <form id="bookingForm">
+        <div class="form-grid">
+          <div class="field"><label for="bName">الاسم</label><input id="bName" name="name" type="text" placeholder="اسمك" required></div>
+          <div class="field"><label for="bPhone">رقم الجوال</label><input id="bPhone" name="phone" type="tel" inputmode="tel" placeholder="05xxxxxxxx" required></div>
+          <div class="field full"><label for="bService">الخدمة</label>
+            <select id="bService" name="service" required>
+              <option value="">اختاري الخدمة</option>
+              <option>قص وتصفيف الشعر</option>
+              <option>صبغات وعناية بالشعر</option>
+              <option>مكياج المناسبات</option>
+              <option>العناية بالبشرة</option>
+              <option>مانيكير وباديكير</option>
+              <option>تجهيز العرائس</option>
+            </select>
+          </div>
+          <div class="field"><label for="bDate">التاريخ</label><input id="bDate" name="date" type="date" required></div>
+          <div class="field"><label for="bTime">الوقت</label><input id="bTime" name="time" type="time" required></div>
         </div>
-    </nav>
-    
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-shapes">
-            <div class="shape shape-1"></div>
-            <div class="shape shape-2"></div>
-            <div class="shape shape-3"></div>
-        </div>
-        <div class="hero-container">
-            <div class="hero-content">
-                <div class="hero-badge">
-                    <i class="fas fa-crown"></i> تصور مقترح لتجربة الحجز
-                </div>
-                <h1>اكتشفي <span>جمالك</span> الحقيقي معنا</h1>
-                <p>نقدم لكِ تجربة فريدة من العناية والجمال بأيدي خبيرات محترفات وأحدث التقنيات العالمية</p>
-                <div class="hero-buttons">
-                    <a href="#booking" class="btn-primary">
-                        <i class="fas fa-calendar-alt"></i> احجزي موعدك
-                    </a>
-                    <a href="#services" class="btn-secondary">خدماتنا</a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600" alt="صالون التجميل">
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <h3>خدمات</h3>
-                        <p>عرض واضح للخدمات</p>
-                    </div>
-                    <div class="stat-item">
-                        <h3>حجز</h3>
-                        <p>طلب موعد من الجوال</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Services -->
-    <section class="services" id="services">
-        <div class="section-header">
-            <h2>خدماتنا <span>المميزة</span></h2>
-            <p>نقدم لكِ مجموعة متكاملة من خدمات الجمال والعناية</p>
-        </div>
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-cut"></i>
-                </div>
-                <h3>قص وتصفيف الشعر</h3>
-                <p>قصات عصرية وتصفيفات أنيقة تناسب شخصيتك وملامح وجهك</p>
-                <div class="service-price">150 ر.س <span>وأكثر</span></div>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-paint-brush"></i>
-                </div>
-                <h3>صبغات وألوان</h3>
-                <p>صبغات عالمية وتقنيات متطورة للحصول على اللون المثالي</p>
-                <div class="service-price">200 ر.س <span>وأكثر</span></div>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-spa"></i>
-                </div>
-                <h3>العناية بالبشرة</h3>
-                <p>جلسات تنظيف عميق وعلاجات متخصصة لبشرة نضرة</p>
-                <div class="service-price">180 ر.س <span>وأكثر</span></div>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-magic"></i>
-                </div>
-                <h3>مكياج احترافي</h3>
-                <p>مكياج للمناسبات والأعراس بأحدث التقنيات العالمية</p>
-                <div class="service-price">300 ر.س <span>وأكثر</span></div>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-hand-sparkles"></i>
-                </div>
-                <h3>العناية بالأظافر</h3>
-                <p>مانيكير وباديكير مع تركيبات أظافر فاخرة</p>
-                <div class="service-price">100 ر.س <span>وأكثر</span></div>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-heart"></i>
-                </div>
-                <h3>حمام مغربي</h3>
-                <p>تجربة استرخاء فاخرة مع العناية الكاملة بالجسم</p>
-                <div class="service-price">250 ر.س <span>وأكثر</span></div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Gallery -->
-    <section class="gallery" id="gallery">
-        <div class="section-header">
-            <h2>من <span>أعمالنا</span></h2>
-            <p>نماذج من إبداعات فريقنا المتميز</p>
-        </div>
-        <div class="gallery-grid">
-            <div class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800" alt="تصفيفة شعر">
-                <div class="gallery-overlay"><span>تصفيفات شعر</span></div>
-            </div>
-            <div class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=400" alt="مكياج">
-                <div class="gallery-overlay"><span>مكياج عرائس</span></div>
-            </div>
-            <div class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400" alt="أظافر">
-                <div class="gallery-overlay"><span>تركيب أظافر</span></div>
-            </div>
-            <div class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=400" alt="صبغة">
-                <div class="gallery-overlay"><span>صبغات شعر</span></div>
-            </div>
-            <div class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" alt="عناية">
-                <div class="gallery-overlay"><span>عناية بالبشرة</span></div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Testimonials -->
-    <section class="testimonials" id="testimonials">
-        <div class="section-header">
-            <h2>آراء <span>توضيحية</span></h2>
-            <p>آراء توضيحية داخل النموذج — ليست شهادات عملاء حقيقيين</p>
-        </div>
-        <div class="testimonials-grid">
-            <div class="testimonial-card">
-                <div class="testimonial-stars">
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                </div>
-                <p>"تجربة رائعة! الفريق محترف جداً والنتيجة فاقت توقعاتي. أنصح كل من تبحث عن صالون متميز."</p>
-                <div class="testimonial-author">
-                    <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2240%22%20fill%3D%22%2318232B%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2231%22%20r%3D%2214%22%20fill%3D%22%231FA6A0%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M16%2070c4-14%2014-21%2024-21s20%207%2024%2021%22%20fill%3D%22%23C6844A%22%20opacity%3D%220.85%22%2F%3E%3C%2Fsvg%3E" alt="عميلة">
-                    <div>
-                        <h5>اسم توضيحي</h5>
-                        <span>دور توضيحي</span>
-                    </div>
-                </div>
-            </div>
-            <div class="testimonial-card">
-                <div class="testimonial-stars">
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                </div>
-                <p>"مكياج عرسي كان أكثر من رائع! الجميع أشادوا به. شكراً على الاهتمام والدقة في العمل."</p>
-                <div class="testimonial-author">
-                    <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2240%22%20fill%3D%22%2318232B%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2231%22%20r%3D%2214%22%20fill%3D%22%231FA6A0%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M16%2070c4-14%2014-21%2024-21s20%207%2024%2021%22%20fill%3D%22%23C6844A%22%20opacity%3D%220.85%22%2F%3E%3C%2Fsvg%3E" alt="عميلة">
-                    <div>
-                        <h5>اسم توضيحي</h5>
-                        <span>عروس</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Booking -->
-    <section class="booking" id="booking">
-        <div class="section-header">
-            <h2>احجزي <span>موعدك</span></h2>
-            <p>احجزي موعدك الآن واستمتعي بتجربة جمال لا تُنسى</p>
-        </div>
-        <div class="booking-container">
-            <h3>نموذج الحجز</h3>
-            <form id="bookingForm">
-                <div class="form-group">
-                    <label>الاسم</label>
-                    <input type="text" placeholder="أدخلي اسمك" required>
-                </div>
-                <div class="form-group">
-                    <label>رقم الجوال</label>
-                    <input type="tel" placeholder="05xxxxxxxx" required>
-                </div>
-                <div class="form-group">
-                    <label>الخدمة المطلوبة</label>
-                    <select required>
-                        <option>قص وتصفيف شعر</option>
-                        <option>صبغة شعر</option>
-                        <option>مكياج</option>
-                        <option>عناية بالبشرة</option>
-                        <option>مانيكير وباديكير</option>
-                        <option>حمام مغربي</option>
-                        <option>باكج كامل</option>
-                    </select>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>التاريخ</label>
-                        <input type="date" required>
-                    </div>
-                    <div class="form-group">
-                        <label>الوقت</label>
-                        <input type="time" required>
-                    </div>
-                </div>
-                <button type="submit" class="submit-btn">
-                    <i class="fas fa-check-circle"></i> تأكيد الحجز
-                </button>
-            </form>
-        </div>
-    </section>
-    
-    <!-- Contact -->
-    <section class="contact" id="contact">
-        <div class="section-header">
-            <h2>تواصلي <span>معنا</span></h2>
-            <p>نحن هنا لخدمتك</p>
-        </div>
-        <div class="contact-grid">
-            <div class="contact-card">
-                <i class="fas fa-map-marker-alt"></i>
-                <h4>العنوان</h4>
-                <p id="demoAddress">عنوان توضيحي داخل النموذج</p>
-            </div>
-            <div class="contact-card">
-                <i class="fas fa-phone-alt"></i>
-                <h4>اتصلي بنا</h4>
-                <a href="tel:+966533667844" id="contactPhone">0533667844</a>
-            </div>
-            <div class="contact-card">
-                <i class="fas fa-clock"></i>
-                <h4>ساعات العمل</h4>
-                <p>يومياً من 10 صباحاً<br>حتى 10 مساءً</p>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-logo" id="footerLogo">الصالون</div>
-            <div class="footer-social">
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-snapchat"></i></a>
-                <a href="#"><i class="fab fa-tiktok"></i></a>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>نموذج معاينة تجريبي (بيانات وهمية للتوضيح) — تصميم وتطوير AVC للحلول الرقمية</p>
-        </div>
-    </footer>
-    
-    <!-- WhatsApp Float -->
-    <a href="https://wa.me/966533667844" class="whatsapp-float" target="_blank" id="waBtn">
-        <i class="fab fa-whatsapp"></i>
-    </a>
-    
-    <script>
-        const params = new URLSearchParams(window.location.search);
-        const salonName = params.get('name') || 'صالون الأناقة';
-        const phone = params.get('phone') || '966533667844';
-        
-        document.getElementById('pageTitle').textContent = salonName + ' - للجمال والعناية';
-        document.getElementById('loaderLogo').textContent = salonName;
-        document.getElementById('navLogo').textContent = salonName;
-        document.getElementById('footerLogo').textContent = salonName;
-        
-        document.getElementById('contactPhone').textContent = phone.replace('966', '0');
-        document.getElementById('contactPhone').href = 'tel:+' + phone;
-        document.getElementById('waBtn').href = 'https://wa.me/' + phone;
-        
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('loader').classList.add('hidden');
-            }, 250);
-        });
-        
-        window.addEventListener('scroll', () => {
-            const nav = document.getElementById('navbar');
-            if (window.scrollY > 100) {
-                nav.classList.add('scrolled');
-            } else {
-                nav.classList.remove('scrolled');
-            }
-        });
-        
-        document.getElementById('bookingForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const waMsg = encodeURIComponent('السلام عليكم، أريد حجز موعد');
-            window.open('https://wa.me/' + phone + '?text=' + waMsg, '_blank');
-        });
-    </script>
-    <script src="shared-nav.js"></script>
+        <button class="btn btn-primary submit" type="submit"><i class="fab fa-whatsapp"></i> إرسال طلب الحجز</button>
+        <p class="form-note">نموذج توضيحي: يفتح الطلب في واتساب ولا يحفظ بيانات داخل الصفحة.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">تواصلي معنا</div>
+      <h2>الموقع والتواصل</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card"><i class="fas fa-location-dot"></i><h3>الموقع</h3><p id="demoAddress">عنوان توضيحي داخل النموذج</p></div>
+      <div class="contact-card"><i class="fas fa-phone"></i><h3>الاتصال</h3><a href="tel:+966533667844" id="contactPhone">0533667844</a></div>
+      <div class="contact-card"><i class="far fa-clock"></i><h3>ساعات العمل</h3><p>ساعات توضيحية: يومياً من 10 صباحاً حتى 10 مساءً</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo" id="footerLogo">مركز التجميل</div>
+  <p>نموذج معاينة تجريبي ببيانات توضيحية — تصميم وتطوير AVC للحلول الرقمية</p>
+</footer>
+
+<a href="https://wa.me/966533667844" class="wa" target="_blank" rel="noopener" id="waBtn" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var name = (params.get('name') || '').trim() || 'مركز التجميل';
+  var lead = (params.get('lead') || '').trim();
+  var phone = (params.get('phone') || '966533667844').replace(/[^\d]/g, '') || '966533667844';
+  document.getElementById('pageTitle').textContent = name + ' - مركز تجميل نسائي';
+  document.getElementById('navLogo').textContent = name;
+  document.getElementById('footerLogo').textContent = name;
+  document.getElementById('contactPhone').textContent = phone.replace(/^966/, '0');
+  document.getElementById('contactPhone').href = 'tel:+' + phone;
+  document.getElementById('waBtn').href = 'https://wa.me/' + phone;
+  if (lead) document.documentElement.setAttribute('data-lead', lead);
+  var req = document.getElementById('avcDemoRequestLink');
+  if (params.get('name')) {
+    req.href = '../request.html?type=website&sector=salon&business=' + encodeURIComponent(name) + '&demo=' + encodeURIComponent(location.href) + (lead ? '&lead=' + encodeURIComponent(lead) : '');
+  }
+  var toggle = document.getElementById('menuToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    var open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.getElementById('bookingForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.currentTarget;
+    var msg = 'السلام عليكم، أرغب في حجز موعد لدى ' + name +
+      '\nالاسم: ' + f.name.value +
+      '\nالجوال: ' + f.phone.value +
+      '\nالخدمة: ' + f.service.value +
+      '\nالتاريخ: ' + f.date.value +
+      '\nالوقت: ' + f.time.value;
+    window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+})();
+</script>
+<script src="shared-nav.js"></script>
 </body>
 </html>

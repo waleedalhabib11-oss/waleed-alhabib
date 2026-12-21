@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title id="pageTitle">مغسلة ملابس</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--blue:#176b87;--deep:#0d3b4c;--sky:#e8f4f8;--aqua:#5fb3c4;--ink:#17313b;--muted:#5c737c;--bar-h:36px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font-family:'Tajawal',Tahoma,sans-serif;color:var(--ink);background:#fff}
+img{display:block;max-width:100%}
+#avcDemoBar{position:fixed;top:0;left:0;right:0;height:36px;z-index:99999;background:#0b0f12;border-bottom:1px solid #c6844a;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:12px;color:#e6d5b8;gap:10px}
+#avcDemoBar .brand{display:flex;gap:8px;align-items:center;min-width:0;white-space:nowrap;overflow:hidden}
+#avcDemoBar .mark{width:22px;height:22px;border-radius:6px;background:#14807b;display:inline-flex;align-items:center;justify-content:center;font:700 9px Arial;flex-shrink:0}
+#avcDemoBar a{color:#e6d5b8;text-decoration:none;border:1px solid #2c3a44;border-radius:6px;padding:3px 9px;font-size:11px}
+#avcDemoBar a.req{background:#c6844a;color:#0b0f12;font-weight:700}
+nav{position:fixed;top:var(--bar-h);inset-inline:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:15px 5%;background:rgba(255,255,255,.96);box-shadow:0 2px 16px rgba(13,59,76,.08)}
+.logo{font-size:24px;font-weight:800;color:var(--deep);max-width:45vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.links{display:flex;list-style:none;gap:24px}
+.links a{text-decoration:none;color:var(--ink);font-weight:600}
+.cta,.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:12px 24px;border-radius:999px;border:0;font:inherit;cursor:pointer}
+.toggle{display:none;border:0;background:none;color:var(--blue);font-size:24px}
+.hero{padding:calc(var(--bar-h) + 110px) 5% 70px;background:linear-gradient(135deg,var(--sky),#fff)}
+.hero-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.3;color:var(--deep);margin:12px 0 16px}
+.hero p{font-size:18px;line-height:1.9;color:var(--muted);margin-bottom:26px}
+.kicker{color:var(--blue);font-weight:700}
+.hero img{width:100%;height:430px;object-fit:cover;border-radius:28px;box-shadow:0 24px 50px rgba(13,59,76,.18)}
+section{padding:84px 5%}
+.wrap{max-width:1180px;margin:auto}
+.head{text-align:center;margin-bottom:42px}
+.head h2{font-size:clamp(30px,4vw,42px);color:var(--deep)}
+.head p{color:var(--muted);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{border-radius:20px;overflow:hidden;background:var(--sky);border:1px solid #d3e8ef}
+.card img{width:100%;height:220px;object-fit:cover}
+.card .b{padding:22px}
+.card h3{color:var(--deep);margin-bottom:8px;font-size:22px}
+.card p{color:var(--muted);line-height:1.8}
+.steps{background:var(--deep);color:#fff}
+.steps .head h2{color:#fff}
+.steps .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);padding:28px;text-align:center}
+.steps h3{color:#fff}
+.steps p{color:#cfe4eb}
+.num{font-size:34px;font-weight:800;color:var(--aqua)}
+form{max-width:680px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--sky);padding:32px;border-radius:24px}
+label{display:block;font-weight:700;margin-bottom:6px;color:var(--deep)}
+input,select{width:100%;padding:13px;border:1px solid #bcd9e2;border-radius:12px;font:inherit;font-size:16px}
+.full{grid-column:1/-1}
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:center}
+.contact div{background:var(--sky);border-radius:18px;padding:28px 18px}
+.contact i{color:var(--blue);font-size:28px;margin-bottom:10px}
+.contact a{color:var(--blue);font-weight:700;text-decoration:none}
+footer{background:var(--deep);color:#d7e9ef;text-align:center;padding:32px 5%}
+@media(max-width:900px){
+ .hero-grid{grid-template-columns:1fr;text-align:center}
+ .grid,.contact{grid-template-columns:1fr 1fr}
+ .links{display:none;position:absolute;top:100%;inset-inline:0;background:#fff;flex-direction:column;padding:16px 5%}
+ .links.open{display:flex}
+ .toggle{display:block}.cta{display:none}
+}
+@media(max-width:600px){.grid,.contact,form{grid-template-columns:1fr}.hero img{height:280px}}
+</style>
+<style id="avcNoLoader">.loader{display:none!important}</style>
+<style id="avcDemoBarMobile">@media(max-width:600px){#avcDemoBar{padding:0 8px;gap:6px}#avcDemoBar a{white-space:nowrap;padding:3px 7px!important;font-size:10.5px!important}#avcDemoBar .brand,#avcDemoBar>div:first-child{min-width:0}}</style>
+</head>
+<body>
+<div id="avcDemoBar">
+  <div class="brand"><span class="mark">AVC</span><span>معاينة غير رسمية من AVC — ليست الموقع الرسمي للمنشأة — بيانات توضيحية فقط</span></div>
+  <div style="display:flex;gap:8px"><a href="../gallery/index.html">المعرض</a><a id="avcDemoRequestLink" class="req" href="../request.html?type=website&amp;sector=laundry">اطلب مثله</a></div>
+</div>
+<nav>
+  <div class="logo" id="navLogo">المغسلة</div>
+  <ul class="links" id="links">
+    <li><a href="#home">الرئيسية</a></li>
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#steps">طريقة الطلب</a></li>
+    <li><a href="#booking">اطلب الخدمة</a></li>
+    <li><a href="#contact">التواصل</a></li>
+  </ul>
+  <a class="cta" href="#booking">اطلب الخدمة</a>
+  <button class="toggle" id="toggle" type="button" aria-label="فتح القائمة"><i class="fas fa-bars"></i></button>
+</nav>
+<header class="hero" id="home">
+  <div class="hero-grid">
+    <div>
+      <div class="kicker">مغسلة ملابس</div>
+      <h1>ملابس نظيفة ومرتبة، وطلب سهل</h1>
+      <p>تصور لموقع مغسلة يعرض خدمات الغسيل والكي والاستلام والتسليم، مع نموذج طلب واضح من الجوال.</p>
+      <a class="btn" href="#booking"><i class="fas fa-shirt"></i> اطلب الخدمة</a>
+    </div>
+    <img src="images/laundry/machines.jpg" alt="صف من غسالات الملابس في مغسلة">
+  </div>
+</header>
+<section id="services">
+  <div class="wrap">
+    <div class="head"><h2>خدمات المغسلة</h2><p>محتوى توضيحي يُخصص حسب خدمات المغسلة الفعلية.</p></div>
+    <div class="grid">
+      <article class="card"><img src="images/laundry/washers.jpg" alt="غسالات ملابس" loading="lazy"><div class="b"><h3>غسيل الملابس</h3><p>غسيل الملابس اليومية حسب نوع القماش.</p></div></article>
+      <article class="card"><img src="images/laundry/folded.jpg" alt="ملابس مطوية ونظيفة" loading="lazy"><div class="b"><h3>كي وطي الملابس</h3><p>ترتيب الملابس وطيها بعد الغسيل.</p></div></article>
+      <article class="card"><img src="images/laundry/basket.jpg" alt="سلة ملابس للغسيل" loading="lazy"><div class="b"><h3>استلام وتسليم</h3><p>عرض خيارات استلام الطلبات وتسليمها.</p></div></article>
+    </div>
+  </div>
+</section>
+<section class="steps" id="steps">
+  <div class="wrap">
+    <div class="head"><h2>طريقة الطلب</h2></div>
+    <div class="grid">
+      <div class="card"><div class="num">1</div><h3>اختر الخدمة</h3><p>حدد نوع الغسيل أو الكي المطلوب.</p></div>
+      <div class="card"><div class="num">2</div><h3>أرسل الطلب</h3><p>أدخل بيانات التواصل ووقت الاستلام المناسب.</p></div>
+      <div class="card"><div class="num">3</div><h3>تابع التسليم</h3><p>تتواصل المغسلة لتأكيد الموعد والتسليم.</p></div>
+    </div>
+  </div>
+</section>
+<section id="booking">
+  <div class="wrap">
+    <div class="head"><h2>اطلب الخدمة</h2></div>
+    <form id="bookingForm">
+      <div><label for="bName">الاسم</label><input id="bName" name="name" required></div>
+      <div><label for="bPhone">رقم الجوال</label><input id="bPhone" name="phone" type="tel" required></div>
+      <div class="full"><label for="bService">الخدمة</label><select id="bService" name="service"><option>غسيل الملابس</option><option>كي وطي الملابس</option><option>استلام وتسليم</option></select></div>
+      <div class="full"><button class="btn" type="submit"><i class="fab fa-whatsapp"></i> إرسال الطلب عبر واتساب</button></div>
+    </form>
+  </div>
+</section>
+<section id="contact">
+  <div class="wrap contact">
+    <div><i class="fas fa-location-dot"></i><h3>الموقع</h3><p>عنوان توضيحي داخل النموذج</p></div>
+    <div><i class="fas fa-phone"></i><h3>الاتصال</h3><a id="contactPhone" href="tel:+966533667844">0533667844</a></div>
+    <div><i class="far fa-clock"></i><h3>ساعات العمل</h3><p>ساعات توضيحية داخل النموذج</p></div>
+  </div>
+</section>
+<footer><p id="footerLogo">المغسلة</p><p>نموذج معاينة تجريبي ببيانات توضيحية — تصميم وتطوير AVC للحلول الرقمية</p></footer>
+<script>
+(function(){
+  var p=new URLSearchParams(location.search);
+  var name=(p.get('name')||'').trim()||'المغسلة';
+  var lead=(p.get('lead')||'').trim();
+  var phone=(p.get('phone')||'966533667844').replace(/[^\d]/g,'')||'966533667844';
+  document.getElementById('pageTitle').textContent=name+' - مغسلة ملابس';
+  ['navLogo','footerLogo'].forEach(function(id){document.getElementById(id).textContent=name;});
+  document.getElementById('contactPhone').href='tel:+'+phone;
+  document.getElementById('contactPhone').textContent=phone.replace(/^966/,'0');
+  if(lead) document.documentElement.setAttribute('data-lead',lead);
+  if(p.get('name')) document.getElementById('avcDemoRequestLink').href='../request.html?type=website&sector=laundry&business='+encodeURIComponent(name)+'&demo='+encodeURIComponent(location.href)+(lead?'&lead='+encodeURIComponent(lead):'');
+  var links=document.getElementById('links');
+  document.getElementById('toggle').addEventListener('click',function(){links.classList.toggle('open');});
+  document.getElementById('bookingForm').addEventListener('submit',function(e){
+    e.preventDefault();var f=e.currentTarget;
+    var msg='السلام عليكم، أرغب في طلب خدمة من '+name+'\nالاسم: '+f.name.value+'\nالجوال: '+f.phone.value+'\nالخدمة: '+f.service.value;
+    window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank','noopener');
+  });
+})();
+</script>
+</body>
+</html>
