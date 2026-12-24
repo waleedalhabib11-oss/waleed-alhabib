@@ -1,6 +1,18 @@
 (function () {
   "use strict";
   var STORAGE_KEY = "avc_lang";
+  (function loadMetricool() {
+    var head = document.getElementsByTagName("head")[0];
+    var s = document.createElement("script");
+    s.type = "text/javascript";
+    s.src = "https://tracker.metricool.com/resources/be.js";
+    s.onload = function () {
+      if (window.beTracker && typeof window.beTracker.t === "function") {
+        window.beTracker.t({ hash: "83f3b6eca9d253380e6fc03c37303dd2" });
+      }
+    };
+    head.appendChild(s);
+  })();
   var WA = "https://wa.me/966533667844";
   var I18N = window.AVC_I18N || {};
   var INTAKE_API = "https://84-13-145-169.sslip.io/api/service-requests";
